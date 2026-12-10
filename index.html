@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chanaka Sandeep | Industrial Information Technology & QA Portfolio</title>
+  <meta name="description" content="Portfolio of Chanaka Sandeep - Industrial Information Technology Undergraduate at Uva Wellassa University. IT Project Management, Business Analysis, Manual QA, UI/UX Design, and Entrepreneurship." />
+  
+  <!-- Favicon Monogram with Golden Gate Orange -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23faf7f2'/><text x='50%25' y='62%25' font-size='48' font-weight='bold' fill='%23d9381e' text-anchor='middle' font-family='monospace'>CS</text></svg>" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gate: {
+              orange: '#d9381e',       // Iconic Golden Gate International Orange
+              sunset: '#ea580c',       // Warm Pacific Sunset
+              amber: '#f59e0b',        // Golden Hour Glow
+              sand: '#fbf9f5',         // Soft Morning Mist / Ivory Base
+              canvas: '#f5f1ea',       // Luminous Secondary Canvas
+              border: '#e7e0d6',       // Warm Sand Border
+              muted: '#78716c',        // Stone Muted Gray
+              text: '#1c1917',         // Deep Warm Charcoal Text
+              subtext: '#44403c',      // Warm Slate Body Text
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'SF Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React 18 & Babel Standalone -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar - Golden Gate Sunset Styling */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fbf9f5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(217, 56, 30, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d9381e;
+    }
+
+    ::selection {
+      background: #d9381e;
+      color: #ffffff;
+    }
+
+    /* ========================================================
+       GOLDEN GATE LIQUID GLASS ARCHITECTURE (LIGHT THEME)
+       ======================================================== */
+
+    /* Morphing Golden Hour Sunset Orbs */
+    @keyframes liquidMorphA {
+      0%, 100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+      }
+      34% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+        transform: translate(50px, -40px) rotate(60deg) scale(1.1);
+      }
+      67% {
+        border-radius: 70% 30% 50% 50% / 30% 40% 60% 70%;
+        transform: translate(-40px, 50px) rotate(130deg) scale(0.95);
+      }
+    }
+
+    @keyframes liquidMorphB {
+      0%, 100% {
+        border-radius: 40% 60% 60% 40% / 60% 50% 50% 40%;
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+      }
+      40% {
+        border-radius: 60% 30% 40% 70% / 40% 60% 40% 60%;
+        transform: translate(-60px, -30px) rotate(-60deg) scale(1.08);
+      }
+      80% {
+        border-radius: 30% 70% 50% 50% / 60% 30% 70% 40%;
+        transform: translate(45px, 35px) rotate(80deg) scale(0.97);
+      }
+    }
+
+    .golden-orb-orange {
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.22) 0%, rgba(217, 56, 30, 0.12) 40%, rgba(251, 249, 245, 0) 72%);
+      filter: blur(85px);
+      animation: liquidMorphA 18s ease-in-out infinite;
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .golden-orb-amber {
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(251, 191, 36, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
+      filter: blur(95px);
+      animation: liquidMorphB 22s ease-in-out infinite;
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .golden-orb-mist {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(249, 115, 22, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
+      filter: blur(80px);
+      animation: liquidMorphA 16s ease-in-out infinite reverse;
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Luminous White Liquid Glass Surface */
+    .liquid-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.54) 60%,
+        rgba(254, 243, 235, 0.60) 100%
+      );
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 
+        0 20px 40px -10px rgba(180, 83, 9, 0.10),
+        0 10px 20px -5px rgba(28, 25, 23, 0.06),
+        inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .liquid-glass-nav {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.80) 0%,
+        rgba(255, 255, 255, 0.64) 60%,
+        rgba(254, 243, 235, 0.72) 100%
+      );
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 
+        0 15px 35px -5px rgba(217, 56, 30, 0.12),
+        0 8px 16px -4px rgba(28, 25, 23, 0.06),
+        inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    /* Liquid Glass Cards */
+    .liquid-glass-card {
+      position: relative;
+      background: linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(255, 255, 255, 0.56) 60%,
+        rgba(254, 242, 232, 0.50) 100%
+      );
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 14px 35px -10px rgba(120, 53, 15, 0.10),
+        0 6px 15px -4px rgba(28, 25, 23, 0.05),
+        inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    /* Glass Sunbeam Shimmer */
+    .liquid-glass-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 255, 255, 0.7) 0%,
+        rgba(255, 255, 255, 0.1) 35%,
+        transparent 70%
+      );
+      opacity: 0;
+      transform: translate(-30%, -30%);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.6s ease;
+    }
+
+    .liquid-glass-card:hover::before {
+      opacity: 1;
+      transform: translate(0%, 0%);
+    }
+
+    .liquid-glass-card:hover {
+      background: linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.85) 60%,
+        rgba(254, 237, 222, 0.85) 100%
+      );
+      border-color: rgba(217, 56, 30, 0.4);
+      box-shadow: 
+        0 24px 50px -10px rgba(217, 56, 30, 0.16),
+        0 10px 25px -5px rgba(28, 25, 23, 0.05),
+        inset 0 2px 2px 0 rgba(255, 255, 255, 1);
+      transform: translateY(-4px);
+    }
+
+    /* Glass Pill */
+    .liquid-glass-pill {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.7) 100%
+      );
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(231, 224, 214, 0.8);
+      box-shadow: 
+        0 2px 8px rgba(120, 53, 15, 0.04),
+        inset 0 1px 1.5px 0 rgba(255, 255, 255, 1);
+      transition: all 0.25s ease;
+    }
+
+    .liquid-glass-pill:hover {
+      background: #ffffff;
+      border-color: rgba(217, 56, 30, 0.4);
+      box-shadow: 
+        0 4px 14px rgba(217, 56, 30, 0.12),
+        inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Golden Gate Liquid Orange Action Button */
+    .gate-btn {
+      background: linear-gradient(135deg, #f05a28 0%, #d9381e 55%, #b91c1c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 
+        0 8px 24px -4px rgba(217, 56, 30, 0.45),
+        inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.6);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gate-btn:hover {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 45%, #d9381e 100%);
+      box-shadow: 
+        0 14px 34px -4px rgba(217, 56, 30, 0.60),
+        inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.8);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
+  
+  <!-- Fixed Full-Viewport Portrait Background with Golden Gate Mist Overlay -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <!-- Ambient blurred fill for ultra-wide screens -->
+    <div 
+      class="absolute inset-0 bg-cover bg-no-repeat scale-110 blur-2xl opacity-55"
+      style="background-image: url('./public/images/chanaka-bg.jpg'); background-position: center 20%;"
+    ></div>
+    <!-- Main crisp background photo -->
+    <div 
+      class="absolute inset-0 bg-cover bg-no-repeat"
+      style="background-image: url('./public/images/chanaka-bg.jpg'); background-position: center 14%;"
+    ></div>
+    <!-- Warm Golden Gate Morning Mist scrim for high readability & light liquid glass refraction -->
+    <div 
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(251, 249, 245, 0.36) 0%, rgba(251, 249, 245, 0.54) 50%, rgba(251, 249, 245, 0.78) 100%);"
+    ></div>
+  </div>
+
+  <!-- Fluid Golden Gate Sunset Orbs drifting softly over the mist -->
+  <div class="golden-orb-orange" style="top: -100px; left: 16%;"></div>
+  <div class="golden-orb-amber" style="top: 36%; right: -6%;"></div>
+  <div class="golden-orb-mist" style="bottom: 10%; left: -6%;"></div>
+
+  <div id="root" class="relative z-10"></div>
+
+  <!-- React Single-Page Application Script -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // --- Inline Crisp SVG Icons ---
+    const Icons = {
+      FileText: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>,
+      Download: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>,
+      Mail: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>,
+      ChevronRight: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>,
+      Menu: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"/></svg>,
+      X: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"/></svg>,
+      CheckCircle: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>,
+      Terminal: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>,
+      ShieldCheck: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>,
+      Layers: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>,
+      ArrowUpRight: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>,
+      Code: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>,
+      CheckSquare: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>,
+      Wrench: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>,
+      Home: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>,
+      Smartphone: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>,
+      Building2: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>,
+      MapPin: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>,
+      Clock: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>,
+      Send: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>,
+      ArrowUp: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>,
+      Github: () => <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>,
+      Linkedin: () => <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>,
+      Sparkles: () => <svg className="w-3.5 h-3.5 text-gate-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>,
+      Sun: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+    };
+
+    // --- Apple macOS Style Glossy Window Dots ---
+    const LiquidTrafficLights = () => (
+      <div className="flex items-center space-x-2">
+        <span className="w-3 h-3 rounded-full bg-[#f87171] border border-white/60 shadow-sm inline-block"></span>
+        <span className="w-3 h-3 rounded-full bg-[#fbbf24] border border-white/60 shadow-sm inline-block"></span>
+        <span className="w-3 h-3 rounded-full bg-[#34d399] border border-white/60 shadow-sm inline-block"></span>
+      </div>
+    );
+
+    // --- Portfolio Data Objects ---
+    const personalInfo = {
+      name: "Chanaka Sandeep",
+      role: "Industrial Information Technology Undergraduate",
+      institution: "Uva Wellassa University",
+      tagline: "Industrial Information Technology Undergraduate at Uva Wellassa University",
+      location: "Badulla / Colombo, Sri Lanka",
+      email: "chanakasandeep@gmail.com",
+      linkedin: "https://linkedin.com/in/chanakasandeep",
+      github: "https://github.com/chanaka999",
+      cvUrl: "#",
+      about: {
+        lead: "Bridging the gap between software engineering, quality assurance, and real-world business execution.",
+        paragraphs: [
+          "I am an Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka with a strong passion for IT Project Management, Business Analysis, Manual Quality Assurance (QA), and intuitive UI/UX Design.",
+          "Beyond technical coursework, I bring a hands-on entrepreneurial mindset. Having established and actively managed my own structural fabrication and construction business (Chanaka Enterprises), I approach digital products through a pragmatic lens: understanding user needs, evaluating risk, streamlining workflows, and delivering tangible value on schedule."
+        ]
+      }
+    };
+
+    const skillsData = [
+      {
+        category: "Tech Skills",
+        description: "Core technical stack, databases, and modern web technologies",
+        skills: [
+          { name: "Web Development", level: "Advanced", highlight: true },
+          { name: "PHP", level: "Proficient", highlight: true },
+          { name: "MySQL", level: "Proficient", highlight: true },
+          { name: "Basic React", level: "Intermediate", highlight: true },
+          { name: "HTML5 & Modern CSS", level: "Advanced", highlight: false },
+          { name: "Tailwind CSS", level: "Proficient", highlight: false },
+          { name: "REST APIs", level: "Intermediate", highlight: false },
+          { name: "Git & Version Control", level: "Proficient", highlight: false }
+        ]
+      },
+      {
+        category: "Professional Skills",
+        description: "Methodologies, quality assurance, analysis, and digital design",
+        skills: [
+          { name: "Manual QA", level: "Advanced", highlight: true },
+          { name: "UI/UX Design", level: "Proficient", highlight: true },
+          { name: "Business Analysis", level: "Proficient", highlight: true },
+          { name: "Agile / Scrum", level: "Proficient", highlight: true },
+          { name: "Requirement Gathering", level: "Advanced", highlight: false },
+          { name: "Test Case Design", level: "Advanced", highlight: false },
+          { name: "Wireframing & Prototyping", level: "Proficient", highlight: false },
+          { name: "Risk Assessment", level: "Intermediate", highlight: false }
+        ]
+      },
+      {
+        category: "Other & Leadership",
+        description: "Business management, structural engineering, and operations",
+        skills: [
+          { name: "Entrepreneurship", level: "Founder", highlight: true },
+          { name: "Structural Fabrication", level: "Expert", highlight: true },
+          { name: "Resource & Budget Allocation", level: "Experienced", highlight: false },
+          { name: "Client & Stakeholder Relations", level: "Proficient", highlight: false },
+          { name: "Operational Management", level: "Experienced", highlight: false },
+          { name: "Practical Problem Solving", level: "Advanced", highlight: false }
+        ]
+      }
+    ];
+
+    const projectsData = [
+      {
+        id: "boarding-platform",
+        title: "Student Boarding Accommodation Platform",
+        subtitle: "University Marketplace & Housing Portal",
+        category: "Web Application / Full Stack",
+        description: "A centralized, web-based accommodation marketplace engineered specifically to connect university students with verified boarding house owners around campus.",
+        problemSolved: "Eliminates physical door-to-door hunting and unverified middleman fees by providing transparent pricing, room inspection photos, and direct owner communication.",
+        tags: ["Web Development", "PHP", "MySQL", "UI/UX Design", "Agile"],
+        features: [
+          "Student & Landlord multi-role authentication",
+          "Dynamic search filters by distance, amenities, and rent budgets",
+          "Verified listings with photo galleries and map directions",
+          "Direct inquiry and reservation request system"
+        ],
+        role: "Lead Full-Stack Developer & UI/UX Designer",
+        status: "Completed / Academic Milestone",
+        icon: "Home"
+      },
+      {
+        id: "billing-app",
+        title: "Business Billing & Revenue Tracking App",
+        subtitle: "Commercial Android Utility",
+        category: "Mobile Application / FinTech Utility",
+        description: "A specialized native Android application built to digitize daily sales, generate quick customer receipts, automate payment reminder messaging, and track net cash flow.",
+        problemSolved: "Replaces manual paper ledgers with instant digital receipts, automated SMS/messaging reminders, and real-time daily profit-and-loss insights.",
+        tags: ["Android", "Manual QA", "Business Analysis", "Mobile UX", "SQLite"],
+        features: [
+          "Instant billing and itemized digital invoice generation",
+          "Automated messaging dispatch for pending credit balances",
+          "Daily, weekly, and monthly revenue summaries & expense breakdown",
+          "Offline-first local database support for high reliability"
+        ],
+        role: "Product Owner, Business Analyst & QA Tester",
+        status: "In Active Use / Production",
+        icon: "Smartphone"
+      },
+      {
+        id: "chanaka-enterprises",
+        title: "Chanaka Enterprises",
+        subtitle: "Structural Construction & Fabrication Business",
+        category: "Real-World Business Venture & Engineering",
+        description: "Founder and operational head of a metal fabrication and structural construction business delivering custom ironwork, industrial roofing, trusses, and architectural fabrication.",
+        problemSolved: "Demonstrates practical engineering problem-solving, real-world project estimation, material stress considerations, workforce management, and client contract execution.",
+        tags: ["Entrepreneurship", "Structural Fabrication", "Project Management", "Operations"],
+        features: [
+          "End-to-end project lifecycle from structural blueprint to final erection",
+          "Budget estimation, material sourcing, and precision welding fabrication",
+          "On-site quality assurance, structural load safety, and timeline adherence",
+          "Managed client portfolios spanning residential and commercial projects"
+        ],
+        role: "Founder & Operations Director",
+        status: "Active Enterprise",
+        icon: "Building2"
+      }
+    ];
+
+    // ==========================================
+    // 1. Floating Luminous Glass Navbar
+    // ==========================================
+    function Navbar({ activeSection }) {
+      const [isOpen, setIsOpen] = useState(false);
+      const [scrolled, setScrolled] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const navLinks = [
+        { name: 'About', href: '#about' },
+        { name: 'Skills', href: '#skills' },
+        { name: 'Projects', href: '#projects' },
+        { name: 'Contact', href: '#contact' },
+      ];
+
+      return (
+        <nav className="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 transition-all duration-300">
+          <div className="max-w-6xl mx-auto">
+            <div className={`rounded-2xl transition-all duration-300 px-4 sm:px-6 h-16 flex items-center justify-between ${
+              scrolled
+                ? 'liquid-glass-nav'
+                : 'liquid-glass'
+            }`}>
+              
+              {/* Monogram Brand */}
+              <a href="#hero" className="group flex items-center space-x-3 text-gate-text focus:outline-none">
+                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-white to-orange-50 border border-white shadow-[0_2px_8px_rgba(217,56,30,0.15)] group-hover:border-gate-orange transition-all">
+                  <span className="font-mono text-sm font-bold tracking-wider text-gate-orange group-hover:scale-105 transition-transform">
+                    CS
+                  </span>
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full animate-ping opacity-75"></span>
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full shadow-[0_0_8px_#d9381e]"></span>
+                </div>
+                <div className="hidden sm:block text-left">
+                  <span className="block text-sm font-bold tracking-tight text-gate-text group-hover:text-gate-orange transition-colors">
+                    Chanaka Sandeep
+                  </span>
+                  <span className="block text-[11px] font-mono text-gate-muted">
+                    Industrial IT • UWU
+                  </span>
+                </div>
+              </a>
+
+              {/* Desktop Nav Links (Liquid Capsule Style) */}
+              <div className="hidden md:flex items-center space-x-1 p-1 rounded-xl bg-black/[0.03] border border-black/[0.05]">
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.name.toLowerCase();
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      className={`relative px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 rounded-lg ${
+                        isActive 
+                          ? 'text-gate-orange bg-white shadow-sm border border-black/[0.04]' 
+                          : 'text-gate-subtext hover:text-gate-orange hover:bg-white/60'
+                      }`}
+                    >
+                      {link.name}
+                      {isActive && (
+                        <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3.5 h-0.5 bg-gate-orange rounded-full shadow-[0_0_6px_#d9381e]" />
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+
+              {/* Right CTA Actions */}
+              <div className="hidden sm:flex items-center space-x-3">
+                <a
+                  href={personalInfo.cvUrl}
+                  className="liquid-glass-pill inline-flex items-center px-3.5 py-1.5 text-xs font-mono font-medium text-gate-subtext hover:text-gate-orange rounded-xl"
+                >
+                  <span className="mr-1.5 text-gate-orange"><Icons.FileText /></span>
+                  <span>CV</span>
+                </a>
+                <a
+                  href="#contact"
+                  className="gate-btn inline-flex items-center px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white rounded-xl shadow-md"
+                >
+                  Contact Me
+                </a>
+              </div>
+
+              {/* Mobile Menu Button */}
+              <div className="flex sm:hidden items-center space-x-2">
+                <button
+                  onClick={() => setIsOpen(!isOpen)}
+                  type="button"
+                  className="p-2 rounded-xl liquid-glass-pill text-gate-subtext hover:text-gate-orange"
+                  aria-label="Toggle menu"
+                >
+                  {isOpen ? <Icons.X /> : <Icons.Menu />}
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile Drawer */}
+            {isOpen && (
+              <div className="mt-2 sm:hidden liquid-glass rounded-2xl p-4 space-y-2 animate-fadeIn border border-white shadow-xl">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gate-text hover:text-gate-orange hover:bg-white/70 transition-all"
+                  >
+                    <span>{link.name}</span>
+                    <span className="text-gate-orange"><Icons.ChevronRight /></span>
+                  </a>
+                ))}
+                <div className="pt-3 border-t border-gate-border flex flex-col gap-2">
+                  <a
+                    href="#contact"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center justify-center w-full px-4 py-2.5 text-xs font-mono text-gate-text liquid-glass-pill rounded-xl"
+                  >
+                    <span className="mr-2 text-gate-orange"><Icons.FileText /></span>
+                    Download CV
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+        </nav>
+      );
+    }
+
+    // ==========================================
+    // Interactive Antigravity-Style Particle Field
+    // ==========================================
+    function AntigravityParticles() {
+      const canvasRef = React.useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let animationFrameId;
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const mouse = { x: -9999, y: -9999, active: false, smoothX: 0, smoothY: 0 };
+        let particles = [];
+
+        // Smooth angular color gradient matching Antigravity + Golden Gate palette
+        const getAngleColor = (angle) => {
+          // Normalize angle to [0, 1)
+          const t = ((angle + Math.PI) / (Math.PI * 2)) % 1;
+          const stops = [
+            [99, 102, 241],  // Indigo
+            [59, 130, 246],  // Blue
+            [139, 92, 246],  // Violet
+            [225, 29, 72],   // Crimson
+            [217, 56, 30],   // Golden Gate Orange
+            [245, 158, 11],  // Amber Gold
+            [99, 102, 241],  // Loop back to Indigo
+          ];
+          const scaled = t * (stops.length - 1);
+          const idx = Math.floor(scaled);
+          const frac = scaled - idx;
+          const c1 = stops[idx];
+          const c2 = stops[Math.min(idx + 1, stops.length - 1)];
+          const r = Math.round(c1[0] + (c2[0] - c1[0]) * frac);
+          const g = Math.round(c1[1] + (c2[1] - c1[1]) * frac);
+          const b = Math.round(c1[2] + (c2[2] - c1[2]) * frac);
+          return `rgb(${r}, ${g}, ${b})`;
+        };
+
+        const initParticles = () => {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const cx = width * 0.5;
+          const cy = height * 0.43;
+
+          if (!mouse.active) {
+            mouse.smoothX = cx;
+            mouse.smoothY = cy;
+          }
+
+          // Structured Fibonacci / Golden-Angle spiral lattice for dense, fine micro-dots
+          const maxRadius = Math.hypot(width * 0.62, height * 0.65);
+          const count = Math.min(Math.max(Math.floor((width * height) / 1150), 600), 1350);
+          const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+          particles = [];
+
+          for (let i = 0; i < count; i++) {
+            const frac = (i + 0.5) / count;
+            const r = Math.sqrt(frac) * maxRadius;
+            const theta = i * goldenAngle;
+
+            // Subtle organic jitter so it feels fluid, not rigid
+            const jitterR = (Math.random() - 0.5) * 10;
+            const jitterT = (Math.random() - 0.5) * 0.08;
+            const px = cx + (r + jitterR) * Math.cos(theta + jitterT);
+            const py = cy + (r + jitterR) * Math.sin(theta + jitterT);
+
+            if (px < -30 || px > width + 30 || py < -30 || py > height + 30) continue;
+
+            particles.push({
+              baseX: px,
+              baseY: py,
+              x: px,
+              y: py,
+              vx: 0,
+              vy: 0,
+              baseRadius: r,
+              baseTheta: theta,
+              length: 2.2 + Math.random() * 2.8,
+              thickness: 1.15 + Math.random() * 0.55,
+              color: getAngleColor(theta),
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.5 + Math.random() * 0.4,
+            });
+          }
+        };
+
+        const handleMouseMove = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active =
+            mouse.x >= -60 &&
+            mouse.x <= width + 60 &&
+            mouse.y >= -60 &&
+            mouse.y <= height + 60;
+        };
+
+        const handleMouseLeave = () => {
+          mouse.active = false;
+        };
+
+        const handleTouchMove = (e) => {
+          if (e.touches && e.touches.length > 0) {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.touches[0].clientX - rect.left;
+            mouse.y = e.touches[0].clientY - rect.top;
+            mouse.active = true;
+          }
+        };
+
+        initParticles();
+        window.addEventListener('resize', initParticles);
+        window.addEventListener('mousemove', handleMouseMove, { passive: true });
+        window.addEventListener('touchmove', handleTouchMove, { passive: true });
+        document.addEventListener('mouseleave', handleMouseLeave);
+
+        let time = 0;
+
+        const render = () => {
+          time += 0.015;
+          ctx.clearRect(0, 0, width, height);
+
+          const cx = width * 0.5;
+          const cy = height * 0.43;
+
+          const targetX = mouse.active ? mouse.x : cx + Math.cos(time * 0.4) * 90;
+          const targetY = mouse.active ? mouse.y : cy + Math.sin(time * 0.5) * 55;
+          mouse.smoothX += (targetX - mouse.smoothX) * 0.1;
+          mouse.smoothY += (targetY - mouse.smoothY) * 0.1;
+
+          const cursorRadius = Math.min(width, height) * 0.24;
+          // Elliptical clear zone around the hero headline & CTA buttons
+          const clearRx = Math.min(width * 0.30, 290);
+          const clearRy = 120;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+
+            // Gentle zero-gravity radial breathing wave
+            const wave = Math.sin(p.baseRadius * 0.018 - time * 1.4 + p.phase * 0.4) * 5;
+            const ambientX = p.baseX + Math.cos(p.baseTheta) * wave;
+            const ambientY = p.baseY + Math.sin(p.baseTheta) * wave;
+
+            if (!prefersReducedMotion) {
+              const dx = p.x - mouse.smoothX;
+              const dy = p.y - mouse.smoothY;
+              const dist = Math.hypot(dx, dy) || 1;
+
+              // Smooth magnetic parting around cursor
+              if (mouse.active && dist < cursorRadius) {
+                const force = Math.pow(1 - dist / cursorRadius, 2.2);
+                const push = 14 * force;
+                const swirl = 2.8 * force;
+                p.vx += (dx / dist) * push - (dy / dist) * swirl;
+                p.vy += (dy / dist) * push + (dx / dist) * swirl;
+              }
+
+              p.vx += (ambientX - p.x) * 0.06;
+              p.vy += (ambientY - p.y) * 0.06;
+              p.vx *= 0.82;
+              p.vy *= 0.82;
+              p.x += p.vx;
+              p.y += p.vy;
+            } else {
+              p.x = p.baseX;
+              p.y = p.baseY;
+            }
+
+            // Smooth elliptical fade so center headline area stays ultra-clean like Antigravity
+            const ex = (p.x - cx) / clearRx;
+            const ey = (p.y - cy) / clearRy;
+            const ellipseDist = Math.hypot(ex, ey);
+            if (ellipseDist < 0.65) continue;
+            const centerAlpha = Math.min((ellipseDist - 0.65) / 0.5, 1);
+
+            // Radial orientation from the focal cursor/center point
+            const angle = Math.atan2(p.y - mouse.smoothY, p.x - mouse.smoothX);
+            const speed = Math.hypot(p.vx, p.vy);
+            const streakLen = p.length + Math.min(speed * 0.6, 4);
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(angle);
+            ctx.globalAlpha = p.alpha * centerAlpha;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.thickness;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-streakLen * 0.5, 0);
+            ctx.lineTo(streakLen * 0.5, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          animationFrameId = requestAnimationFrame(render);
+        };
+
+        render();
+
+        return () => {
+          cancelAnimationFrame(animationFrameId);
+          window.removeEventListener('resize', initParticles);
+          window.removeEventListener('mousemove', handleMouseMove);
+          window.removeEventListener('touchmove', handleTouchMove);
+          document.removeEventListener('mouseleave', handleMouseLeave);
+        };
+      }, []);
+
+      return (
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
+          aria-hidden="true"
+        />
+      );
+    }
+
+    // ==========================================
+    // 2. Hero Component with Golden Gate + Antigravity Theme
+    // ==========================================
+    function Hero() {
+      const roles = [
+        'IT Project Management',
+        'Business Analysis',
+        'Manual Quality Assurance',
+        'UI/UX & Web Design',
+        'Tech Entrepreneurship',
+      ];
+      const [roleIndex, setRoleIndex] = useState(0);
+
+      useEffect(() => {
+        const timer = setInterval(() => {
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }, 2600);
+        return () => clearInterval(timer);
+      }, []);
+
+      return (
+        <section id="hero" className="relative min-h-[96vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+          {/* Bright airy mist veil on first page so Antigravity particles & typography pop cleanly */}
+          <div
+            className="absolute inset-0 pointer-events-none z-0"
+            style={{
+              background: 'radial-gradient(ellipse 75% 65% at 50% 42%, rgba(251, 249, 245, 0.88) 0%, rgba(251, 249, 245, 0.62) 58%, rgba(251, 249, 245, 0.25) 100%)'
+            }}
+          />
+
+          <AntigravityParticles />
+          
+          <div className="relative max-w-5xl mx-auto text-center z-10">
+            
+            {/* Clean Open Hero Typography (Antigravity-style minimal floating layout) */}
+            <div className="px-4 py-8 sm:py-12 mb-8 max-w-4xl mx-auto">
+              {/* Interactive Rotating Role Pill */}
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-gate-subtext mb-7 shadow-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gate-orange opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-gate-orange shadow-[0_0_8px_#d9381e]"></span>
+                </span>
+                <span className="text-gate-muted">Focus:</span>
+                <span key={roleIndex} className="font-semibold text-gate-orange animate-fadeIn">
+                  {roles[roleIndex]}
+                </span>
+              </div>
+
+              {/* Main Headline */}
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-gate-text tracking-tight leading-[1.08] mb-5">
+                Hi, I'm{' '}
+                <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-gate-text via-[#d9381e] to-[#ea580c]">
+                  Chanaka Sandeep
+                </span>
+              </h1>
+
+              {/* Sub-headline */}
+              <p className="text-lg sm:text-xl md:text-2xl font-medium text-gate-subtext max-w-3xl mx-auto mb-4 leading-relaxed">
+                Industrial Information Technology Undergraduate at{' '}
+                <span className="text-gate-text border-b-2 border-gate-orange pb-0.5 font-bold">
+                  Uva Wellassa University
+                </span>
+              </p>
+
+              {/* Narrative Lead */}
+              <p className="text-sm sm:text-base text-gate-muted max-w-2xl mx-auto mb-9 leading-relaxed font-normal">
+                Bridging software engineering, quality assurance, and real-world structural execution—building reliable digital products and leading practical business operations.
+              </p>
+
+              {/* Pill Call to Action Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a
+                  href={personalInfo.cvUrl}
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-white gate-btn rounded-full shadow-lg"
+                >
+                  <span className="mr-2"><Icons.Download /></span>
+                  <span>Download CV</span>
+                </a>
+
+                <a
+                  href="#projects"
+                  className="w-full sm:w-auto liquid-glass-pill hover:bg-white inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-gate-text rounded-full transition-all shadow-sm"
+                >
+                  <span className="mr-2 text-gate-orange"><Icons.Layers /></span>
+                  <span>View Projects</span>
+                </a>
+
+                <a
+                  href="#contact"
+                  className="w-full sm:w-auto liquid-glass-pill hover:bg-white inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-gate-text rounded-full transition-all shadow-sm"
+                >
+                  <span className="mr-2 text-gate-orange"><Icons.Mail /></span>
+                  <span>Contact Me</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Liquid Glass Metric Cards (Morning Mist Style) */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-4 text-left">
+              
+              <div className="liquid-glass-card p-4 rounded-2xl">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Academic</span>
+                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                </div>
+                <p className="text-sm font-bold text-gate-text">B.Sc. in IIT (Hons)</p>
+                <p className="text-xs text-gate-muted">Uva Wellassa University</p>
+              </div>
+
+              <div className="liquid-glass-card p-4 rounded-2xl">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Verification</span>
+                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                </div>
+                <p className="text-sm font-bold text-gate-text">Manual QA & BA</p>
+                <p className="text-xs text-gate-muted">Test Case Coverage</p>
+              </div>
+
+              <div className="liquid-glass-card p-4 rounded-2xl">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Process</span>
+                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                </div>
+                <p className="text-sm font-bold text-gate-text">Agile & Scrum</p>
+                <p className="text-xs text-gate-muted">Sprint Delivery</p>
+              </div>
+
+              <div className="liquid-glass-card p-4 rounded-2xl">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Business</span>
+                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                </div>
+                <p className="text-sm font-bold text-gate-text">Chanaka Enterprises</p>
+                <p className="text-xs text-gate-muted">Structural Fabrication</p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+      );
+    }
+
+    // ==========================================
+    // 3. About Component
+    // ==========================================
+    function About() {
+      return (
+        <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+          <div className="max-w-7xl mx-auto">
+            
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-gate-border">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <LiquidTrafficLights />
+                  <span className="text-gate-orange font-mono text-xs uppercase tracking-widest pl-2 border-l border-gate-border font-semibold">
+                    // 01. Overview
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-gate-text tracking-tight">
+                  About <span className="text-gate-orange">Me</span>
+                </h2>
+              </div>
+              <p className="text-gate-muted text-sm font-mono mt-2 sm:mt-0">
+                Industrial IT • QA Methodology • Venture Leadership
+              </p>
+            </div>
+
+            {/* Bento Content Grid: Portrait + Bio + Focus Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              
+              {/* Left Column: Framed Portrait Card + Quick Stats */}
+              <div className="lg:col-span-4 space-y-4">
+                <div className="liquid-glass-card p-3 rounded-3xl">
+                  <div className="relative rounded-2xl overflow-hidden aspect-[3/4] bg-gate-canvas">
+                    <img
+                      src="./public/images/chanaka-bg.jpg"
+                      alt="Chanaka Sandeep"
+                      className="w-full h-full object-cover object-top"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/35 to-transparent text-white">
+                      <p className="text-base font-bold leading-tight">Chanaka Sandeep</p>
+                      <p className="text-xs font-mono text-orange-200 mt-0.5">B.Sc. in IIT • Uva Wellassa University</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Bento Metrics */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="liquid-glass-card p-4 rounded-2xl text-center">
+                    <p className="text-2xl font-extrabold text-gate-orange">3+</p>
+                    <p className="text-[11px] font-mono text-gate-subtext mt-0.5">Core Projects & Ventures</p>
+                  </div>
+                  <div className="liquid-glass-card p-4 rounded-2xl text-center">
+                    <p className="text-2xl font-extrabold text-gate-text">QA & BA</p>
+                    <p className="text-[11px] font-mono text-gate-subtext mt-0.5">Agile Product Focus</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Center/Right Column: Glass Bio + Focus Pillars */}
+              <div className="lg:col-span-8 space-y-6">
+                <div className="liquid-glass p-7 sm:p-8 rounded-3xl space-y-5">
+                  <h3 className="text-xl sm:text-2xl font-bold text-gate-text leading-snug">
+                    {personalInfo.about.lead}
+                  </h3>
+
+                  {personalInfo.about.paragraphs.map((para, i) => (
+                    <p key={i} className="text-base text-gate-subtext leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
+
+                  {/* Entrepreneurial Callout with Warm Orange Accent */}
+                  <div className="mt-4 p-5 rounded-2xl bg-orange-50/75 border border-orange-200/80 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-1.5 h-full bg-gate-orange" />
+                    <div className="flex items-start gap-3.5">
+                      <div className="p-2.5 rounded-xl bg-gate-orange/15 text-gate-orange flex-shrink-0">
+                        <Icons.ArrowUpRight />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold uppercase tracking-wider text-gate-text mb-1">
+                          The Entrepreneurial Advantage
+                        </h4>
+                        <p className="text-sm text-gate-subtext leading-relaxed">
+                          Operating <span className="text-gate-text font-semibold">Chanaka Enterprises</span> (structural metal fabrication)
+                          demands blueprint analysis, load-bearing assessments, material cost estimation, and strict deadlines.
+                          This real-world accountability shapes my software discipline: zero tolerance for ambiguous specifications and an unrelenting commitment to rock-solid execution.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4 Focus Widgets (2x2 Bento) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="liquid-glass-card p-5 rounded-2xl">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2.5 rounded-xl bg-orange-100 text-gate-orange border border-orange-200">
+                        <Icons.Layers />
+                      </div>
+                      <h4 className="text-base font-bold text-gate-text">IT Project Management</h4>
+                    </div>
+                    <p className="text-xs text-gate-subtext leading-relaxed">
+                      Applying Agile and Scrum principles to organize product backlogs, define sprint scope, track milestones, and eliminate communication friction.
+                    </p>
+                  </div>
+
+                  <div className="liquid-glass-card p-5 rounded-2xl">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2.5 rounded-xl bg-orange-100 text-gate-orange border border-orange-200">
+                        <Icons.Terminal />
+                      </div>
+                      <h4 className="text-base font-bold text-gate-text">Business Analysis</h4>
+                    </div>
+                    <p className="text-xs text-gate-subtext leading-relaxed">
+                      Translating unstructured stakeholder requirements into clear functional specs, user journey maps, and data flow diagrams.
+                    </p>
+                  </div>
+
+                  <div className="liquid-glass-card p-5 rounded-2xl">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2.5 rounded-xl bg-orange-100 text-gate-orange border border-orange-200">
+                        <Icons.ShieldCheck />
+                      </div>
+                      <h4 className="text-base font-bold text-gate-text">Manual QA & Testing</h4>
+                    </div>
+                    <p className="text-xs text-gate-subtext leading-relaxed">
+                      Methodical boundary value testing, edge case analysis, functional verification, and defect logging to ensure reliable releases.
+                    </p>
+                  </div>
+
+                  <div className="liquid-glass-card p-5 rounded-2xl">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2.5 rounded-xl bg-orange-100 text-gate-orange border border-orange-200">
+                        <Icons.Code />
+                      </div>
+                      <h4 className="text-base font-bold text-gate-text">UI/UX & Web Development</h4>
+                    </div>
+                    <p className="text-xs text-gate-subtext leading-relaxed">
+                      Creating clean, accessible, and fast web experiences using modern React, Tailwind CSS, PHP, and MySQL.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Education & Venture Journey Strip */}
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="liquid-glass-card p-6 rounded-3xl flex items-start gap-4">
+                <div className="p-3 rounded-2xl bg-orange-100 border border-orange-200 text-gate-orange flex-shrink-0">
+                  <Icons.Terminal />
+                </div>
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-gate-orange font-semibold">
+                    Education • Present
+                  </span>
+                  <h4 className="text-base font-bold text-gate-text mt-0.5">
+                    B.Sc. (Hons) in Industrial Information Technology
+                  </h4>
+                  <p className="text-xs font-medium text-gate-subtext mt-0.5">
+                    Uva Wellassa University of Sri Lanka
+                  </p>
+                  <p className="text-xs text-gate-muted mt-2 leading-relaxed">
+                    Coursework spanning software engineering, web technologies (PHP, MySQL, React), systems analysis, project management, and industrial quality standards.
+                  </p>
+                </div>
+              </div>
+
+              <div className="liquid-glass-card p-6 rounded-3xl flex items-start gap-4">
+                <div className="p-3 rounded-2xl bg-orange-100 border border-orange-200 text-gate-orange flex-shrink-0">
+                  <Icons.Building2 />
+                </div>
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-gate-orange font-semibold">
+                    Entrepreneurship • Active
+                  </span>
+                  <h4 className="text-base font-bold text-gate-text mt-0.5">
+                    Founder & Operations Director — Chanaka Enterprises
+                  </h4>
+                  <p className="text-xs font-medium text-gate-subtext mt-0.5">
+                    Metal Fabrication & Structural Construction
+                  </p>
+                  <p className="text-xs text-gate-muted mt-2 leading-relaxed">
+                    Leading end-to-end client projects from blueprint estimation and resource budgeting to structural fabrication, quality inspection, and on-time delivery.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      );
+    }
+
+    // ==========================================
+    // 4. Skills Component
+    // ==========================================
+    function Skills() {
+      const [activeFilter, setActiveFilter] = useState('all');
+
+      const filterCategories = [
+        { key: 'all', label: 'All Capabilities' },
+        { key: 'Tech Skills', label: 'Tech Stack' },
+        { key: 'Professional Skills', label: 'QA & Management' },
+        { key: 'Other & Leadership', label: 'Entrepreneurship & Engineering' }
+      ];
+
+      const filteredData = activeFilter === 'all'
+        ? skillsData
+        : skillsData.filter((group) => group.category === activeFilter);
+
+      return (
+        <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+          <div className="max-w-7xl mx-auto">
+            
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-gate-border">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <LiquidTrafficLights />
+                  <span className="text-gate-orange font-mono text-xs uppercase tracking-widest pl-2 border-l border-gate-border font-semibold">
+                    // 02. Skills & Capabilities
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-gate-text tracking-tight">
+                  Core <span className="text-gate-orange">Competencies</span>
+                </h2>
+              </div>
+
+              {/* Liquid Filter Pills */}
+              <div className="flex flex-wrap items-center gap-2 mt-4 md:mt-0 p-1.5 rounded-2xl liquid-glass">
+                {filterCategories.map((filter) => (
+                  <button
+                    key={filter.key}
+                    onClick={() => setActiveFilter(filter.key)}
+                    className={`px-3.5 py-1.5 text-xs font-mono font-semibold rounded-xl transition-all ${
+                      activeFilter === filter.key
+                        ? 'gate-btn text-white'
+                        : 'text-gate-muted hover:text-gate-orange hover:bg-white/80'
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Tech & Tooling Icon Strip (Bento Style) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-8">
+              {[
+                { name: 'React', tag: 'UI Library', symbol: '⚛️' },
+                { name: 'PHP', tag: 'Backend', symbol: '🐘' },
+                { name: 'MySQL', tag: 'Database', symbol: '🗄️' },
+                { name: 'Tailwind', tag: 'Styling', symbol: '💨' },
+                { name: 'Manual QA', tag: 'Testing', symbol: '🛡️' },
+                { name: 'UI / UX', tag: 'Design', symbol: '🎨' },
+                { name: 'Agile', tag: 'Scrum', symbol: '🔄' },
+                { name: 'Git', tag: 'VCS', symbol: '🌿' },
+              ].map((tech) => (
+                <div
+                  key={tech.name}
+                  className="liquid-glass-card p-3.5 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default"
+                >
+                  <span className="text-xl mb-1.5 group-hover:scale-125 transition-transform duration-200">{tech.symbol}</span>
+                  <span className="text-xs font-bold text-gate-text group-hover:text-gate-orange transition-colors">{tech.name}</span>
+                  <span className="text-[10px] font-mono text-gate-muted">{tech.tag}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Skills Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredData.map((group) => (
+                <div
+                  key={group.category}
+                  className="liquid-glass-card p-7 rounded-3xl flex flex-col justify-between relative group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="p-3 rounded-2xl bg-orange-50 border border-orange-200 text-gate-orange shadow-sm">
+                          {group.category === 'Tech Skills' ? <Icons.Code /> : group.category === 'Professional Skills' ? <Icons.CheckSquare /> : <Icons.Wrench />}
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-bold text-gate-text tracking-tight">
+                            {group.category}
+                          </h3>
+                          <p className="text-xs text-gate-muted font-mono">
+                            {group.skills.length} skills listed
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-gate-subtext mb-6 leading-relaxed">
+                      {group.description}
+                    </p>
+
+                    {/* Skill Tags */}
+                    <div className="flex flex-wrap gap-2.5">
+                      {group.skills.map((skill) => (
+                        <div
+                          key={skill.name}
+                          className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                            skill.highlight
+                              ? 'bg-orange-50 border border-gate-orange/40 text-gate-orange font-semibold shadow-sm'
+                              : 'liquid-glass-pill text-gate-subtext hover:text-gate-orange'
+                          }`}
+                        >
+                          {skill.highlight && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-gate-orange" />
+                          )}
+                          <span>{skill.name}</span>
+                          <span className="text-[10px] font-mono text-gate-muted pl-1 border-l border-gate-border">
+                            {skill.level}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-8 pt-4 border-t border-gate-border flex items-center justify-between text-[11px] font-mono text-gate-muted">
+                    <span className="flex items-center gap-1 font-semibold text-gate-orange">
+                      <Icons.Sparkles /> Production Ready
+                    </span>
+                    <span>Industry & Academic Focus</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Quality Lifecycle Banner */}
+            <div className="mt-8 p-6 rounded-3xl liquid-glass flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="p-3.5 rounded-2xl bg-orange-100 border border-orange-200 text-gate-orange">
+                  <Icons.Layers />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-gate-text uppercase tracking-wider">
+                    Full-Cycle Quality & Systems Methodology
+                  </h4>
+                  <p className="text-xs text-gate-subtext">
+                    SRS Analysis → Wireframing (Figma) → Agile Sprints → React/PHP Implementation → Manual QA & Regression Testing
+                  </p>
+                </div>
+              </div>
+              <a
+                href="#projects"
+                className="liquid-glass-pill px-4 py-2 text-xs font-mono text-gate-text hover:text-gate-orange rounded-xl whitespace-nowrap font-medium"
+              >
+                Explore Projects ↓
+              </a>
+            </div>
+
+          </div>
+        </section>
+      );
+    }
+
+    // ==========================================
+    // 5. Projects Component
+    // ==========================================
+    function Projects() {
+      const [selectedProject, setSelectedProject] = useState(null);
+
+      const renderIcon = (iconName) => {
+        if (iconName === 'Home') return <Icons.Home />;
+        if (iconName === 'Smartphone') return <Icons.Smartphone />;
+        return <Icons.Building2 />;
+      };
+
+      return (
+        <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+          <div className="max-w-7xl mx-auto">
+            
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-gate-border">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <LiquidTrafficLights />
+                  <span className="text-gate-orange font-mono text-xs uppercase tracking-widest pl-2 border-l border-gate-border font-semibold">
+                    // 03. Portfolio
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-gate-text tracking-tight">
+                  Featured <span className="text-gate-orange">Projects</span>
+                </h2>
+              </div>
+              <p className="text-gate-muted text-sm font-mono mt-2 sm:mt-0">
+                Engineered Platforms & Field Operations
+              </p>
+            </div>
+
+            {/* Projects Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {projectsData.map((project) => (
+                <div
+                  key={project.id}
+                  className="liquid-glass-card rounded-3xl flex flex-col justify-between group"
+                >
+                  <div className="p-6 sm:p-7">
+                    {/* Window Title Bar */}
+                    <div className="flex items-center justify-between pb-4 mb-4 border-b border-gate-border">
+                      <LiquidTrafficLights />
+                      <span className="text-[11px] font-mono px-3 py-1 rounded-full liquid-glass-pill text-gate-orange border border-orange-200 font-semibold">
+                        {project.status.split('/')[0]}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="p-2.5 rounded-xl bg-orange-100 border border-orange-200 text-gate-orange group-hover:bg-gate-orange group-hover:text-white transition-colors shadow-sm">
+                        {renderIcon(project.icon)}
+                      </div>
+                      <span className="text-xs font-mono uppercase tracking-wider text-gate-muted font-semibold">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-bold text-gate-text mb-1 group-hover:text-gate-orange transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs font-mono text-gate-orange mb-4 font-semibold">
+                      {project.subtitle}
+                    </p>
+
+                    <p className="text-sm text-gate-subtext mb-6 leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    {/* Problem Solved Container */}
+                    <div className="mb-6 p-4 rounded-2xl bg-orange-50/60 border border-orange-200/60 text-xs">
+                      <span className="font-bold text-gate-text block mb-1">
+                        Problem & Practical Impact:
+                      </span>
+                      <p className="text-gate-subtext leading-normal">
+                        {project.problemSolved}
+                      </p>
+                    </div>
+
+                    {/* Key Deliverables */}
+                    <div className="space-y-2 mb-6">
+                      <span className="text-xs font-mono uppercase tracking-wider text-gate-muted block mb-2 font-semibold">
+                        Key Deliverables:
+                      </span>
+                      {project.features.slice(0, 3).map((feat, i) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-gate-subtext">
+                          <span className="text-gate-orange mt-0.5"><Icons.CheckCircle /></span>
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Card Bottom Dock */}
+                  <div className="px-6 pb-6 pt-4 border-t border-gate-border bg-white/40 mt-auto">
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 text-[11px] font-mono liquid-glass-pill rounded-lg text-gate-subtext group-hover:border-gate-orange transition-colors"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-mono text-gate-muted">
+                        Role: <span className="text-gate-text font-bold">{project.role.split(',')[0]}</span>
+                      </span>
+                      <button
+                        onClick={() => setSelectedProject(project)}
+                        className="liquid-glass-pill px-3.5 py-1.5 rounded-xl inline-flex items-center text-xs font-semibold text-gate-orange hover:text-white hover:bg-gate-orange transition-all"
+                      >
+                        <span>Specifications</span>
+                        <span className="ml-1"><Icons.ChevronRight /></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Modal for Details */}
+            {selectedProject && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xl animate-fadeIn">
+                <div className="relative w-full max-w-2xl liquid-glass rounded-3xl p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
+                  
+                  {/* Sheet Title Bar */}
+                  <div className="flex items-center justify-between pb-4 mb-6 border-b border-gate-border">
+                    <LiquidTrafficLights />
+                    <button
+                      onClick={() => setSelectedProject(null)}
+                      className="p-1.5 rounded-xl liquid-glass-pill text-gate-muted hover:text-gate-orange"
+                    >
+                      <Icons.X />
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-gate-orange font-mono text-xs uppercase tracking-wider mb-2 font-bold">
+                    <span>{selectedProject.category}</span>
+                    <span>•</span>
+                    <span>{selectedProject.status}</span>
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-gate-text mb-1">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="text-sm font-mono text-gate-orange mb-6 font-semibold">
+                    {selectedProject.subtitle}
+                  </p>
+
+                  <div className="space-y-6 text-sm text-gate-subtext">
+                    <div>
+                      <h4 className="font-bold text-gate-text uppercase text-xs tracking-wider mb-2">
+                        Executive Overview
+                      </h4>
+                      <p className="leading-relaxed">
+                        {selectedProject.description}
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
+                      <h4 className="font-bold text-gate-text uppercase text-xs tracking-wider mb-2">
+                        Problem & Practical Solution
+                      </h4>
+                      <p className="text-gate-subtext leading-relaxed">
+                        {selectedProject.problemSolved}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-bold text-gate-text uppercase text-xs tracking-wider mb-3">
+                        Functional Scope & Features
+                      </h4>
+                      <ul className="space-y-2">
+                        {selectedProject.features.map((feat, i) => (
+                          <li key={i} className="flex items-start gap-2.5">
+                            <span className="text-gate-orange mt-0.5"><Icons.CheckCircle /></span>
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-bold text-gate-text uppercase text-xs tracking-wider mb-2">
+                        Leadership & Responsibilities
+                      </h4>
+                      <p className="text-gate-text font-semibold">
+                        {selectedProject.role}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-bold text-gate-text uppercase text-xs tracking-wider mb-2">
+                        Technologies & Methodologies
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-3 py-1 text-xs font-mono liquid-glass-pill rounded-xl text-gate-text font-medium"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 pt-6 border-t border-gate-border flex justify-end">
+                    <button
+                      onClick={() => setSelectedProject(null)}
+                      className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white gate-btn rounded-xl"
+                    >
+                      Done
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+          </div>
+        </section>
+      );
+    }
+
+    // ==========================================
+    // 6. Contact Component
+    // ==========================================
+    function Contact() {
+      const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+      const [status, setStatus] = useState({ submitting: false, submitted: false, error: null });
+
+      const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+        if (status.error) setStatus({ ...status, error: null });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+          setStatus({ submitting: false, submitted: false, error: 'Please fill in all required fields.' });
+          return;
+        }
+
+        setStatus({ submitting: true, submitted: false, error: null });
+        setTimeout(() => {
+          setStatus({ submitting: false, submitted: true, error: null });
+          setFormData({ name: '', email: '', message: '' });
+          setTimeout(() => {
+            setStatus(prev => ({ ...prev, submitted: false }));
+          }, 6000);
+        }, 800);
+      };
+
+      return (
+        <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+          <div className="max-w-7xl mx-auto">
+            
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 pb-6 border-b border-gate-border">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <LiquidTrafficLights />
+                  <span className="text-gate-orange font-mono text-xs uppercase tracking-widest pl-2 border-l border-gate-border font-semibold">
+                    // 04. Communication
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-gate-text tracking-tight">
+                  Get In <span className="text-gate-orange">Touch</span>
+                </h2>
+              </div>
+              <p className="text-gate-muted text-sm font-mono mt-2 sm:mt-0">
+                Open for QA, Business Analysis & Dev Inquiries
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              
+              {/* Left Column: Direct Info Cards */}
+              <div className="lg:col-span-5 space-y-5">
+                <h3 className="text-xl sm:text-2xl font-bold text-gate-text">
+                  Let's discuss how I can contribute to your team or project.
+                </h3>
+                <p className="text-sm text-gate-subtext leading-relaxed">
+                  Looking for an Industrial Information Technology undergraduate, a rigorous QA analyst, an Agile project coordinator, or structural engineering consultation? Reach out directly via the form or email.
+                </p>
+
+                <div className="space-y-3.5 pt-2">
+                  <div className="p-4 rounded-2xl liquid-glass-card flex items-center gap-4">
+                    <div className="p-3 rounded-xl bg-orange-100 border border-orange-200 text-gate-orange">
+                      <Icons.Mail />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-mono uppercase text-gate-muted font-semibold">Direct Email</span>
+                      <a href={`mailto:${personalInfo.email}`} className="text-sm font-bold text-gate-text hover:text-gate-orange transition-colors">
+                        {personalInfo.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl liquid-glass-card flex items-center gap-4">
+                    <div className="p-3 rounded-xl bg-orange-100 border border-orange-200 text-gate-orange">
+                      <Icons.MapPin />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-mono uppercase text-gate-muted font-semibold">Location</span>
+                      <p className="text-sm font-bold text-gate-text">
+                        Uva Wellassa University, Badulla / Sri Lanka
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl liquid-glass-card flex items-center gap-4">
+                    <div className="p-3 rounded-xl bg-orange-100 border border-orange-200 text-gate-orange">
+                      <Icons.Clock />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-mono uppercase text-gate-muted font-semibold">Response Window</span>
+                      <p className="text-sm font-bold text-gate-text">
+                        Typically responds within 24 hours
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs font-mono text-gate-subtext">
+                  <span className="text-gate-orange font-bold block mb-1">AVAILABILITY STATUS:</span>
+                  Open to internship opportunities, academic collaboration, and commercial contracts.
+                </div>
+              </div>
+
+              {/* Right Column: Clean Form */}
+              <div className="lg:col-span-7">
+                <div className="p-6 sm:p-8 rounded-3xl liquid-glass relative">
+                  
+                  <div className="flex items-center justify-between mb-6">
+                    <div>
+                      <h4 className="text-lg font-bold text-gate-text">
+                        Send a Message
+                      </h4>
+                      <p className="text-xs text-gate-muted">
+                        Enter your details below and I will get back to you directly.
+                      </p>
+                    </div>
+                    <LiquidTrafficLights />
+                  </div>
+
+                  {status.submitted && (
+                    <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-sm flex items-center gap-3 animate-fadeIn">
+                      <span className="text-emerald-600"><Icons.CheckCircle /></span>
+                      <span className="font-medium">Thank you! Your message has been sent successfully. I will get back to you shortly.</span>
+                    </div>
+                  )}
+
+                  {status.error && (
+                    <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-800 text-sm flex items-center gap-3 animate-fadeIn">
+                      <span className="font-medium">{status.error}</span>
+                    </div>
+                  )}
+
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                      <label htmlFor="name" className="block text-xs font-mono uppercase text-gate-subtext mb-2 font-semibold">
+                        Full Name <span className="text-gate-orange">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="e.g. Jane Smith"
+                        required
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="email" className="block text-xs font-mono uppercase text-gate-subtext mb-2 font-semibold">
+                        Email Address <span className="text-gate-orange">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="e.g. jane@company.com"
+                        required
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="message" className="block text-xs font-mono uppercase text-gate-subtext mb-2 font-semibold">
+                        Message <span className="text-gate-orange">*</span>
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        rows={5}
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Briefly describe your inquiry, project scope, or role specifications..."
+                        required
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all resize-y"
+                      ></textarea>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={status.submitting}
+                      className="w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white gate-btn disabled:opacity-50 rounded-xl"
+                    >
+                      {status.submitting ? (
+                        <span>Sending Message...</span>
+                      ) : (
+                        <span className="flex items-center gap-2">
+                          <Icons.Send />
+                          <span>Send Message</span>
+                        </span>
+                      )}
+                    </button>
+                  </form>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+      );
+    }
+
+    // ==========================================
+    // 7. Footer Component
+    // ==========================================
+    function Footer() {
+      const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const currentYear = new Date().getFullYear();
+
+      return (
+        <footer className="relative border-t border-gate-border text-gate-muted py-12 px-4 sm:px-6 lg:px-8 bg-white/40">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            {/* Brand Monogram */}
+            <div className="flex items-center space-x-3 text-left">
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-orange-100 border border-orange-200 text-gate-orange font-mono font-bold text-sm">
+                CS
+              </div>
+              <div>
+                <p className="text-sm font-bold text-gate-text">
+                  {personalInfo.name}
+                </p>
+                <p className="text-xs font-mono text-gate-muted">
+                  {personalInfo.institution}
+                </p>
+              </div>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center space-x-3 p-1.5 rounded-2xl liquid-glass">
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-xl text-gate-subtext hover:text-gate-orange hover:bg-orange-50 transition-all duration-200"
+              >
+                <Icons.Linkedin />
+              </a>
+
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="p-2.5 rounded-xl text-gate-subtext hover:text-gate-orange hover:bg-orange-50 transition-all duration-200"
+              >
+                <Icons.Github />
+              </a>
+
+              <a
+                href={`mailto:${personalInfo.email}`}
+                aria-label="Send Email"
+                className="p-2.5 rounded-xl text-gate-subtext hover:text-gate-orange hover:bg-orange-50 transition-all duration-200"
+              >
+                <Icons.Mail />
+              </a>
+
+              <button
+                onClick={scrollToTop}
+                aria-label="Back to Top"
+                className="p-2.5 rounded-xl text-gate-subtext hover:text-gate-orange hover:bg-orange-50 transition-all duration-200 border-l border-gate-border ml-1"
+              >
+                <Icons.ArrowUp />
+              </button>
+            </div>
+
+            {/* Copyright */}
+            <div className="text-xs font-mono text-gate-muted text-center md:text-right">
+              <p>© {currentYear} {personalInfo.name}. All rights reserved.</p>
+              <p className="mt-0.5 text-gate-muted font-medium">Golden Gate Light Liquid Glass Material</p>
+            </div>
+
+          </div>
+        </footer>
+      );
+    }
+
+    // ==========================================
+    // Master App Component
+    // ==========================================
+    function App() {
+      const [activeSection, setActiveSection] = useState('hero');
+
+      useEffect(() => {
+        const handleScroll = () => {
+          const sections = ['hero', 'about', 'skills', 'projects', 'contact'];
+          const scrollPosition = window.scrollY + 250;
+
+          for (const section of sections) {
+            const element = document.getElementById(section);
+            if (element) {
+              const top = element.offsetTop;
+              const height = element.offsetHeight;
+              if (scrollPosition >= top && scrollPosition < top + height) {
+                setActiveSection(section);
+                break;
+              }
+            }
+          }
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      return (
+        <div className="min-h-screen text-gate-text">
+          <Navbar activeSection={activeSection} />
+          <main>
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+
+    // Render the React application
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
