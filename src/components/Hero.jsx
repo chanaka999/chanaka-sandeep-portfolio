@@ -129,11 +129,10 @@ export default function Hero() {
               aria-hidden={photoOpacity === 0}
             >
               <img
-                src="/images/chanaka-bg.jpg"
+                src="/images/chanaka-cutout.png"
                 alt="Chanaka Sandeep"
-                className="absolute inset-0 w-full h-full object-cover object-top"
+                className="absolute inset-0 w-full h-full object-contain object-bottom"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#fbf9f5]/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#fbf9f5] lg:via-transparent lg:to-transparent" />
             </div>
           </div>
         </div>
