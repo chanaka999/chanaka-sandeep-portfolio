@@ -42,6 +42,24 @@
 }
 
 /* ========================================================
+   PRELOADER — "INITIALIZING SYSTEM" loading screen
+   ======================================================== */
+
+@keyframes preloaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.preloader-ring {
+  animation: preloaderSpin 8s linear infinite;
+}
+
+.preloader-bar {
+  transition: width 0.15s ease;
+}
+
+/* ========================================================
    GOLDEN GATE LIQUID GLASS ARCHITECTURE (LIGHT THEME)
    ======================================================== */
 

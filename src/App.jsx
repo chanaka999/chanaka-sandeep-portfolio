@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
+import Preloader from './components/Preloader';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -9,6 +10,7 @@ import Footer from './components/Footer';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,6 +36,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#fbf9f5] text-[#1c1917] selection:bg-[#d9381e] selection:text-white relative overflow-x-hidden">
+      {loading && <Preloader onFinish={() => setLoading(false)} />}
       {/* Fixed Full-Viewport Portrait Background with Golden Gate Mist Overlay */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div
