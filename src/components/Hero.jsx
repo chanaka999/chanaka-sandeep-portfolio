@@ -117,10 +117,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: portrait photo — fades out on scroll down */}
-          <div className="lg:col-span-5">
+          {/* Right: portrait photo, full-bleed to the hero edges — fades out on scroll down */}
+          <div className="lg:col-span-5 lg:-mr-8 lg:-mt-28 lg:-mb-16 lg:self-stretch">
             <div
-              className="relative mx-auto max-w-sm lg:max-w-none"
+              className="relative h-full min-h-[420px] lg:min-h-[560px] overflow-hidden"
               style={{
                 opacity: photoOpacity,
                 transform: `translateY(-${photoTranslate}px)`,
@@ -128,20 +128,12 @@ export default function Hero() {
               }}
               aria-hidden={photoOpacity === 0}
             >
-              <div className="liquid-glass-card p-3 rounded-[2rem]">
-                <div className="relative rounded-3xl overflow-hidden aspect-[3/4] bg-[#f5f1ea]">
-                  <img
-                    src="/images/chanaka-bg.jpg"
-                    alt="Chanaka Sandeep"
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1c1917]/25 via-transparent to-transparent" />
-                </div>
-              </div>
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap liquid-glass-pill px-4 py-2 rounded-full text-xs font-mono text-[#44403c] shadow-sm">
-                <span className="text-[#d9381e] font-semibold">Chanaka Sandeep</span>
-                {' · Industrial IT'}
-              </div>
+              <img
+                src="/images/chanaka-bg.jpg"
+                alt="Chanaka Sandeep"
+                className="absolute inset-0 w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#fbf9f5]/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#fbf9f5] lg:via-transparent lg:to-transparent" />
             </div>
           </div>
         </div>

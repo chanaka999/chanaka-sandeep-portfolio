@@ -294,25 +294,6 @@
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
   
-  <!-- Fixed Full-Viewport Portrait Background with Golden Gate Mist Overlay -->
-  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-    <!-- Ambient blurred fill for ultra-wide screens -->
-    <div 
-      class="absolute inset-0 bg-cover bg-no-repeat scale-110 blur-2xl opacity-55"
-      style="background-image: url('./public/images/chanaka-bg.jpg'); background-position: center 20%;"
-    ></div>
-    <!-- Main crisp background photo -->
-    <div 
-      class="absolute inset-0 bg-cover bg-no-repeat"
-      style="background-image: url('./public/images/chanaka-bg.jpg'); background-position: center 14%;"
-    ></div>
-    <!-- Warm Golden Gate Morning Mist scrim for high readability & light liquid glass refraction -->
-    <div 
-      class="absolute inset-0"
-      style="background: linear-gradient(180deg, rgba(251, 249, 245, 0.36) 0%, rgba(251, 249, 245, 0.54) 50%, rgba(251, 249, 245, 0.78) 100%);"
-    ></div>
-  </div>
-
   <!-- Fluid Golden Gate Sunset Orbs drifting softly over the mist -->
   <div class="golden-orb-orange" style="top: -100px; left: 16%;"></div>
   <div class="golden-orb-amber" style="top: 36%; right: -6%;"></div>
@@ -958,10 +939,10 @@
                 </div>
               </div>
 
-              {/* Right: portrait photo — fades out on scroll down */}
-              <div className="lg:col-span-5">
+              {/* Right: portrait photo, full-bleed to the hero edges — fades out on scroll down */}
+              <div className="lg:col-span-5 lg:-mr-8 lg:-mt-28 lg:-mb-16 lg:self-stretch">
                 <div
-                  className="relative mx-auto max-w-sm lg:max-w-none"
+                  className="relative h-full min-h-[420px] lg:min-h-[560px] overflow-hidden"
                   style={{
                     opacity: photoOpacity,
                     transform: `translateY(-${photoTranslate}px)`,
@@ -969,20 +950,12 @@
                   }}
                   aria-hidden={photoOpacity === 0}
                 >
-                  <div className="liquid-glass-card p-3 rounded-[2rem]">
-                    <div className="relative rounded-3xl overflow-hidden aspect-[3/4] bg-gate-canvas">
-                      <img
-                        src="./public/images/chanaka-bg.jpg"
-                        alt="Chanaka Sandeep"
-                        className="w-full h-full object-cover object-top"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#1c1917]/25 via-transparent to-transparent" />
-                    </div>
-                  </div>
-                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap liquid-glass-pill px-4 py-2 rounded-full text-xs font-mono text-gate-subtext shadow-sm">
-                    <span className="text-gate-orange font-semibold">Chanaka Sandeep</span>
-                    {' · Industrial IT'}
-                  </div>
+                  <img
+                    src="./public/images/chanaka-bg.jpg"
+                    alt="Chanaka Sandeep"
+                    className="absolute inset-0 w-full h-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#fbf9f5]/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#fbf9f5] lg:via-transparent lg:to-transparent" />
                 </div>
               </div>
             </div>

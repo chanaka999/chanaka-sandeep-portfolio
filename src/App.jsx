@@ -37,21 +37,6 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#fbf9f5] text-[#1c1917] selection:bg-[#d9381e] selection:text-white relative overflow-x-hidden">
       {loading && <Preloader onFinish={() => setLoading(false)} />}
-      {/* Fixed Full-Viewport Portrait Background with Golden Gate Mist Overlay */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat scale-110 blur-2xl opacity-55"
-          style={{ backgroundImage: "url('/images/chanaka-bg.jpg')", backgroundPosition: 'center 20%' }}
-        />
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat"
-          style={{ backgroundImage: "url('/images/chanaka-bg.jpg')", backgroundPosition: 'center 14%' }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(251, 249, 245, 0.36) 0%, rgba(251, 249, 245, 0.54) 50%, rgba(251, 249, 245, 0.78) 100%)' }}
-        />
-      </div>
 
       {/* Golden Gate Sunset Liquid Ambient Light Orbs */}
       <div className="golden-orb-orange" style={{ top: '-100px', left: '16%' }} />
