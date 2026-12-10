@@ -861,7 +861,7 @@
       const photoTranslate = Math.min(scrollY * 0.25, 120);
 
       return (
-        <section id="hero" className="relative min-h-[96vh] flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <section id="hero" className="relative min-h-[96vh] flex items-center pt-28 pb-16 lg:pb-0 px-4 sm:px-6 lg:px-8 overflow-hidden">
           {/* Bright airy mist veil on first page so Antigravity particles & typography pop cleanly */}
           <div
             className="absolute inset-0 pointer-events-none z-0"
@@ -873,9 +873,9 @@
           <AntigravityParticles />
 
           <div className="relative max-w-7xl mx-auto z-10 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
               {/* Left: details, left-aligned */}
-              <div className="lg:col-span-7 text-left">
+              <div className="lg:col-span-7 lg:row-start-1 text-left flex flex-col justify-center">
                 <div className="px-4 py-8 sm:py-12 sm:px-0">
                   {/* Interactive Rotating Role Pill */}
                   <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-gate-subtext mb-7 shadow-sm">
@@ -939,10 +939,10 @@
                 </div>
               </div>
 
-              {/* Right: portrait photo, full-bleed to the hero edges — fades out on scroll down */}
-              <div className="lg:col-span-5 lg:-mr-8 lg:-mt-28 lg:self-stretch">
+              {/* Right: portrait photo, full height of the hero and flush to its bottom edge — fades out on scroll down */}
+              <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8">
                 <div
-                  className="relative aspect-[3/4] overflow-hidden"
+                  className="relative aspect-[3/4] lg:aspect-auto lg:h-full overflow-hidden"
                   style={{
                     opacity: photoOpacity,
                     transform: `translateY(-${photoTranslate}px)`,
@@ -957,47 +957,47 @@
                   />
                 </div>
               </div>
-            </div>
 
-            {/* Liquid Glass Metric Cards (Morning Mist Style) */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl pt-16 text-left">
+              {/* Liquid Glass Metric Cards (Morning Mist Style) */}
+              <div className="lg:col-span-7 lg:row-start-2 grid grid-cols-2 gap-4 pt-2 pb-16 text-left">
 
-              <div className="liquid-glass-card p-4 rounded-2xl">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Academic</span>
-                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                <div className="liquid-glass-card p-4 rounded-2xl">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Academic</span>
+                    <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                  </div>
+                  <p className="text-sm font-bold text-gate-text">B.Sc. in IIT (Hons)</p>
+                  <p className="text-xs text-gate-muted">Uva Wellassa University</p>
                 </div>
-                <p className="text-sm font-bold text-gate-text">B.Sc. in IIT (Hons)</p>
-                <p className="text-xs text-gate-muted">Uva Wellassa University</p>
-              </div>
 
-              <div className="liquid-glass-card p-4 rounded-2xl">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Verification</span>
-                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                <div className="liquid-glass-card p-4 rounded-2xl">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Verification</span>
+                    <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                  </div>
+                  <p className="text-sm font-bold text-gate-text">Manual QA & BA</p>
+                  <p className="text-xs text-gate-muted">Test Case Coverage</p>
                 </div>
-                <p className="text-sm font-bold text-gate-text">Manual QA & BA</p>
-                <p className="text-xs text-gate-muted">Test Case Coverage</p>
-              </div>
 
-              <div className="liquid-glass-card p-4 rounded-2xl">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Process</span>
-                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                <div className="liquid-glass-card p-4 rounded-2xl">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Process</span>
+                    <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                  </div>
+                  <p className="text-sm font-bold text-gate-text">Agile & Scrum</p>
+                  <p className="text-xs text-gate-muted">Sprint Delivery</p>
                 </div>
-                <p className="text-sm font-bold text-gate-text">Agile & Scrum</p>
-                <p className="text-xs text-gate-muted">Sprint Delivery</p>
-              </div>
 
-              <div className="liquid-glass-card p-4 rounded-2xl">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Business</span>
-                  <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                <div className="liquid-glass-card p-4 rounded-2xl">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-mono uppercase tracking-wider text-gate-orange font-semibold">Business</span>
+                    <div className="w-2 h-2 rounded-full bg-gate-orange"></div>
+                  </div>
+                  <p className="text-sm font-bold text-gate-text">Chanaka Enterprises</p>
+                  <p className="text-xs text-gate-muted">Structural Fabrication</p>
                 </div>
-                <p className="text-sm font-bold text-gate-text">Chanaka Enterprises</p>
-                <p className="text-xs text-gate-muted">Structural Fabrication</p>
-              </div>
 
+              </div>
             </div>
 
           </div>

@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[96vh] flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative min-h-[96vh] flex items-center pt-28 pb-16 lg:pb-0 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Airy mist veil on first page so Antigravity particles & typography pop cleanly */}
       <div
@@ -50,9 +50,9 @@ export default function Hero() {
       <AntigravityParticles />
 
       <div className="relative max-w-7xl mx-auto z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           {/* Left: details, left-aligned */}
-          <div className="lg:col-span-7 text-left">
+          <div className="lg:col-span-7 lg:row-start-1 text-left flex flex-col justify-center">
             <div className="px-4 py-8 sm:py-12 sm:px-0">
               {/* Interactive Rotating Role Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-[#44403c] mb-7 shadow-sm">
@@ -117,10 +117,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: portrait photo, full-bleed to the hero edges — fades out on scroll down */}
-          <div className="lg:col-span-5 lg:-mr-8 lg:-mt-28 lg:self-stretch">
+          {/* Right: portrait photo, full height of the hero and flush to its bottom edge — fades out on scroll down */}
+          <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8">
             <div
-              className="relative aspect-[3/4] overflow-hidden"
+              className="relative aspect-[3/4] lg:aspect-auto lg:h-full overflow-hidden"
               style={{
                 opacity: photoOpacity,
                 transform: `translateY(-${photoTranslate}px)`,
@@ -135,44 +135,44 @@ export default function Hero() {
               />
             </div>
           </div>
-        </div>
 
-        {/* Liquid Glass Metric Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl pt-16 text-left">
-          <div className="liquid-glass-card p-4 rounded-2xl">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Academic</span>
-              <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+          {/* Liquid Glass Metric Cards */}
+          <div className="lg:col-span-7 lg:row-start-2 grid grid-cols-2 gap-4 pt-2 pb-16 text-left">
+            <div className="liquid-glass-card p-4 rounded-2xl">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Academic</span>
+                <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+              </div>
+              <p className="text-sm font-bold text-[#1c1917]">B.Sc. in IIT (Hons)</p>
+              <p className="text-xs text-[#78716c]">Uva Wellassa University</p>
             </div>
-            <p className="text-sm font-bold text-[#1c1917]">B.Sc. in IIT (Hons)</p>
-            <p className="text-xs text-[#78716c]">Uva Wellassa University</p>
-          </div>
 
-          <div className="liquid-glass-card p-4 rounded-2xl">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Verification</span>
-              <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+            <div className="liquid-glass-card p-4 rounded-2xl">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Verification</span>
+                <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+              </div>
+              <p className="text-sm font-bold text-[#1c1917]">Manual QA & BA</p>
+              <p className="text-xs text-[#78716c]">Test Case Coverage</p>
             </div>
-            <p className="text-sm font-bold text-[#1c1917]">Manual QA & BA</p>
-            <p className="text-xs text-[#78716c]">Test Case Coverage</p>
-          </div>
 
-          <div className="liquid-glass-card p-4 rounded-2xl">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Process</span>
-              <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+            <div className="liquid-glass-card p-4 rounded-2xl">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Process</span>
+                <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+              </div>
+              <p className="text-sm font-bold text-[#1c1917]">Agile & Scrum</p>
+              <p className="text-xs text-[#78716c]">Sprint Delivery</p>
             </div>
-            <p className="text-sm font-bold text-[#1c1917]">Agile & Scrum</p>
-            <p className="text-xs text-[#78716c]">Sprint Delivery</p>
-          </div>
 
-          <div className="liquid-glass-card p-4 rounded-2xl">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Business</span>
-              <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+            <div className="liquid-glass-card p-4 rounded-2xl">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Business</span>
+                <div className="w-2 h-2 rounded-full bg-[#d9381e]"></div>
+              </div>
+              <p className="text-sm font-bold text-[#1c1917]">Chanaka Enterprises</p>
+              <p className="text-xs text-[#78716c]">Structural Fabrication</p>
             </div>
-            <p className="text-sm font-bold text-[#1c1917]">Chanaka Enterprises</p>
-            <p className="text-xs text-[#78716c]">Structural Fabrication</p>
           </div>
         </div>
 
