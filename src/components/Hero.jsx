@@ -129,9 +129,9 @@ export default function Hero() {
               aria-hidden={photoOpacity === 0}
             >
               <img
-                src="/images/chanaka-cutout.png"
+                src="/images/chanaka-photo.png"
                 alt="Chanaka Sandeep"
-                className="absolute inset-0 w-full h-full object-contain object-bottom"
+                className="absolute inset-0 w-full h-full object-cover object-top"
               />
             </div>
           </div>
