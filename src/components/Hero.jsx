@@ -118,7 +118,7 @@ export default function Hero() {
           </div>
 
           {/* Right: portrait photo, full-bleed to the hero edges — fades out on scroll down */}
-          <div className="lg:col-span-5 lg:-mr-8 lg:-mt-28 lg:-mb-16 lg:self-stretch">
+          <div className="lg:col-span-5 lg:-mr-8 lg:-mt-28 lg:self-stretch">
             <div
               className="relative h-full min-h-[420px] lg:min-h-[560px] overflow-hidden"
               style={{
@@ -138,7 +138,7 @@ export default function Hero() {
         </div>
 
         {/* Liquid Glass Metric Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl pt-10 text-left">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl pt-16 text-left">
           <div className="liquid-glass-card p-4 rounded-2xl">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-mono uppercase tracking-wider text-[#d9381e] font-semibold">Academic</span>
