@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Mail, Layers } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import AntigravityParticles from './AntigravityParticles';
 import RocketPhoto from './RocketPhoto';
 
 const ROLES = [
@@ -55,7 +54,6 @@ export default function Hero() {
         }}
       />
 
-      <AntigravityParticles />
 
       <div className="relative max-w-7xl mx-auto z-10 w-full flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto] gap-6 lg:gap-10 items-stretch flex-1">
