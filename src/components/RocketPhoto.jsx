@@ -88,7 +88,7 @@ export default function RocketPhoto({ src, alt }) {
           ringRadius: 0.87 + Math.random() * 0.27,
           phase: Math.random() * Math.PI * 2,
           // Dissolve sweeps across the photo instead of bursting at once.
-          delay: u * 0.18 + Math.random() * 0.05,
+          delay: (1 - v) * 0.38 + Math.random() * 0.05,
         });
       }
     }
@@ -128,16 +128,19 @@ export default function RocketPhoto({ src, alt }) {
       const travelP = reduced ? 0 : clamp01((smoothY - 700) / travelRange);
       const endAlpha = 1 - clamp01((travelP - 0.96) / 0.04);
 
-      // Slow crossfade from solid photo to dust, so the vanish starts cleanly.
-      img.style.opacity = reduced
-        ? String(1 - clamp01(window.scrollY / 450))
-        : String(1 - clamp01(formP / 0.22));
-      const dustIn = clamp01(formP / 0.18);
+      if (reduced) {
+        img.style.opacity = String(1 - clamp01(window.scrollY / 450));
+      }
 
       if (formP <= 0.001 || endAlpha <= 0.01) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         canvas.style.display = 'none';
+        if (!reduced && formP <= 0.001) {
+          img.style.opacity = '1';
+          img.style.webkitMaskImage = '';
+          img.style.maskImage = '';
+        }
         return;
       }
       canvas.style.display = 'block';
@@ -164,6 +167,25 @@ export default function RocketPhoto({ src, alt }) {
       const offX = rect.left + (rect.width - dispW) / 2;
       const offY = rect.top; // object-top
       const homeSpacing = dispW / COLS;
+
+      // The photo itself crumbles from the legs upward: a mask erodes the
+      // solid photo from the bottom, in sync with the dust starting there.
+      if (!reduced) {
+        const frontV = 1 - clamp01(formP / 0.38);
+        const frontBox = clamp01((frontV * dispH) / rect.height);
+        if (frontBox >= 0.999) {
+          img.style.opacity = '1';
+          img.style.webkitMaskImage = '';
+          img.style.maskImage = '';
+        } else if (frontBox <= 0.001) {
+          img.style.opacity = '0';
+        } else {
+          img.style.opacity = '1';
+          const mask = `linear-gradient(to bottom, black ${Math.max(0, frontBox * 100 - 4)}%, transparent ${frontBox * 100 + 5}%)`;
+          img.style.webkitMaskImage = mask;
+          img.style.maskImage = mask;
+        }
+      }
 
       // Rocket centre and heading.
       const start = pathAt(0, vw, vh);
@@ -200,8 +222,8 @@ export default function RocketPhoto({ src, alt }) {
 
       for (const pt of particles) {
         const local = clamp01((formP - pt.delay) / (1 - pt.delay));
-        const s = easeOut(clamp01((local - 0.22) / 0.4));
-        const f = easeInOut(clamp01((local - 0.52) / 0.42));
+        const s = easeOut(clamp01((local - 0.08) / 0.38));
+        const f = easeInOut(clamp01((local - 0.45) / 0.42));
         const dust = s * (1 - f);
         const flow = dust + ringAmt * (1 - ringAmt) * 2.2;
 
@@ -231,7 +253,9 @@ export default function RocketPhoto({ src, alt }) {
         const y = lerp(scatY, targY, f);
         const size = lerp(lerp(homeSpacing * 1.25, 4.8, s), 4.6, f) * (1 + ringAmt * 0.12);
         const flicker = 0.72 + 0.28 * Math.sin(time * 0.004 + pt.phase);
-        ctx.globalAlpha = endAlpha * dustIn * 0.92 * (1 - 0.18 * dust)
+        const fadeIn = clamp01(local / 0.1);
+        const edgeFade = homeX < rect.left - 4 || homeX > rect.right + 4 || homeY > rect.bottom + 4 ? 0.2 : 1;
+        ctx.globalAlpha = endAlpha * fadeIn * edgeFade * 0.92 * (1 - 0.18 * dust)
           * lerp(1, flicker, Math.max(dust, ringAmt * 0.7));
         ctx.drawImage(pt.sprite, x - size / 2, y - size / 2, size, size);
       }
