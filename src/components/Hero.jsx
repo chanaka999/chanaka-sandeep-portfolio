@@ -41,10 +41,10 @@ export default function Hero() {
 
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex flex-col pt-24 pb-10 lg:pt-24 lg:pb-0 px-4 sm:px-6 lg:px-8 overflow-hidden"
-    >
+    <section id="hero" className="relative lg:min-h-[220vh] px-4 sm:px-6 lg:px-8">
+      {/* Pinned viewport: hero stays still while the photo crumbles into
+          dust and forms the rocket, then the page scrolls on. */}
+      <div className="relative min-h-screen lg:min-h-0 lg:sticky lg:top-0 lg:h-screen flex flex-col pt-24 pb-10 lg:pb-0 overflow-hidden">
       {/* Airy mist veil on first page so Antigravity particles & typography pop cleanly */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
@@ -195,6 +195,7 @@ export default function Hero() {
           </div>
         </div>
 
+      </div>
       </div>
     </section>
   );

@@ -132,9 +132,10 @@ export default function RocketPhoto({ src, alt }) {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const docH = document.documentElement.scrollHeight;
-      const formP = reduced ? 0 : clamp01(smoothY / 700);
-      const travelRange = Math.max(1, docH - vh - 700);
-      const travelP = reduced ? 0 : clamp01((smoothY - 700) / travelRange);
+      const pinDist = vw >= 1024 ? vh * 1.2 : 700;
+      const formP = reduced ? 0 : clamp01(smoothY / pinDist);
+      const travelRange = Math.max(1, docH - vh - pinDist);
+      const travelP = reduced ? 0 : clamp01((smoothY - pinDist) / travelRange);
       const endAlpha = 1 - clamp01((travelP - 0.96) / 0.04);
 
       if (reduced) {
