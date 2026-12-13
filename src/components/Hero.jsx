@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Download, Mail, Layers } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import AntigravityParticles from './AntigravityParticles';
+import RocketPhoto from './RocketPhoto';
 
 const ROLES = [
   'IT Project Management',
@@ -39,8 +40,6 @@ export default function Hero() {
 
   const scrollHintVisible = showScrollHint && scrollY < 40;
 
-  const photoOpacity = Math.max(0, 1 - scrollY / 450);
-  const photoTranslate = Math.min(scrollY * 0.25, 120);
 
   return (
     <section
@@ -152,23 +151,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: portrait photo, full height of the hero and flush to its bottom edge — fades out on scroll down */}
+          {/* Right: portrait photo, full height of the hero and flush to its bottom edge.
+              On scroll it breaks into pieces, forms a paper rocket and flies down. */}
           <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8">
-            <div
-              className="relative aspect-[3/4] lg:aspect-auto lg:h-full overflow-hidden"
-              style={{
-                opacity: photoOpacity,
-                transform: `translateY(-${photoTranslate}px)`,
-                pointerEvents: photoOpacity === 0 ? 'none' : 'auto',
-              }}
-              aria-hidden={photoOpacity === 0}
-            >
-              <img
-                src="/images/chanaka-photo.png"
-                alt="Chanaka Sandeep"
-                className="absolute inset-0 w-full h-full object-cover object-top"
-              />
-            </div>
+            <RocketPhoto src="/images/chanaka-photo.png" alt="Chanaka Sandeep" />
           </div>
 
           {/* Liquid Glass Metric Cards */}
