@@ -916,8 +916,8 @@
           u,
           v,
           sprite: spriteFor(colorBytes[i], colorBytes[i + 1], colorBytes[i + 2]),
-          scatterX: (Math.random() - 0.5) * 170 + (u - 0.5) * 80,
-          scatterY: -24 - Math.random() * 165 + (v - 0.5) * 55,
+          scatterX: (Math.random() - 0.5) * 130 + (u - 0.5) * 60,
+          scatterY: -20 - Math.random() * 140 + (v - 0.5) * 45,
           target: planePoint(),
           ringAngle: Math.random() * Math.PI * 2,
           ringRadius: 0.94 + Math.random() * 0.13,
@@ -946,7 +946,7 @@
 
     // The rocket's path down the page: a gentle S-curve across the screen.
     const pathAt = (t, vw, vh) => [
-      vw * (0.5 + 0.3 * Math.sin(t * Math.PI * 2.6 - 0.6)),
+      vw * (0.5 + 0.3 * Math.sin(t * Math.PI * 2.6 + 0.41)),
       vh * (0.6 + 0.07 * Math.sin(t * Math.PI * 5.2)),
     ];
 
@@ -1038,7 +1038,7 @@
       } else {
         const t = easeInOut(formP);
         centerX = lerp(rect.left + rect.width / 2, start[0], t);
-        centerY = lerp(rect.top + rect.height * 0.42, start[1], t);
+        centerY = lerp(rect.top + rect.height * 0.5, start[1], t);
         heading = 0.66;
       }
       const rocketScale = (0.75 + 0.25 * formP) * (1 - 0.3 * clamp01((travelP - 0.96) / 0.04));
@@ -1052,16 +1052,16 @@
 
       for (const pt of particles) {
         const local = clamp01((formP - pt.delay) / (1 - pt.delay));
-        const s = easeOut(clamp01((local - 0.08) / 0.38));
-        const f = easeInOut(clamp01((local - 0.45) / 0.42));
+        const s = easeOut(clamp01((local - 0.05) / 0.4));
+        const f = easeInOut(clamp01((local - 0.55) / 0.4));
         const dust = s * (1 - f);
         const flow = dust + ringAmt * (1 - ringAmt) * 2.2;
 
         const homeX = offX + pt.u * dispW;
         const homeY = offY + pt.v * dispH;
-        const flowX = Math.sin(homeY * 0.008 + time * 0.0011 + pt.phase) * 18 * flow
+        const flowX = Math.sin(homeY * 0.008 + time * 0.0011 + pt.phase) * 22 * flow
           + Math.sin(time * 0.0018 + pt.phase) * (5 * dust + 1.1 * f);
-        const flowY = Math.cos(homeX * 0.008 + time * 0.0009 + pt.phase) * 15 * flow
+        const flowY = Math.cos(homeX * 0.008 + time * 0.0009 + pt.phase) * 18 * flow
           + Math.cos(time * 0.0015 + pt.phase * 1.7) * (5 * dust + 1.1 * f);
         const scatX = homeX + pt.scatterX * s + flowX;
         const scatY = homeY + pt.scatterY * s + flowY;
