@@ -215,7 +215,10 @@ export default function CursorBuilder() {
         const r = item.el.getBoundingClientRect();
         const start = vh * 1.04;
         const end = vh * 0.66;
-        const raw = (start - r.top) / Math.max(1, start - end);
+        let raw = (start - r.top) / Math.max(1, start - end);
+        // At the very bottom (footer) there is no more scroll room:
+        // anything on screen finishes generating.
+        if (h.scrollTop + vh >= h.scrollHeight - 4 && r.top < vh) raw = 1;
         const delay = (item.depth || 0) * 0.22;
         const p = (raw - delay) / Math.max(0.2, 1 - delay);
         render(item, Math.max(0, Math.min(1, p)));
