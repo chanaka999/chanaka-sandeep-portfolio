@@ -902,37 +902,43 @@
     const spriteFor = (r, g, b) =>
       sprites[((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5)];
 
-    // Random point in a cartoon paper-airplane shape, nose right: top wing,
-    // body and a small bottom fin, with some dust along the outline and fold
-    // line so the plane reads clearly.
+    // Random point in a mouse-pointer shape: dust gathers into the cursor
+    // silhouette, with some dust along the outline so it reads clearly.
+    const CURSOR = [
+      [0.29, 0.23], // tip
+      [0.71, 0.5], // right wing
+      [0.5, 0.53], // notch
+      [0.59, 0.74], // tail bottom right
+      [0.51, 0.79], // tail bottom
+      [0.43, 0.57], // tail inner
+      [0.29, 0.68], // left bottom
+    ];
     const planePoint = () => {
-      const nose = [1, 0.38];
-      const topTail = [0.02, 0.08];
-      const fold = [0.38, 0.52];
-      const botTail = [0.06, 0.78];
-      const finTip = [0.3, 0.95];
-      if (Math.random() < 0.28) {
-        const edges = [
-          [nose, topTail],
-          [topTail, botTail],
-          [botTail, finTip],
-          [finTip, fold],
-          [fold, nose],
-        ];
-        const e = edges[Math.floor(Math.random() * edges.length)];
+      if (Math.random() < 0.3) {
+        const i = Math.floor(Math.random() * CURSOR.length);
+        const a = CURSOR[i];
+        const b = CURSOR[(i + 1) % CURSOR.length];
         const t = Math.random();
         return [
-          e[0][0] + t * (e[1][0] - e[0][0]) + (Math.random() - 0.5) * 0.015,
-          e[0][1] + t * (e[1][1] - e[0][1]) + (Math.random() - 0.5) * 0.015,
+          a[0] + t * (b[0] - a[0]) + (Math.random() - 0.5) * 0.015,
+          a[1] + t * (b[1] - a[1]) + (Math.random() - 0.5) * 0.015,
         ];
       }
+      // fan triangles from the tip
+      const tris = [
+        [CURSOR[0], CURSOR[1], CURSOR[2]],
+        [CURSOR[0], CURSOR[2], CURSOR[3]],
+        [CURSOR[0], CURSOR[3], CURSOR[4]],
+        [CURSOR[0], CURSOR[4], CURSOR[5]],
+        [CURSOR[0], CURSOR[5], CURSOR[6]],
+      ];
       const pick = Math.random();
       const tri =
-        pick < 0.5
-          ? [nose, topTail, fold]
-          : pick < 0.85
-            ? [nose, fold, botTail]
-            : [fold, botTail, finTip];
+        pick < 0.36 ? tris[0]
+        : pick < 0.55 ? tris[1]
+        : pick < 0.66 ? tris[2]
+        : pick < 0.78 ? tris[3]
+        : tris[4];
       let r1 = Math.random();
       let r2 = Math.random();
       if (r1 + r2 > 1) { r1 = 1 - r1; r2 = 1 - r2; }
@@ -1085,18 +1091,19 @@
       const rocketScale = (0.75 + 0.25 * formP) * (1 - 0.3 * clamp01((travelP - 0.96) / 0.04));
       const rocketW = Math.min(vw * 0.34, 380) * rocketScale;
       const rocketH = rocketW * 0.78;
-      const cosH = Math.cos(heading);
-      const sinH = Math.sin(heading);
+      const guideAngle = Math.max(-0.35, Math.min(0.35, (heading - Math.PI / 2) * 0.25));
+      const cosH = Math.cos(guideAngle);
+      const sinH = Math.sin(guideAngle);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
 
-      // Once the dust has gathered, it becomes a solid real paper plane:
+      // Once the dust has gathered, it becomes a solid mouse pointer:
       // the plane fades in as the dust fades out, and dissolves back into
       // dust for the ring stage and on scroll up.
-      const planeAlpha =
+      const guideAlpha =
         easeInOut(clamp01((formP - 0.9) / 0.1)) * (1 - ringAmt) * endAlpha;
-      const dustFade = 1 - planeAlpha * 0.92;
+      const dustFade = 1 - guideAlpha * 0.92;
 
       for (const pt of particles) {
         const local = clamp01((formP - pt.delay) / (1 - pt.delay));
@@ -1137,48 +1144,55 @@
         ctx.drawImage(pt.sprite, x - size / 2, y - size / 2, size, size);
       }
 
-      if (planeAlpha > 0.01) {
+      if (guideAlpha > 0.01) {
         const bob = Math.sin(time * 0.002) * 4 * clamp01(travelP * 6);
         ctx.save();
-        ctx.globalAlpha = planeAlpha;
+        ctx.globalAlpha = guideAlpha;
         ctx.translate(centerX, centerY + bob);
-        ctx.rotate(heading);
+        ctx.rotate(guideAngle);
         ctx.scale(rocketW, rocketH);
         ctx.translate(-0.5, -0.5);
-        const nose = [1, 0.38];
-        const topTail = [0.02, 0.08];
-        const fold = [0.38, 0.52];
-        const botTail = [0.06, 0.78];
-        const finTip = [0.3, 0.95];
-        const face = (pts, fill) => {
+        const cursorPath = () => {
           ctx.beginPath();
-          ctx.moveTo(pts[0][0], pts[0][1]);
-          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.moveTo(CURSOR[0][0], CURSOR[0][1]);
+          for (let i = 1; i < CURSOR.length; i++) {
+            ctx.lineTo(CURSOR[i][0], CURSOR[i][1]);
+          }
           ctx.closePath();
-          ctx.fillStyle = fill;
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(70,58,44,0.4)';
-          ctx.lineWidth = 1.6 / rocketW;
-          ctx.stroke();
         };
-        // soft shadow silhouette
+        // soft shadow
         ctx.save();
-        ctx.translate(0.025, 0.055);
-        face([nose, topTail, fold], 'rgba(90,70,50,0.16)');
-        face([nose, fold, botTail], 'rgba(90,70,50,0.16)');
-        face([fold, botTail, finTip], 'rgba(90,70,50,0.16)');
+        ctx.translate(0.02, 0.035);
+        cursorPath();
+        ctx.fillStyle = 'rgba(90,70,50,0.2)';
+        ctx.fill();
         ctx.restore();
-        // paper faces: bright top wing, shaded body, darker fin
-        const wingGrad = ctx.createLinearGradient(0, 0, 1, 0.6);
-        wingGrad.addColorStop(0, '#ffffff');
-        wingGrad.addColorStop(1, '#efe9dd');
-        face([nose, topTail, fold], wingGrad);
-        const bodyGrad = ctx.createLinearGradient(0, 0.4, 0.6, 1);
-        bodyGrad.addColorStop(0, '#e7dfd0');
-        bodyGrad.addColorStop(1, '#d8cdb8');
-        face([nose, fold, botTail], bodyGrad);
-        face([fold, botTail, finTip], '#c9bda6');
+        // solid white pointer with dark outline, like a real mouse cursor
+        cursorPath();
+        const cursorGrad = ctx.createLinearGradient(0.25, 0.2, 0.7, 0.8);
+        cursorGrad.addColorStop(0, '#ffffff');
+        cursorGrad.addColorStop(1, '#ece5d8');
+        ctx.fillStyle = cursorGrad;
+        ctx.fill();
+        ctx.strokeStyle = '#1c1917';
+        ctx.lineWidth = 2.4 / rocketW;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
         ctx.restore();
+
+        // click ripple at the cursor tip while it guides down the page
+        const tipX = centerX + ((CURSOR[0][0] - 0.5) * rocketW) * Math.cos(guideAngle)
+          - ((CURSOR[0][1] - 0.5) * rocketH) * Math.sin(guideAngle);
+        const tipY = centerY + bob + ((CURSOR[0][0] - 0.5) * rocketW) * Math.sin(guideAngle)
+          + ((CURSOR[0][1] - 0.5) * rocketH) * Math.cos(guideAngle);
+        for (let k = 0; k < 2; k++) {
+          const phase = ((time * 0.00045) + k * 0.5) % 1;
+          ctx.beginPath();
+          ctx.arc(tipX, tipY, 6 + phase * 30, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(217,56,30,${(1 - phase) * 0.35 * guideAlpha})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
       }
       ctx.globalAlpha = 1;
     };
