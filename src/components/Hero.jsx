@@ -55,7 +55,7 @@ export default function Hero() {
 
 
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <span className="giant-word" data-build>PORTFOLIO</span>
+        
       </div>
       <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
         <span className="sparkle" style={{ top: '24%', left: '42%' }} />
