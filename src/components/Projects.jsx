@@ -17,7 +17,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+    <section id="projects" className="section-reveal py-24 px-4 sm:px-6 lg:px-8 relative">
       <div className="max-w-7xl mx-auto">
         
         {/* Header with macOS Traffic Lights */}

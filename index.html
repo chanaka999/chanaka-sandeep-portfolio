@@ -290,6 +290,20 @@
     .animate-fadeIn {
       animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+/* Sections load in as the paper rocket arrives at them */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-reveal { opacity: 1; transform: none; transition: none; }
+}
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
@@ -850,7 +864,7 @@
     if (!wrap || !img) return;
     const canvas = document.createElement('canvas');
     canvas.style.cssText =
-      'position:fixed;inset:0;z-index:30;pointer-events:none;display:none;';
+      'position:fixed;inset:0;width:100vw;height:100vh;z-index:30;pointer-events:none;display:none;';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1314,7 +1328,7 @@
     // ==========================================
     function About() {
       return (
-        <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+        <section id="about" className="section-reveal py-24 px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-7xl mx-auto">
             
             {/* Header */}
@@ -1521,7 +1535,7 @@
         : skillsData.filter((group) => group.category === activeFilter);
 
       return (
-        <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+        <section id="skills" className="section-reveal py-24 px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-7xl mx-auto">
             
             {/* Header */}
@@ -1681,7 +1695,7 @@
       };
 
       return (
-        <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+        <section id="projects" className="section-reveal py-24 px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-7xl mx-auto">
             
             {/* Header */}
@@ -1927,7 +1941,7 @@
       };
 
       return (
-        <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+        <section id="contact" className="section-reveal py-24 px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-7xl mx-auto">
             
             {/* Header */}
@@ -2264,6 +2278,28 @@
 
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      // Each section loads in when the rocket guide reaches it.
+      useEffect(() => {
+        const els = document.querySelectorAll('.section-reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('visible'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach((el) => io.observe(el));
+        return () => io.disconnect();
       }, []);
 
       return (

@@ -24,7 +24,7 @@ export default function RocketPhoto({ src, alt }) {
     if (!wrap || !img) return;
     const canvas = document.createElement('canvas');
     canvas.style.cssText =
-      'position:fixed;inset:0;z-index:30;pointer-events:none;display:none;';
+      'position:fixed;inset:0;width:100vw;height:100vh;z-index:30;pointer-events:none;display:none;';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

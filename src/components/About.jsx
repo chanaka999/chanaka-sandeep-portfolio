@@ -4,7 +4,7 @@ import { personalInfo } from '../data/portfolioData';
 
 export default function About() {
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+    <section id="about" className="section-reveal py-24 px-4 sm:px-6 lg:px-8 relative">
       <div className="max-w-7xl mx-auto">
         
         {/* Header with macOS Traffic Lights */}
