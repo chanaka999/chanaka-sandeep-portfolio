@@ -723,6 +723,19 @@ section { scroll-margin-top: 80px; }
   #hero > div { height: auto; min-height: calc(100vh - 8px); padding-top: 92px; padding-bottom: 20px; }
 }
 #about { padding-top: 44px; padding-bottom: 56px; }
+
+/* Bottom metric boxes fully on first screen. */
+@media (min-width: 1024px) {
+  #hero > div { padding-top: 84px; padding-bottom: 12px; }
+  #hero .hero-name { font-size: clamp(44px, 5.2vw, 78px); margin-bottom: 6px; }
+  #hero .script-hello { font-size: clamp(26px, 2.6vw, 36px); }
+  #hero p { margin-bottom: 8px; }
+  #hero .liquid-glass-card { padding: 6px 12px; }
+}
+
+@media (min-width: 1024px) {
+  #hero .grid-cols-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
