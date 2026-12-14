@@ -82,7 +82,7 @@ export default function Hero() {
               {/* Main Headline */}
               <p className="script-hello" data-build>Hello, I'm</p>
               <h1 className="hero-name" data-build>
-                Chanaka<br />Sandeep<span className="text-[#e10600]">.</span>
+                Chanaka Sandeep<span className="text-[#e10600]">.</span>
               </h1>
 
               {/* Sub-headline */}
