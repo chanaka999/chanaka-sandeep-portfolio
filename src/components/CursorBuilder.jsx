@@ -61,13 +61,59 @@ export default function CursorBuilder() {
       if (el.classList.contains('built')) return;
       if (reduced) { el.classList.add('built'); return; }
       const r = el.getBoundingClientRect();
-      const tx = Math.max(8, r.left + Math.min(44, r.width * 0.12));
-      const ty = Math.max(8, r.top + Math.min(32, r.height * 0.2));
+      if (r.width < 4 || r.height < 4) { el.classList.add('built'); return; }
+      const delay = i * 170;
+      // Cursor flies to the element's top-left corner first.
       const sx = window.innerWidth / 2 + (Math.random() * 340 - 170);
       const sy = window.innerHeight * (0.2 + Math.random() * 0.55);
-      spawn(sx, sy, tx, ty, i * 115, () => {
-        el.classList.add('built', 'selecting');
-        setTimeout(() => el.classList.remove('selecting'), 980);
+      spawn(sx, sy, r.left, r.top, delay, () => {
+        // Then it drags a frame open: the frame is pulled from the
+        // top-left corner to the bottom-right, resizing as it goes,
+        // and the element loads inside the frame.
+        const frame = document.createElement('div');
+        frame.className = 'builder-frame';
+        frame.style.left = r.left + 'px';
+        frame.style.top = r.top + 'px';
+        frame.style.width = '14px';
+        frame.style.height = '14px';
+        frame.innerHTML = '<span class="fh tl"></span><span class="fh tr"></span><span class="fh bl"></span><span class="fh br"></span>';
+        layer.appendChild(frame);
+        const dragger = document.createElement('span');
+        dragger.className = 'builder-cursor';
+        dragger.style.left = r.left + 'px';
+        dragger.style.top = r.top + 'px';
+        layer.appendChild(dragger);
+        el.classList.add('built');
+        el.style.clipPath = 'inset(0 98% 96% 0)';
+        const dur = 680 + Math.min(520, r.width * 0.55);
+        const t0 = performance.now();
+        const step = (now) => {
+          const raw = Math.min(1, (now - t0) / dur);
+          const e = 1 - Math.pow(1 - raw, 3);
+          const w = 14 + (r.width - 14) * e;
+          const h = 14 + (r.height - 14) * e;
+          frame.style.width = w + 'px';
+          frame.style.height = h + 'px';
+          dragger.style.transform = `translate(${w}px,${h}px)`;
+          el.style.clipPath = `inset(0 ${100 - (w / r.width) * 100}% ${100 - (h / r.height) * 100}% 0)`;
+          if (raw < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.style.clipPath = '';
+            el.classList.add('selecting');
+            setTimeout(() => el.classList.remove('selecting'), 700);
+            frame.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260, fill: 'forwards' })
+              .onfinish = () => frame.remove();
+            dragger.animate(
+              [
+                { transform: `translate(${r.width}px,${r.height}px)`, opacity: 1 },
+                { transform: `translate(${r.width + 44}px,${r.height - 58}px) rotate(20deg)`, opacity: 0 },
+              ],
+              { duration: 540, delay: 300, easing: 'ease-out', fill: 'forwards' }
+            ).onfinish = () => dragger.remove();
+          }
+        };
+        requestAnimationFrame(step);
       });
     };
 

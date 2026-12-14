@@ -611,3 +611,19 @@ section { scroll-margin-top: 80px; }
   .build-target { opacity: 1; transform: none; }
   .cursor-ring, .ring-logo { animation: none; }
 }
+
+/* Frame a cursor drags open while the element loads inside it. */
+.builder-frame {
+  position: absolute;
+  border: 1.5px solid #e10600;
+  background: rgba(225, 6, 0, 0.05);
+  pointer-events: none;
+}
+.builder-frame .fh {
+  position: absolute; width: 9px; height: 9px;
+  background: #050505; border: 1.5px solid #e10600;
+}
+.builder-frame .fh.tl { left: -5px; top: -5px; }
+.builder-frame .fh.tr { right: -5px; top: -5px; }
+.builder-frame .fh.bl { left: -5px; bottom: -5px; }
+.builder-frame .fh.br { right: -5px; bottom: -5px; background: #e10600; }
