@@ -24,7 +24,7 @@ export default function CursorBuilder() {
     const targetsOf = (sec) => {
       let targets = [...sec.querySelectorAll('[data-build]')];
       if (!targets.length) {
-        targets = [...sec.querySelectorAll('h2, h3, p, .liquid-glass-card, .liquid-glass-pill, .apple-glass, li, img, form, input, textarea, select, button, a.gate-btn')].slice(0, 44);
+        targets = [...sec.querySelectorAll('h2, h3, p, .liquid-glass-card, .liquid-glass-pill, .liquid-glass, .apple-glass, li, img, form, input, textarea, select, button, a.gate-btn')].slice(0, 44);
       }
       return targets;
     };
@@ -47,6 +47,33 @@ export default function CursorBuilder() {
     items.forEach((item) => {
       item.depth = Math.min(2, items.filter((o) => o !== item && o.el.contains(item.el)).length);
     });
+
+    // Filter buttons re-render boxes: adopt new elements so they also
+    // generate with pointers, and drop elements that left the page.
+    const tracked = new Set(items.map((i) => i.el));
+    const observer = new MutationObserver(() => {
+      for (let i = items.length - 1; i >= 0; i--) {
+        if (!items[i].el.isConnected) {
+          if (items[i].frame) items[i].frame.remove();
+          if (items[i].agent) items[i].agent.item = null;
+          tracked.delete(items[i].el);
+          items.splice(i, 1);
+        }
+      }
+      document.querySelectorAll('section, footer').forEach((sec) => {
+        if (sec.id === 'hero') return;
+        targetsOf(sec).forEach((el, idx) => {
+          if (tracked.has(el)) return;
+          tracked.add(el);
+          el.classList.add('build-target');
+          const type = el.tagName === 'H2';
+          const item = { el, idx, frame: null, p: -1, hero: false, agent: null, type, depth: 0 };
+          item.depth = Math.min(2, items.filter((o) => o.el.contains(el)).length);
+          items.push(item);
+        });
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
 
     if (reduced) {
       items.forEach((item) => { item.el.classList.add('built'); item.el.style.clipPath = ''; });
@@ -212,6 +239,7 @@ export default function CursorBuilder() {
     };
     raf = requestAnimationFrame(tick);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(raf);
       layer.remove();
       bar.remove();
