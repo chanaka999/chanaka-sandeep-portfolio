@@ -86,7 +86,7 @@ export default function Hero() {
               </h1>
 
               {/* Sub-headline */}
-              <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#cdc6dd] mb-3 leading-relaxed">
+              <p data-build className="text-lg sm:text-xl md:text-2xl font-medium text-[#cdc6dd] mb-3 leading-relaxed">
                 Industrial Information Technology Undergraduate at{' '}
                 <span className="text-[#f4f1fa] border-b-2 border-[#e10600] pb-0.5 font-bold">
                   Uva Wellassa University
@@ -94,7 +94,7 @@ export default function Hero() {
               </p>
 
               {/* Narrative Lead */}
-              <p className="text-sm sm:text-base text-[#a79fc0] max-w-2xl mb-7 leading-relaxed font-normal">
+              <p data-build className="text-sm sm:text-base text-[#a79fc0] max-w-2xl mb-7 leading-relaxed font-normal">
                 Bridging software engineering, quality assurance, and real-world structural execution—building reliable digital products and leading practical business operations.
               </p>
 
