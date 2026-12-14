@@ -11,6 +11,7 @@ export default function Footer() {
 
   return (
     <footer className="relative border-t border-white/10 text-stealth-400 py-12 px-4 sm:px-6 lg:px-8">
+            <p className="footer-giant" aria-hidden="true">MAKE IT FEEL REAL</p>
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         
         {/* Brand Monogram */}

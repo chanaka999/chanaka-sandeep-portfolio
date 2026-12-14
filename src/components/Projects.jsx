@@ -34,7 +34,7 @@ export default function Projects() {
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Featured <span className="text-crimson">Projects</span>
+              Work That <span className="text-crimson">Speaks</span>
             </h2>
           </div>
           <p className="text-stealth-400 text-sm font-mono mt-2 sm:mt-0">

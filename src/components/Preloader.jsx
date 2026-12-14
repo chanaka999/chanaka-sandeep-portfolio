@@ -22,46 +22,24 @@ export default function Preloader({ onFinish }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0d0819] transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050506] transition-opacity duration-500 ${
         fading ? 'opacity-0' : 'opacity-100'
       }`}
       aria-label="Loading portfolio"
     >
-      {/* Rotating dashed ring with </> mark, like the reference loading screen */}
-      <div className="relative flex h-24 w-24 items-center justify-center">
-        <svg
-          className="preloader-ring absolute inset-0 h-full w-full"
-          viewBox="0 0 100 100"
-          fill="none"
-        >
-          <circle
-            cx="50"
-            cy="50"
-            r="46"
-            stroke="#f4f1fa"
-            strokeWidth="3"
-            strokeDasharray="5 7"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#e10600]" />
-        <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#e10600]" />
-        <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#e10600]" />
-        <span className="font-mono text-2xl font-bold tracking-tight text-[#f4f1fa]">
-          &lt;<span className="text-[#e10600]">/</span>&gt;
-        </span>
-      </div>
-
-      <p className="mt-8 font-mono text-xs font-medium tracking-[0.35em] text-[#a79fc0]">
-        INITIALIZING SYSTEM
-      </p>
-
-      <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#2e2450]">
-        <div
-          className="preloader-bar h-full rounded-full bg-[#e10600]"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-[#a79fc0] mb-3">Chanaka Sandeep</p>
+          <div className="flex overflow-hidden" aria-hidden="true">
+            {'PORTFOLIO'.split('').map((ch, i) => (
+              <span key={i} className="preloader-letter" style={{ animationDelay: `${i * 70}ms` }}>{ch}</span>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center gap-4">
+            <div className="h-[3px] w-52 overflow-hidden rounded-full bg-white/15">
+              <div className="preloader-bar h-full rounded-full bg-[#e10600]" style={{ width: `${progress}%` }} />
+            </div>
+            <span className="font-mono text-sm font-bold text-white">{Math.floor(progress)}%</span>
+          </div>
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.35em] text-[#a79fc0]">Loading</p>
     </div>
   );
 }

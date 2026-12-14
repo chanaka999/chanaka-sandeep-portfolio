@@ -58,6 +58,12 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
         <span className="giant-word">PORTFOLIO</span>
       </div>
+      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <span className="float-cursor" style={{ top: '18%', left: '6%', animationDelay: '0s' }} />
+        <span className="float-cursor small" style={{ top: '30%', right: '10%', animationDelay: '1.2s' }} />
+        <span className="float-cursor small" style={{ top: '64%', left: '12%', animationDelay: '2s' }} />
+        <span className="float-cursor" style={{ top: '72%', right: '16%', animationDelay: '0.6s' }} />
+      </div>
       <div className="relative max-w-7xl mx-auto z-10 w-full flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto] gap-6 lg:gap-10 items-stretch flex-1">
           {/* Left: details, left-aligned */}

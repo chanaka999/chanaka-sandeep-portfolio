@@ -56,7 +56,7 @@ export default function Contact() {
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Get In <span className="text-crimson">Touch</span>
+              Let's Work <span className="text-crimson">Together</span>
             </h2>
           </div>
           <p className="text-stealth-400 text-sm font-mono mt-2 sm:mt-0">

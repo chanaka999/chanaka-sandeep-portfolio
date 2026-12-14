@@ -127,9 +127,9 @@ export default function RocketPhoto({ src, alt }) {
         const skyAmt = clamp01(target[0] * 1.4);
         const pinkAmt = clamp01((target[0] - 0.45) * 1.6 + (target[1] - 0.55) * 0.9);
         const cursorSprite = spriteFor(
-          Math.round(mixc(mixc(0, 140, skyAmt), 235, pinkAmt)),
-          Math.round(mixc(mixc(175, 205, skyAmt), 70, pinkAmt)),
-          Math.round(mixc(mixc(195, 245, skyAmt), 175, pinkAmt))
+          Math.round(mixc(255, 225, pinkAmt)),
+          Math.round(mixc(255, 6, pinkAmt)),
+          Math.round(mixc(255, 0, pinkAmt))
         );
         particles.push({
           u,
@@ -327,7 +327,7 @@ export default function RocketPhoto({ src, alt }) {
 
       if (guideAlpha > 0.01) {
         const bob = Math.sin(time * 0.002) * 4 * clamp01(travelP * 6);
-        if (cursorImg.complete && cursorImg.naturalWidth > 0) {
+        if (false && cursorImg.complete && cursorImg.naturalWidth > 0) {
           ctx.save();
           ctx.globalAlpha = guideAlpha;
           ctx.translate(centerX, centerY + bob);
@@ -365,11 +365,11 @@ export default function RocketPhoto({ src, alt }) {
         cursorPath();
         const cursorGrad = ctx.createLinearGradient(0.25, 0.2, 0.7, 0.8);
         cursorGrad.addColorStop(0, '#ffffff');
-        cursorGrad.addColorStop(1, '#ece5d8');
+        cursorGrad.addColorStop(1, '#ffd9d4');
         ctx.fillStyle = cursorGrad;
         ctx.fill();
-        ctx.strokeStyle = '#f4f1fa';
-        ctx.lineWidth = 2.4 / rocketW;
+        ctx.strokeStyle = '#e10600';
+        ctx.lineWidth = 5 / rocketW;
         ctx.lineJoin = 'round';
         ctx.stroke();
         ctx.restore();
