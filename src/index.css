@@ -703,3 +703,10 @@ section { scroll-margin-top: 80px; }
 
 /* Name on one line. */
 #hero .hero-name { white-space: nowrap; font-size: clamp(34px, 4.4vw, 68px); }
+
+/* Balance empty spaces on first page. */
+@media (min-width: 1024px) {
+  #hero > div { min-height: 0; padding-top: 96px; padding-bottom: 28px; }
+  #hero .lg\:grid-rows-\[1fr_auto\] { grid-template-rows: auto auto; }
+  #hero .hero-name { font-size: clamp(40px, 4.8vw, 74px); }
+}
