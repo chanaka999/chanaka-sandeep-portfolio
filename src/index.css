@@ -543,3 +543,24 @@ body::before, body::after { display: none; }
   font-size: clamp(40px, 8vw, 110px);
 }
 section { scroll-margin-top: 80px; }
+
+/* Many white cursors drifting and working across the whole page,
+   like the reference video. */
+.cursor-field {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cursor-field .float-cursor { animation-name: cursorWander; }
+@keyframes cursorWander {
+  0% { transform: translate(0, 0) rotate(-8deg); }
+  25% { transform: translate(26px, -34px) rotate(10deg); }
+  50% { transform: translate(-14px, -58px) rotate(-4deg); }
+  75% { transform: translate(-34px, -22px) rotate(14deg); }
+  100% { transform: translate(0, 0) rotate(-8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-field .float-cursor { animation: none; }
+}
