@@ -62,13 +62,37 @@ export default function RocketPhoto({ src, alt }) {
     const spriteFor = (r, g, b) =>
       sprites[((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5)];
 
-    // Random point inside a paper-dart shape (two wing triangles), nose right.
+    // Random point in a cartoon paper-airplane shape, nose right: top wing,
+    // body and a small bottom fin, with some dust along the outline and fold
+    // line so the plane reads clearly.
     const planePoint = () => {
-      const nose = [1, 0.42];
-      const topTail = [0.02, 0.02];
-      const fold = [0.42, 0.6];
-      const botTail = [0.16, 0.98];
-      const tri = Math.random() < 0.55 ? [nose, topTail, fold] : [nose, fold, botTail];
+      const nose = [1, 0.38];
+      const topTail = [0.02, 0.08];
+      const fold = [0.38, 0.52];
+      const botTail = [0.06, 0.78];
+      const finTip = [0.3, 0.95];
+      if (Math.random() < 0.28) {
+        const edges = [
+          [nose, topTail],
+          [topTail, botTail],
+          [botTail, finTip],
+          [finTip, fold],
+          [fold, nose],
+        ];
+        const e = edges[Math.floor(Math.random() * edges.length)];
+        const t = Math.random();
+        return [
+          e[0][0] + t * (e[1][0] - e[0][0]) + (Math.random() - 0.5) * 0.015,
+          e[0][1] + t * (e[1][1] - e[0][1]) + (Math.random() - 0.5) * 0.015,
+        ];
+      }
+      const pick = Math.random();
+      const tri =
+        pick < 0.5
+          ? [nose, topTail, fold]
+          : pick < 0.85
+            ? [nose, fold, botTail]
+            : [fold, botTail, finTip];
       let r1 = Math.random();
       let r2 = Math.random();
       if (r1 + r2 > 1) { r1 = 1 - r1; r2 = 1 - r2; }
