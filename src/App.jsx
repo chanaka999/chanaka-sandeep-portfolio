@@ -7,6 +7,7 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CursorBuilder from './components/CursorBuilder';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -59,6 +60,7 @@ export default function App() {
   return (
     <div className="min-h-screen text-[#f4f1fa] selection:bg-[#e10600] selection:text-white relative overflow-x-hidden">
       {loading && <Preloader onFinish={() => setLoading(false)} />}
+      <CursorBuilder />
 
       {/* Golden Gate Sunset Liquid Ambient Light Orbs */}
       <div className="golden-orb-orange" style={{ top: '-100px', left: '16%' }} />
@@ -66,22 +68,6 @@ export default function App() {
       <div className="golden-orb-mist" style={{ bottom: '10%', left: '-6%' }} />
       <div className="aurora-rose" style={{ top: '58%', left: '-8%' }} />
       <div className="aurora-violet" style={{ top: '78%', right: '-10%' }} />
-      <div className="cursor-field" aria-hidden="true">
-        <span className="float-cursor " style={{ top: '12%', left: '4%', animationDelay: '0s', animationDuration: '7s' }} />
-        <span className="float-cursor small" style={{ top: '22%', left: '88%', animationDelay: '1.1s', animationDuration: '6s' }} />
-        <span className="float-cursor small" style={{ top: '34%', left: '12%', animationDelay: '2.2s', animationDuration: '8s' }} />
-        <span className="float-cursor " style={{ top: '44%', left: '92%', animationDelay: '0.6s', animationDuration: '7.5s' }} />
-        <span className="float-cursor small" style={{ top: '56%', left: '6%', animationDelay: '1.7s', animationDuration: '6.5s' }} />
-        <span className="float-cursor small" style={{ top: '66%', left: '84%', animationDelay: '2.8s', animationDuration: '8.5s' }} />
-        <span className="float-cursor " style={{ top: '76%', left: '16%', animationDelay: '0.3s', animationDuration: '7s' }} />
-        <span className="float-cursor small" style={{ top: '86%', left: '90%', animationDelay: '1.4s', animationDuration: '6s' }} />
-        <span className="float-cursor small" style={{ top: '18%', left: '58%', animationDelay: '2.5s', animationDuration: '9s' }} />
-        <span className="float-cursor small" style={{ top: '52%', left: '48%', animationDelay: '0.9s', animationDuration: '8s' }} />
-        <span className="float-cursor small" style={{ top: '70%', left: '38%', animationDelay: '3.1s', animationDuration: '7.2s' }} />
-        <span className="float-cursor small" style={{ top: '92%', left: '30%', animationDelay: '1.9s', animationDuration: '6.8s' }} />
-        <span className="float-cursor " style={{ top: '28%', left: '70%', animationDelay: '2.6s', animationDuration: '8.8s' }} />
-        <span className="float-cursor small" style={{ top: '62%', left: '66%', animationDelay: '0.4s', animationDuration: '7.7s' }} />
-      </div>
 
       {/* Main UI Container */}
       <div className="relative z-10">

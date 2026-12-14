@@ -27,11 +27,11 @@ export default function Preloader({ onFinish }) {
       }`}
       aria-label="Loading portfolio"
     >
-          <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-[#a79fc0] mb-3">Chanaka Sandeep</p>
-          <div className="flex overflow-hidden" aria-hidden="true">
-            {'PORTFOLIO'.split('').map((ch, i) => (
-              <span key={i} className="preloader-letter" style={{ animationDelay: `${i * 70}ms` }}>{ch}</span>
+          <div className="cursor-ring" aria-hidden="true">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span key={i} className="ring-cursor" style={{ transform: `rotate(${i * 30}deg) translateY(-74px)` }} />
             ))}
+            <span className="ring-logo">CS</span>
           </div>
           <div className="mt-6 flex items-center gap-4">
             <div className="h-[3px] w-52 overflow-hidden rounded-full bg-white/15">

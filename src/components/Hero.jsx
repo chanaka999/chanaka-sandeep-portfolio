@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Mail, Layers } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import RocketPhoto from './RocketPhoto';
 
 const ROLES = [
   'IT Project Management',
@@ -41,10 +40,10 @@ export default function Hero() {
 
 
   return (
-    <section id="hero" className="relative lg:min-h-[220vh] px-4 sm:px-6 lg:px-8">
+    <section id="hero" className="relative px-4 sm:px-6 lg:px-8">
       {/* Pinned viewport: hero stays still while the photo crumbles into
           dust and forms the rocket, then the page scrolls on. */}
-      <div className="relative min-h-screen lg:min-h-0 lg:sticky lg:top-0 lg:h-screen flex flex-col pt-24 pb-10 lg:pb-0 overflow-hidden">
+      <div className="relative min-h-screen flex flex-col pt-24 pb-10 overflow-hidden">
       {/* Airy mist veil on first page so Antigravity particles & typography pop cleanly */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
@@ -56,13 +55,9 @@ export default function Hero() {
 
 
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <span className="giant-word">PORTFOLIO</span>
+        <span className="giant-word" data-build>PORTFOLIO</span>
       </div>
       <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-        <span className="float-cursor" style={{ top: '18%', left: '6%', animationDelay: '0s' }} />
-        <span className="float-cursor small" style={{ top: '30%', right: '10%', animationDelay: '1.2s' }} />
-        <span className="float-cursor small" style={{ top: '64%', left: '12%', animationDelay: '2s' }} />
-        <span className="float-cursor" style={{ top: '72%', right: '16%', animationDelay: '0.6s' }} />
         <span className="sparkle" style={{ top: '24%', left: '42%' }} />
         <span className="sparkle" style={{ top: '58%', right: '6%' }} />
         <span className="sparkle" style={{ top: '80%', left: '34%' }} />
@@ -85,8 +80,8 @@ export default function Hero() {
               </div>
 
               {/* Main Headline */}
-              <p className="script-hello">Hello, I'm</p>
-              <h1 className="hero-name">
+              <p className="script-hello" data-build>Hello, I'm</p>
+              <h1 className="hero-name" data-build>
                 Chanaka<br />Sandeep<span className="text-[#e10600]">.</span>
               </h1>
 
@@ -104,7 +99,7 @@ export default function Hero() {
               </p>
 
               {/* Pill Call to Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center sm:justify-start justify-center gap-3.5">
+              <div data-build className="flex flex-col sm:flex-row items-center sm:justify-start justify-center gap-3.5">
                 <a
                   href={personalInfo.cvUrl}
                   download
@@ -162,13 +157,13 @@ export default function Hero() {
           {/* Right: portrait photo, full height of the hero and flush to its bottom edge.
               On scroll it breaks into pieces, forms a paper rocket and flies down. */}
           <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8 relative">
-            <RocketPhoto src="/images/chanaka-photo.png" alt="Chanaka Sandeep" />
+            <div data-build className="relative aspect-[3/4] lg:aspect-auto lg:h-full overflow-hidden"><img src="/images/chanaka-photo.png" alt="Chanaka Sandeep" className="absolute inset-0 w-full h-full object-cover object-top" /></div>
             <div className="photo-fade" aria-hidden="true" />
           </div>
 
           {/* Liquid Glass Metric Cards */}
           <div className="lg:col-span-7 lg:row-start-2 grid grid-cols-2 gap-3 pt-1 pb-2 text-left">
-            <div className="liquid-glass-card p-3.5 rounded-2xl">
+            <div data-build className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Academic</span>
                 <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
@@ -177,7 +172,7 @@ export default function Hero() {
               <p className="text-xs text-[#a79fc0]">Uva Wellassa University</p>
             </div>
 
-            <div className="liquid-glass-card p-3.5 rounded-2xl">
+            <div data-build className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Verification</span>
                 <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
@@ -186,7 +181,7 @@ export default function Hero() {
               <p className="text-xs text-[#a79fc0]">Test Case Coverage</p>
             </div>
 
-            <div className="liquid-glass-card p-3.5 rounded-2xl">
+            <div data-build className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Process</span>
                 <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
@@ -195,7 +190,7 @@ export default function Hero() {
               <p className="text-xs text-[#a79fc0]">Sprint Delivery</p>
             </div>
 
-            <div className="liquid-glass-card p-3.5 rounded-2xl">
+            <div data-build className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Business</span>
                 <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
