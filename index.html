@@ -2991,13 +2991,13 @@ section[id] { scroll-margin-top: 104px; }
 
           items.forEach((item) => {
             if (item.hero) {
-              const local = (now - heroStart - item.idx * 170) / 950;
+              const local = (now - heroStart - item.idx * 110) / 620;
               render(item, Math.max(0, Math.min(1, local)));
               return;
             }
             const r = item.el.getBoundingClientRect();
-            const start = vh * 0.94;
-            const end = vh * 0.38;
+            const start = vh * 1.04;
+            const end = vh * 0.66;
             const p = (start - r.top) / Math.max(1, start - end);
             render(item, Math.max(0, Math.min(1, p)));
           });
