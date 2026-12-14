@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-/* The same swarm of cursors works the whole page, like the video:
+/* Only 2-3 cursors work at a time, like the video:
    they appear once in a ring, build the first page, then travel with
    your scroll from section to section — dragging frames open, sizing
    them, swarming between tasks — never disappearing and reappearing
@@ -38,7 +38,7 @@ export default function CursorBuilder() {
 
     // One persistent swarm of 12 cursors for the whole page.
     const agents = [];
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 3; i++) {
       const el = document.createElement('span');
       el.className = 'builder-cursor swarm';
       layer.appendChild(el);
@@ -103,7 +103,12 @@ export default function CursorBuilder() {
       // The assigned swarm cursor sits on the frame's dragging corner.
       if (!item.agent) {
         const free = agents.find((a) => !a.item);
-        if (free) { free.item = item; item.agent = free; }
+        if (free) {
+          free.item = item;
+          item.agent = free;
+          free.x = r.left - 30;
+          free.y = r.top - 30;
+        }
       }
       if (item.agent) {
         item.agent.tx = r.left + w;
@@ -138,25 +143,14 @@ export default function CursorBuilder() {
       // viewport, gathering near the next section, like the video.
       const t = now * 0.001;
       agents.forEach((a) => {
-        if (!a.item) {
-          if (now < heroStart) {
-            // Opening ring.
-            const ang = (a.i / agents.length) * Math.PI * 2 + t * 0.9;
-            a.tx = vw / 2 + Math.cos(ang) * 92;
-            a.ty = vh * 0.42 + Math.sin(ang) * 92;
-            a.speed = 0.16;
-          } else {
-            const gx = vw * (0.14 + 0.72 * ((a.i * 0.618) % 1));
-            const gy = vh * (0.16 + 0.68 * ((a.i * 0.382) % 1));
-            a.tx = gx + Math.sin(t * 0.7 + a.phase) * 70;
-            a.ty = gy + Math.cos(t * 0.55 + a.phase * 1.7) * 54;
-            a.speed = 0.055;
-          }
-        }
+        // No work, no pointer: idle cursors fade out and leave the
+        // screen. A cursor only exists while it is generating its
+        // part, and disappears as soon as that part is done.
+        a.el.style.opacity = a.item ? '1' : '0';
+        if (!a.item) return;
         a.x += (a.tx - a.x) * a.speed;
         a.y += (a.ty - a.y) * a.speed;
-        const rot = Math.sin(t * 1.4 + a.phase) * 14;
-        a.el.style.transform = `translate(${a.x}px,${a.y}px) rotate(${rot}deg)`;
+        a.el.style.transform = `translate(${a.x}px,${a.y}px)`;
       });
       raf = requestAnimationFrame(tick);
     };

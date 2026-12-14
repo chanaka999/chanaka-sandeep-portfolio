@@ -688,6 +688,8 @@ section { scroll-margin-top: 80px; }
 .builder-frame .fh.br { right: -5px; bottom: -5px; background: #e10600; }
 
 .builder-cursor.swarm { left: 0; top: 0; opacity: 0.95; }
+
+.builder-cursor.swarm { opacity: 0; transition: opacity 0.35s ease; }
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
@@ -2797,7 +2799,7 @@ section { scroll-margin-top: 80px; }
 
         // One persistent swarm of 12 cursors for the whole page.
         const agents = [];
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0; i < 3; i++) {
           const el = document.createElement('span');
           el.className = 'builder-cursor swarm';
           layer.appendChild(el);
@@ -2862,7 +2864,12 @@ section { scroll-margin-top: 80px; }
           // The assigned swarm cursor sits on the frame's dragging corner.
           if (!item.agent) {
             const free = agents.find((a) => !a.item);
-            if (free) { free.item = item; item.agent = free; }
+            if (free) {
+              free.item = item;
+              item.agent = free;
+              free.x = r.left - 30;
+              free.y = r.top - 30;
+            }
           }
           if (item.agent) {
             item.agent.tx = r.left + w;
@@ -2897,25 +2904,14 @@ section { scroll-margin-top: 80px; }
           // viewport, gathering near the next section, like the video.
           const t = now * 0.001;
           agents.forEach((a) => {
-            if (!a.item) {
-              if (now < heroStart) {
-                // Opening ring.
-                const ang = (a.i / agents.length) * Math.PI * 2 + t * 0.9;
-                a.tx = vw / 2 + Math.cos(ang) * 92;
-                a.ty = vh * 0.42 + Math.sin(ang) * 92;
-                a.speed = 0.16;
-              } else {
-                const gx = vw * (0.14 + 0.72 * ((a.i * 0.618) % 1));
-                const gy = vh * (0.16 + 0.68 * ((a.i * 0.382) % 1));
-                a.tx = gx + Math.sin(t * 0.7 + a.phase) * 70;
-                a.ty = gy + Math.cos(t * 0.55 + a.phase * 1.7) * 54;
-                a.speed = 0.055;
-              }
-            }
+            // No work, no pointer: idle cursors fade out and leave the
+            // screen. A cursor only exists while it is generating its
+            // part, and disappears as soon as that part is done.
+            a.el.style.opacity = a.item ? '1' : '0';
+            if (!a.item) return;
             a.x += (a.tx - a.x) * a.speed;
             a.y += (a.ty - a.y) * a.speed;
-            const rot = Math.sin(t * 1.4 + a.phase) * 14;
-            a.el.style.transform = `translate(${a.x}px,${a.y}px) rotate(${rot}deg)`;
+            a.el.style.transform = `translate(${a.x}px,${a.y}px)`;
           });
           raf = requestAnimationFrame(tick);
         };
