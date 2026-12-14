@@ -48,7 +48,7 @@ export default function Skills() {
                 className={`px-3.5 py-1.5 text-xs font-mono font-medium rounded-xl transition-all ${
                   activeFilter === filter.key
                     ? 'bg-crimson text-white shadow-crimson-subtle border border-crimson/50'
-                    : 'text-stealth-400 hover:text-white hover:bg-white/5'
+                    : 'text-stealth-400 hover:text-white hover:bg-white/15/5'
                 }`}
               >
                 {filter.label}

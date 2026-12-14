@@ -64,7 +64,7 @@ export default function Navbar({ activeSection }) {
                   className={`relative px-4 py-1.5 text-xs font-medium tracking-wide transition-all duration-200 rounded-lg ${
                     isActive
                       ? 'text-white bg-white/15 shadow-sm border border-white/15 font-semibold'
-                      : 'text-stealth-300 hover:text-white hover:bg-white/[0.06]'
+                      : 'text-stealth-300 hover:text-white hover:bg-white/15/[0.06]'
                   }`}
                 >
                   {link.name}
@@ -115,7 +115,7 @@ export default function Navbar({ activeSection }) {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-stealth-200 hover:text-white hover:bg-white/10 transition-all"
+                className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-stealth-200 hover:text-white hover:bg-white/15/10 transition-all"
               >
                 <span>{link.name}</span>
                 <ChevronRight className="w-4 h-4 text-crimson opacity-80" />

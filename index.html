@@ -26,12 +26,12 @@
               orange: '#7c3aed',       // Iconic Golden Gate International Orange
               sunset: '#0d9488',       // Warm Pacific Sunset
               amber: '#14b8a6',        // Golden Hour Glow
-              sand: '#fbf9f5',         // Soft Morning Mist / Ivory Base
-              canvas: '#f5f1ea',       // Luminous Secondary Canvas
-              border: '#e7e0d6',       // Warm Sand Border
-              muted: '#78716c',        // Stone Muted Gray
-              text: '#1c1917',         // Deep Warm Charcoal Text
-              subtext: '#44403c',      // Warm Slate Body Text
+              sand: '#0d0819',         // Soft Morning Mist / Ivory Base
+              canvas: '#150d2b',       // Luminous Secondary Canvas
+              border: '#2e2450',       // Warm Sand Border
+              muted: '#a79fc0',        // Stone Muted Gray
+              text: '#f4f1fa',         // Deep Warm Charcoal Text
+              subtext: '#cdc6dd',      // Warm Slate Body Text
             }
           },
           fontFamily: {
@@ -54,7 +54,7 @@
       width: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #fbf9f5;
+      background: #0d0819;
     }
     ::-webkit-scrollbar-thumb {
       background: rgba(124, 58, 237, 0.25);
@@ -314,7 +314,7 @@ body {
     radial-gradient(900px 650px at -10% 15%, rgba(253, 186, 166, 0.45), rgba(253, 186, 166, 0) 60%),
     radial-gradient(1000px 750px at 110% 55%, rgba(153, 246, 228, 0.28), rgba(153, 246, 228, 0) 62%),
     radial-gradient(900px 700px at 20% 110%, rgba(254, 215, 170, 0.5), rgba(254, 215, 170, 0) 60%),
-    linear-gradient(180deg, #fff8f0 0%, #fbf9f5 40%, #fdf3ec 100%);
+    linear-gradient(180deg, #fff8f0 0%, #0d0819 40%, #fdf3ec 100%);
   background-attachment: fixed;
 }
 /* vignette */
@@ -394,6 +394,49 @@ body::after {
   border-color: rgba(139, 92, 246, 0.45);
   box-shadow: 0 18px 40px -18px rgba(124, 58, 237, 0.35);
 }
+
+/* ===== Dark metallic theme =====
+   Deep indigo-violet base with teal, violet and pink aurora glows,
+   matching the 3D metallic pointer. */
+body {
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(124, 58, 237, 0.38), rgba(124, 58, 237, 0) 60%),
+    radial-gradient(900px 650px at -10% 15%, rgba(219, 39, 119, 0.26), rgba(219, 39, 119, 0) 60%),
+    radial-gradient(1000px 750px at 110% 55%, rgba(13, 148, 136, 0.30), rgba(13, 148, 136, 0) 62%),
+    radial-gradient(900px 700px at 20% 110%, rgba(76, 29, 149, 0.45), rgba(76, 29, 149, 0) 60%),
+    linear-gradient(180deg, #120a24 0%, #0d0819 45%, #0a0616 100%);
+  background-attachment: fixed;
+  color: #f4f1fa;
+}
+body::before {
+  background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 50%, rgba(0, 0, 0, 0.45) 100%);
+}
+body::after { opacity: 0.04; }
+.golden-orb-orange {
+  background: radial-gradient(circle, rgba(219, 39, 119, 0.34) 0%, rgba(124, 58, 237, 0.16) 42%, rgba(13, 8, 25, 0) 72%);
+}
+.golden-orb-amber {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.36) 0%, rgba(59, 130, 246, 0.14) 45%, rgba(13, 8, 25, 0) 72%);
+}
+.golden-orb-mist {
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.30) 0%, rgba(13, 148, 136, 0.10) 50%, rgba(13, 8, 25, 0) 70%);
+}
+.aurora-rose {
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(219, 39, 119, 0.12) 45%, rgba(13, 8, 25, 0) 72%);
+}
+.aurora-violet {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(76, 29, 149, 0.14) 48%, rgba(13, 8, 25, 0) 72%);
+}
+.liquid-glass-card, .liquid-glass-pill {
+  background: linear-gradient(140deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.05) 60%, rgba(139,92,246,0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.liquid-glass-card:hover, .liquid-glass-pill:hover {
+  background: linear-gradient(140deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.07) 60%, rgba(219,39,119,0.10) 100%);
+  border-color: rgba(167, 139, 250, 0.5);
+}
+::-webkit-scrollbar-track { background: #0d0819; }
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
@@ -598,7 +641,7 @@ body::after {
               
               {/* Monogram Brand */}
               <a href="#hero" className="group flex items-center space-x-3 text-gate-text focus:outline-none">
-                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-white to-orange-50 border border-white shadow-[0_2px_8px_rgba(124,58,237,0.15)] group-hover:border-gate-orange transition-all">
+                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/30 to-fuchsia-500/20 border border-white shadow-[0_2px_8px_rgba(124,58,237,0.15)] group-hover:border-gate-orange transition-all">
                   <span className="font-mono text-sm font-bold tracking-wider text-gate-orange group-hover:scale-105 transition-transform">
                     CS
                   </span>
@@ -616,7 +659,7 @@ body::after {
               </a>
 
               {/* Desktop Nav Links (Liquid Capsule Style) */}
-              <div className="hidden md:flex items-center space-x-1 p-1 rounded-xl bg-black/[0.03] border border-black/[0.05]">
+              <div className="hidden md:flex items-center space-x-1 p-1 rounded-xl bg-white/5 border border-white/10">
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.name.toLowerCase();
                   return (
@@ -625,8 +668,8 @@ body::after {
                       href={link.href}
                       className={`relative px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 rounded-lg ${
                         isActive 
-                          ? 'text-gate-orange bg-white shadow-sm border border-black/[0.04]' 
-                          : 'text-gate-subtext hover:text-gate-orange hover:bg-white/60'
+                          ? 'text-gate-orange bg-white/10 shadow-sm border border-white/10' 
+                          : 'text-gate-subtext hover:text-gate-orange hover:bg-white/15/60'
                       }`}
                     >
                       {link.name}
@@ -676,7 +719,7 @@ body::after {
                     key={link.name}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gate-text hover:text-gate-orange hover:bg-white/70 transition-all"
+                    className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gate-text hover:text-gate-orange hover:bg-white/15/70 transition-all"
                   >
                     <span>{link.name}</span>
                     <span className="text-gate-orange"><Icons.ChevronRight /></span>
@@ -1298,7 +1341,7 @@ body::after {
         cursorGrad.addColorStop(1, '#ece5d8');
         ctx.fillStyle = cursorGrad;
         ctx.fill();
-        ctx.strokeStyle = '#1c1917';
+        ctx.strokeStyle = '#f4f1fa';
         ctx.lineWidth = 2.4 / rocketW;
         ctx.lineJoin = 'round';
         ctx.stroke();
@@ -1440,7 +1483,7 @@ body::after {
 
                     <a
                       href="#projects"
-                      className="w-full sm:w-auto liquid-glass-pill hover:bg-white inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-gate-text rounded-full transition-all shadow-sm"
+                      className="w-full sm:w-auto liquid-glass-pill hover:bg-white/15 inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-gate-text rounded-full transition-all shadow-sm"
                     >
                       <span className="mr-2 text-gate-orange"><Icons.Layers /></span>
                       <span>View Projects</span>
@@ -1448,7 +1491,7 @@ body::after {
 
                     <a
                       href="#contact"
-                      className="w-full sm:w-auto liquid-glass-pill hover:bg-white inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-gate-text rounded-full transition-all shadow-sm"
+                      className="w-full sm:w-auto liquid-glass-pill hover:bg-white/15 inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-gate-text rounded-full transition-all shadow-sm"
                     >
                       <span className="mr-2 text-gate-orange"><Icons.Mail /></span>
                       <span>Contact Me</span>
@@ -1775,7 +1818,7 @@ body::after {
                     className={`px-3.5 py-1.5 text-xs font-mono font-semibold rounded-xl transition-all ${
                       activeFilter === filter.key
                         ? 'gate-btn text-white'
-                        : 'text-gate-muted hover:text-gate-orange hover:bg-white/80'
+                        : 'text-gate-muted hover:text-gate-orange hover:bg-white/15/80'
                     }`}
                   >
                     {filter.label}
@@ -2273,7 +2316,7 @@ body::after {
                         onChange={handleChange}
                         placeholder="e.g. Jane Smith"
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-white border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/10 border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all"
                       />
                     </div>
 
@@ -2289,7 +2332,7 @@ body::after {
                         onChange={handleChange}
                         placeholder="e.g. jane@company.com"
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-white border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/10 border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all"
                       />
                     </div>
 
@@ -2305,7 +2348,7 @@ body::after {
                         onChange={handleChange}
                         placeholder="Briefly describe your inquiry, project scope, or role specifications..."
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-white border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all resize-y"
+                        className="w-full px-4 py-3 rounded-xl bg-white/10 border border-gate-border text-gate-text placeholder-gate-muted text-sm focus:outline-none focus:border-gate-orange focus:ring-2 focus:ring-gate-orange/20 transition-all resize-y"
                       ></textarea>
                     </div>
 
@@ -2439,26 +2482,26 @@ body::after {
 
       return (
         <div
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#fbf9f5] transition-opacity duration-500 ${
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0d0819] transition-opacity duration-500 ${
             fading ? 'opacity-0' : 'opacity-100'
           }`}
           aria-label="Loading portfolio"
         >
           <div className="relative flex h-24 w-24 items-center justify-center">
             <svg className="preloader-ring absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none">
-              <circle cx="50" cy="50" r="46" stroke="#1c1917" strokeWidth="3" strokeDasharray="5 7" strokeLinecap="round" />
+              <circle cx="50" cy="50" r="46" stroke="#f4f1fa" strokeWidth="3" strokeDasharray="5 7" strokeLinecap="round" />
             </svg>
             <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
             <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#7c3aed]" />
             <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
-            <span className="font-mono text-2xl font-bold tracking-tight text-[#1c1917]">
+            <span className="font-mono text-2xl font-bold tracking-tight text-[#f4f1fa]">
               &lt;<span className="text-[#7c3aed]">/</span>&gt;
             </span>
           </div>
-          <p className="mt-8 font-mono text-xs font-medium tracking-[0.35em] text-[#78716c]">
+          <p className="mt-8 font-mono text-xs font-medium tracking-[0.35em] text-[#a79fc0]">
             INITIALIZING SYSTEM
           </p>
-          <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#e7e0d6]">
+          <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#2e2450]">
             <div className="preloader-bar h-full rounded-full bg-[#7c3aed]" style={{ width: `${progress}%` }} />
           </div>
         </div>

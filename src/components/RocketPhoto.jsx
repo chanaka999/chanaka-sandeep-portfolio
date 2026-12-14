@@ -368,7 +368,7 @@ export default function RocketPhoto({ src, alt }) {
         cursorGrad.addColorStop(1, '#ece5d8');
         ctx.fillStyle = cursorGrad;
         ctx.fill();
-        ctx.strokeStyle = '#1c1917';
+        ctx.strokeStyle = '#f4f1fa';
         ctx.lineWidth = 2.4 / rocketW;
         ctx.lineJoin = 'round';
         ctx.stroke();

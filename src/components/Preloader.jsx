@@ -22,7 +22,7 @@ export default function Preloader({ onFinish }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#fbf9f5] transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0d0819] transition-opacity duration-500 ${
         fading ? 'opacity-0' : 'opacity-100'
       }`}
       aria-label="Loading portfolio"
@@ -38,7 +38,7 @@ export default function Preloader({ onFinish }) {
             cx="50"
             cy="50"
             r="46"
-            stroke="#1c1917"
+            stroke="#f4f1fa"
             strokeWidth="3"
             strokeDasharray="5 7"
             strokeLinecap="round"
@@ -47,16 +47,16 @@ export default function Preloader({ onFinish }) {
         <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
         <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#7c3aed]" />
         <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
-        <span className="font-mono text-2xl font-bold tracking-tight text-[#1c1917]">
+        <span className="font-mono text-2xl font-bold tracking-tight text-[#f4f1fa]">
           &lt;<span className="text-[#7c3aed]">/</span>&gt;
         </span>
       </div>
 
-      <p className="mt-8 font-mono text-xs font-medium tracking-[0.35em] text-[#78716c]">
+      <p className="mt-8 font-mono text-xs font-medium tracking-[0.35em] text-[#a79fc0]">
         INITIALIZING SYSTEM
       </p>
 
-      <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#e7e0d6]">
+      <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#2e2450]">
         <div
           className="preloader-bar h-full rounded-full bg-[#7c3aed]"
           style={{ width: `${progress}%` }}

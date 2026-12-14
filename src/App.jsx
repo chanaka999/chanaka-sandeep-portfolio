@@ -57,7 +57,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen text-[#1c1917] selection:bg-[#7c3aed] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen text-[#f4f1fa] selection:bg-[#7c3aed] selection:text-white relative overflow-x-hidden">
       {loading && <Preloader onFinish={() => setLoading(false)} />}
 
       {/* Golden Gate Sunset Liquid Ambient Light Orbs */}

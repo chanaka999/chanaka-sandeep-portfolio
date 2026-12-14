@@ -35,7 +35,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15 hover:border-crimson transition-all duration-200"
+            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15/15 hover:border-crimson transition-all duration-200"
           >
             <Linkedin className="w-5 h-5" />
           </a>
@@ -45,7 +45,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15 hover:border-crimson transition-all duration-200"
+            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15/15 hover:border-crimson transition-all duration-200"
           >
             <Github className="w-5 h-5" />
           </a>
@@ -53,7 +53,7 @@ export default function Footer() {
           <a
             href={`mailto:${personalInfo.email}`}
             aria-label="Send Email"
-            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15 hover:border-crimson transition-all duration-200"
+            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15/15 hover:border-crimson transition-all duration-200"
           >
             <Mail className="w-5 h-5" />
           </a>
@@ -61,7 +61,7 @@ export default function Footer() {
           <button
             onClick={scrollToTop}
             aria-label="Back to Top"
-            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15 transition-all duration-200 border-l border-white/10 ml-1"
+            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15/15 transition-all duration-200 border-l border-white/10 ml-1"
           >
             <ArrowUp className="w-5 h-5 text-crimson" />
           </button>
