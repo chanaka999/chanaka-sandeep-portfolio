@@ -908,13 +908,13 @@
     // Random point in a mouse-pointer shape: dust gathers into the cursor
     // silhouette, with some dust along the outline so it reads clearly.
     const CURSOR = [
-      [0.29, 0.23], // tip
-      [0.71, 0.5], // right wing
-      [0.5, 0.53], // notch
-      [0.59, 0.74], // tail bottom right
-      [0.51, 0.79], // tail bottom
-      [0.43, 0.57], // tail inner
-      [0.29, 0.68], // left bottom
+      [0.2, 0.08], // tip
+      [0.8, 0.5], // right wing
+      [0.5, 0.54], // notch
+      [0.63, 0.86], // tail bottom right
+      [0.52, 0.93], // tail bottom
+      [0.4, 0.6], // tail inner
+      [0.2, 0.76], // left bottom
     ];
     const planePoint = () => {
       if (Math.random() < 0.3) {
@@ -1106,7 +1106,7 @@
       // dust for the ring stage and on scroll up.
       const guideAlpha =
         easeInOut(clamp01((formP - 0.9) / 0.1)) * (1 - ringAmt) * endAlpha;
-      const dustFade = 1 - guideAlpha * 0.92;
+      const dustFade = 1 - guideAlpha;
 
       for (const pt of particles) {
         const local = clamp01((formP - pt.delay) / (1 - pt.delay));
