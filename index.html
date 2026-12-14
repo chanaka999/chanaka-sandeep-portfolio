@@ -765,6 +765,9 @@ section { scroll-margin-top: 80px; }
 /* More breathing room: Focus pill, Hello, name, sub-headline. */
 #hero .script-hello { margin-top: 22px; }
 #hero .hero-name { margin-top: 10px; margin-bottom: 20px; }
+
+/* Anchor offset so headings clear the navbar. */
+section[id] { scroll-margin-top: 104px; }
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
@@ -1991,7 +1994,7 @@ section { scroll-margin-top: 80px; }
                   ))}
 
                   {/* Entrepreneurial Callout with Warm Orange Accent */}
-                  <div className="mt-4 p-5 rounded-2xl bg-orange-50/75 border border-orange-200/80 relative overflow-hidden">
+                  <div className="mt-4 p-5 rounded-2xl bg-white/[0.04] border border-white/10 relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-1.5 h-full bg-gate-orange" />
                     <div className="flex items-start gap-3.5">
                       <div className="p-2.5 rounded-xl bg-gate-orange/15 text-gate-orange flex-shrink-0">
