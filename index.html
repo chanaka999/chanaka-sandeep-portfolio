@@ -1951,47 +1951,20 @@ section[id] { scroll-margin-top: 104px; }
             {/* Bento Content Grid: Portrait + Bio + Focus Cards */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
-              {/* Left Column: Framed Portrait Card + Quick Stats */}
-              <div className="lg:col-span-4 space-y-4">
-                <div className="liquid-glass-card p-3 rounded-3xl">
-                  <div className="relative rounded-2xl overflow-hidden aspect-[3/4] bg-gate-canvas">
-                    <img
-                      src="./public/images/chanaka-bg.jpg"
-                      alt="Chanaka Sandeep"
-                      className="w-full h-full object-cover object-top"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/35 to-transparent text-white">
-                      <p className="text-base font-bold leading-tight">Chanaka Sandeep</p>
-                      <p className="text-xs font-mono text-orange-200 mt-0.5">B.Sc. in IIT • Uva Wellassa University</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Quick Bento Metrics */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="liquid-glass-card p-4 rounded-2xl text-center">
-                    <p className="text-2xl font-extrabold text-gate-orange">3+</p>
-                    <p className="text-[11px] font-mono text-gate-subtext mt-0.5">Core Projects & Ventures</p>
-                  </div>
-                  <div className="liquid-glass-card p-4 rounded-2xl text-center">
-                    <p className="text-2xl font-extrabold text-gate-text">QA & BA</p>
-                    <p className="text-[11px] font-mono text-gate-subtext mt-0.5">Agile Product Focus</p>
-                  </div>
-                </div>
-              </div>
-
               {/* Center/Right Column: Glass Bio + Focus Pillars */}
-              <div className="lg:col-span-8 space-y-6">
+              <div className="lg:col-span-12 space-y-6">
                 <div className="liquid-glass p-7 sm:p-8 rounded-3xl space-y-5">
                   <h3 className="text-xl sm:text-2xl font-bold text-gate-text leading-snug">
                     {personalInfo.about.lead}
                   </h3>
 
-                  {personalInfo.about.paragraphs.map((para, i) => (
-                    <p key={i} className="text-base text-gate-subtext leading-relaxed">
-                      {para}
-                    </p>
-                  ))}
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {personalInfo.about.paragraphs.map((para, i) => (
+                      <p key={i} className="text-base text-gate-subtext leading-relaxed">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
 
                   {/* Entrepreneurial Callout with Warm Orange Accent */}
                   <div className="mt-4 p-5 rounded-2xl bg-white/[0.04] border border-white/10 relative overflow-hidden">
@@ -2015,7 +1988,7 @@ section[id] { scroll-margin-top: 104px; }
                 </div>
 
                 {/* 4 Focus Widgets (2x2 Bento) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="liquid-glass-card p-5 rounded-2xl">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="p-2.5 rounded-xl bg-orange-100 text-gate-orange border border-orange-200">

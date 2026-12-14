@@ -33,17 +33,19 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Glass Document Narrative */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-12 space-y-6">
             <div className="apple-glass p-8 rounded-3xl border border-white/15 space-y-5 shadow-apple-glass">
               <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
                 {personalInfo.about.lead}
               </h3>
 
-              {personalInfo.about.paragraphs.map((para, i) => (
-                <p key={i} className="text-base text-stealth-300 leading-relaxed font-light">
-                  {para}
-                </p>
-              ))}
+              <div className="grid md:grid-cols-2 gap-6">
+                {personalInfo.about.paragraphs.map((para, i) => (
+                  <p key={i} className="text-base text-stealth-300 leading-relaxed font-light">
+                    {para}
+                  </p>
+                ))}
+              </div>
 
               {/* Entrepreneurial Glass Callout */}
               <div className="mt-6 p-5 rounded-2xl bg-white/[0.04] border border-white/10 relative overflow-hidden">
@@ -77,7 +79,7 @@ export default function About() {
           </div>
 
           {/* Right Column: iOS Control Center Style Feature Widgets */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             
             <div className="apple-glass-card p-5 rounded-2xl">
               <div className="flex items-center gap-3 mb-2">
