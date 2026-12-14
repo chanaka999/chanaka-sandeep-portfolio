@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-/* Only 2-3 cursors work at a time, like the video:
+/* The same swarm of cursors works the whole page, like the video:
    they appear once in a ring, build the first page, then travel with
    your scroll from section to section — dragging frames open, sizing
    them, swarming between tasks — never disappearing and reappearing
@@ -38,7 +38,7 @@ export default function CursorBuilder() {
 
     // One persistent swarm of 12 cursors for the whole page.
     const agents = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 12; i++) {
       const el = document.createElement('span');
       el.className = 'builder-cursor swarm';
       layer.appendChild(el);
