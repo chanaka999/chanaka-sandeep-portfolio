@@ -746,6 +746,12 @@ section { scroll-margin-top: 80px; }
   #hero .lg\:grid-rows-\[1fr_auto\] { grid-template-rows: auto auto; }
   #hero .hero-name { font-size: clamp(40px, 4.8vw, 74px); }
 }
+
+/* First page exactly one screen: Overview starts below fold. */
+@media (min-width: 1024px) {
+  #hero > div { min-height: calc(100vh - 4px); padding-top: 96px; padding-bottom: 20px; }
+  #hero .lg\:grid-rows-\[1fr_auto\] { grid-template-rows: 1fr auto; }
+}
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
