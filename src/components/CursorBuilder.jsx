@@ -24,7 +24,7 @@ export default function CursorBuilder() {
     const targetsOf = (sec) => {
       let targets = [...sec.querySelectorAll('[data-build]')];
       if (!targets.length) {
-        targets = [...sec.querySelectorAll('h2, h3, p, .liquid-glass-card, .liquid-glass-pill, .apple-glass, li, img, form, input, textarea, select, button, a.gate-btn')].slice(0, 26);
+        targets = [...sec.querySelectorAll('h2, h3, p, .liquid-glass-card, .liquid-glass-pill, .apple-glass, li, img, form, input, textarea, select, button, a.gate-btn')].slice(0, 44);
       }
       return targets;
     };
@@ -40,6 +40,12 @@ export default function CursorBuilder() {
         const type = el.tagName === 'H2' || el.classList.contains('hero-name') || el.classList.contains('script-hello');
         items.push({ el, idx, frame: null, p: -1, hero: sec.id === 'hero', agent: null, type });
       });
+    });
+
+    // Nested items (inside a big box) generate after their box, so both
+    // the box and what is inside it are seen being generated.
+    items.forEach((item) => {
+      item.depth = Math.min(2, items.filter((o) => o !== item && o.el.contains(item.el)).length);
     });
 
     if (reduced) {
@@ -182,7 +188,9 @@ export default function CursorBuilder() {
         const r = item.el.getBoundingClientRect();
         const start = vh * 1.04;
         const end = vh * 0.66;
-        const p = (start - r.top) / Math.max(1, start - end);
+        const raw = (start - r.top) / Math.max(1, start - end);
+        const delay = (item.depth || 0) * 0.22;
+        const p = (raw - delay) / Math.max(0.2, 1 - delay);
         render(item, Math.max(0, Math.min(1, p)));
       });
 
