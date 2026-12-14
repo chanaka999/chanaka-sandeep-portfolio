@@ -57,7 +57,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen text-[#f4f1fa] selection:bg-[#7c3aed] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen text-[#f4f1fa] selection:bg-[#e10600] selection:text-white relative overflow-x-hidden">
       {loading && <Preloader onFinish={() => setLoading(false)} />}
 
       {/* Golden Gate Sunset Liquid Ambient Light Orbs */}
@@ -75,6 +75,12 @@ export default function App() {
           <About />
           <Skills />
           <Projects />
+        <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative">
+          <div className="max-w-7xl mx-auto">
+            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#e10600] mb-4">Not just visual. A way of telling.</p>
+            <h2 className="text-6xl sm:text-8xl leading-[0.95] text-[#f5f5f4]">From idea.<br /><span className="text-[#e10600]">To real.</span></h2>
+          </div>
+        </section>
           <Contact />
         </main>
         <Footer />

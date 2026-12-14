@@ -50,11 +50,14 @@ export default function Hero() {
         className="absolute inset-0 pointer-events-none z-0"
         style={{
           background:
-            'radial-gradient(ellipse 75% 65% at 50% 42%, rgba(251, 249, 245, 0.88) 0%, rgba(251, 249, 245, 0.62) 58%, rgba(251, 249, 245, 0.25) 100%)',
+            'radial-gradient(ellipse 75% 65% at 50% 42%, rgba(225, 6, 0, 0.14) 0%, rgba(225, 6, 0, 0.05) 58%, rgba(0, 0, 0, 0) 100%)',
         }}
       />
 
 
+      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <span className="giant-word">PORTFOLIO</span>
+      </div>
       <div className="relative max-w-7xl mx-auto z-10 w-full flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto] gap-6 lg:gap-10 items-stretch flex-1">
           {/* Left: details, left-aligned */}
@@ -63,11 +66,11 @@ export default function Hero() {
               {/* Interactive Rotating Role Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-[#cdc6dd] mb-5 shadow-sm">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7c3aed] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7c3aed] shadow-[0_0_8px_#7c3aed]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e10600] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e10600] shadow-[0_0_8px_#e10600]"></span>
                 </span>
                 <span className="text-[#a79fc0]">Focus:</span>
-                <span key={roleIndex} className="font-semibold text-[#7c3aed]">
+                <span key={roleIndex} className="font-semibold text-[#e10600]">
                   {ROLES[roleIndex]}
                 </span>
               </div>
@@ -83,7 +86,7 @@ export default function Hero() {
               {/* Sub-headline */}
               <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#cdc6dd] mb-3 leading-relaxed">
                 Industrial Information Technology Undergraduate at{' '}
-                <span className="text-[#f4f1fa] border-b-2 border-[#7c3aed] pb-0.5 font-bold">
+                <span className="text-[#f4f1fa] border-b-2 border-[#e10600] pb-0.5 font-bold">
                   Uva Wellassa University
                 </span>
               </p>
@@ -108,7 +111,7 @@ export default function Hero() {
                   href="#projects"
                   className="w-full sm:w-auto liquid-glass-pill hover:bg-white/15 inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-[#f4f1fa] rounded-full transition-all shadow-sm"
                 >
-                  <Layers className="w-4 h-4 mr-2 text-[#7c3aed]" />
+                  <Layers className="w-4 h-4 mr-2 text-[#e10600]" />
                   <span>View Projects</span>
                 </a>
 
@@ -116,7 +119,7 @@ export default function Hero() {
                   href="#contact"
                   className="w-full sm:w-auto liquid-glass-pill hover:bg-white/15 inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-[#f4f1fa] rounded-full transition-all shadow-sm"
                 >
-                  <Mail className="w-4 h-4 mr-2 text-[#7c3aed]" />
+                  <Mail className="w-4 h-4 mr-2 text-[#e10600]" />
                   <span>Contact Me</span>
                 </a>
               </div>
@@ -125,7 +128,7 @@ export default function Hero() {
               <a
                 href="#about"
                 aria-hidden={!scrollHintVisible}
-                className="mt-8 inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.25em] text-[#a79fc0] hover:text-[#7c3aed] transition-all duration-700"
+                className="mt-8 inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.25em] text-[#a79fc0] hover:text-[#e10600] transition-all duration-700"
                 style={{
                   opacity: scrollHintVisible ? 1 : 0,
                   transform: scrollHintVisible ? 'translateY(0)' : 'translateY(8px)',
@@ -134,7 +137,7 @@ export default function Hero() {
               >
                 <span>Scroll down to explore</span>
                 <svg
-                  className="h-4 w-4 animate-bounce text-[#7c3aed]"
+                  className="h-4 w-4 animate-bounce text-[#e10600]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -159,8 +162,8 @@ export default function Hero() {
           <div className="lg:col-span-7 lg:row-start-2 grid grid-cols-2 gap-3 pt-1 pb-2 text-left">
             <div className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#7c3aed] font-semibold">Academic</span>
-                <div className="w-2 h-2 rounded-full bg-[#7c3aed]"></div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Academic</span>
+                <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
               </div>
               <p className="text-sm font-bold text-[#f4f1fa]">B.Sc. in IIT (Hons)</p>
               <p className="text-xs text-[#a79fc0]">Uva Wellassa University</p>
@@ -168,8 +171,8 @@ export default function Hero() {
 
             <div className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#7c3aed] font-semibold">Verification</span>
-                <div className="w-2 h-2 rounded-full bg-[#7c3aed]"></div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Verification</span>
+                <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
               </div>
               <p className="text-sm font-bold text-[#f4f1fa]">Manual QA & BA</p>
               <p className="text-xs text-[#a79fc0]">Test Case Coverage</p>
@@ -177,8 +180,8 @@ export default function Hero() {
 
             <div className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#7c3aed] font-semibold">Process</span>
-                <div className="w-2 h-2 rounded-full bg-[#7c3aed]"></div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Process</span>
+                <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
               </div>
               <p className="text-sm font-bold text-[#f4f1fa]">Agile & Scrum</p>
               <p className="text-xs text-[#a79fc0]">Sprint Delivery</p>
@@ -186,8 +189,8 @@ export default function Hero() {
 
             <div className="liquid-glass-card p-3.5 rounded-2xl">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#7c3aed] font-semibold">Business</span>
-                <div className="w-2 h-2 rounded-full bg-[#7c3aed]"></div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#e10600] font-semibold">Business</span>
+                <div className="w-2 h-2 rounded-full bg-[#e10600]"></div>
               </div>
               <p className="text-sm font-bold text-[#f4f1fa]">Chanaka Enterprises</p>
               <p className="text-xs text-[#a79fc0]">Structural Fabrication</p>

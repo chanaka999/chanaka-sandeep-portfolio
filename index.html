@@ -12,7 +12,7 @@
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,9 +23,9 @@
         extend: {
           colors: {
             gate: {
-              orange: '#7c3aed',       // Iconic Golden Gate International Orange
-              sunset: '#0d9488',       // Warm Pacific Sunset
-              amber: '#14b8a6',        // Golden Hour Glow
+              orange: '#e10600',       // Iconic Golden Gate International Orange
+              sunset: '#991b1b',       // Warm Pacific Sunset
+              amber: '#ef4444',        // Golden Hour Glow
               sand: '#0d0819',         // Soft Morning Mist / Ivory Base
               canvas: '#150d2b',       // Luminous Secondary Canvas
               border: '#2e2450',       // Warm Sand Border
@@ -57,15 +57,15 @@
       background: #0d0819;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(124, 58, 237, 0.25);
+      background: rgba(225, 6, 0, 0.25);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #7c3aed;
+      background: #e10600;
     }
 
     ::selection {
-      background: #7c3aed;
+      background: #e10600;
       color: #ffffff;
     }
 
@@ -118,7 +118,7 @@
     .golden-orb-orange {
       width: 650px;
       height: 650px;
-      background: radial-gradient(circle, rgba(13, 148, 136, 0.22) 0%, rgba(124, 58, 237, 0.12) 40%, rgba(251, 249, 245, 0) 72%);
+      background: radial-gradient(circle, rgba(153, 27, 27, 0.22) 0%, rgba(225, 6, 0, 0.12) 40%, rgba(251, 249, 245, 0) 72%);
       filter: blur(85px);
       animation: liquidMorphA 18s ease-in-out infinite;
       position: absolute;
@@ -129,7 +129,7 @@
     .golden-orb-amber {
       width: 550px;
       height: 550px;
-      background: radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, rgba(251, 191, 36, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.24) 0%, rgba(251, 191, 36, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
       filter: blur(95px);
       animation: liquidMorphB 22s ease-in-out infinite;
       position: absolute;
@@ -140,7 +140,7 @@
     .golden-orb-mist {
       width: 500px;
       height: 500px;
-      background: radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
+      background: radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(248, 113, 113, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
       filter: blur(80px);
       animation: liquidMorphA 16s ease-in-out infinite reverse;
       position: absolute;
@@ -176,7 +176,7 @@
       -webkit-backdrop-filter: blur(28px) saturate(195%);
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 
-        0 15px 35px -5px rgba(124, 58, 237, 0.12),
+        0 15px 35px -5px rgba(225, 6, 0, 0.12),
         0 8px 16px -4px rgba(28, 25, 23, 0.06),
         inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.98);
     }
@@ -233,9 +233,9 @@
         rgba(255, 255, 255, 0.85) 60%,
         rgba(254, 237, 222, 0.85) 100%
       );
-      border-color: rgba(124, 58, 237, 0.4);
+      border-color: rgba(225, 6, 0, 0.4);
       box-shadow: 
-        0 24px 50px -10px rgba(124, 58, 237, 0.16),
+        0 24px 50px -10px rgba(225, 6, 0, 0.16),
         0 10px 25px -5px rgba(28, 25, 23, 0.05),
         inset 0 2px 2px 0 rgba(255, 255, 255, 1);
       transform: translateY(-4px);
@@ -259,26 +259,26 @@
 
     .liquid-glass-pill:hover {
       background: #ffffff;
-      border-color: rgba(124, 58, 237, 0.4);
+      border-color: rgba(225, 6, 0, 0.4);
       box-shadow: 
-        0 4px 14px rgba(124, 58, 237, 0.12),
+        0 4px 14px rgba(225, 6, 0, 0.12),
         inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1);
     }
 
     /* Golden Gate Liquid Orange Action Button */
     .gate-btn {
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 55%, #4c1d95 100%);
+      background: linear-gradient(135deg, #ff2a1f 0%, #e10600 55%, #7f1d1d 100%);
       border: 1px solid rgba(255, 255, 255, 0.4);
       box-shadow: 
-        0 8px 24px -4px rgba(124, 58, 237, 0.45),
+        0 8px 24px -4px rgba(225, 6, 0, 0.45),
         inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.6);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .gate-btn:hover {
-      background: linear-gradient(135deg, #06b6d4 0%, #0d9488 45%, #7c3aed 100%);
+      background: linear-gradient(135deg, #f87171 0%, #991b1b 45%, #e10600 100%);
       box-shadow: 
-        0 14px 34px -4px rgba(124, 58, 237, 0.60),
+        0 14px 34px -4px rgba(225, 6, 0, 0.60),
         inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.8);
       transform: translateY(-2px);
     }
@@ -337,13 +337,13 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .golden-orb-orange {
-  background: radial-gradient(circle, rgba(244, 114, 182, 0.26) 0%, rgba(124, 58, 237, 0.13) 42%, rgba(251, 249, 245, 0) 72%);
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.26) 0%, rgba(225, 6, 0, 0.13) 42%, rgba(251, 249, 245, 0) 72%);
 }
 .golden-orb-amber {
   background: radial-gradient(circle, rgba(167, 139, 250, 0.28) 0%, rgba(99, 102, 241, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
 }
 .golden-orb-mist {
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, rgba(20, 184, 166, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, rgba(239, 68, 68, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
 }
 .aurora-rose, .aurora-violet {
   position: absolute;
@@ -371,28 +371,28 @@ body::after {
 /* ===== Metallic theme =====
    Iridescent teal -> violet -> pink, matching the 3D metallic pointer. */
 .gate-btn {
-  background: linear-gradient(120deg, #0d9488 0%, #06b6d4 22%, #7c3aed 55%, #db2777 100%);
+  background: linear-gradient(120deg, #991b1b 0%, #f87171 22%, #e10600 55%, #ff2a1f 100%);
   box-shadow:
-    0 8px 24px -4px rgba(124, 58, 237, 0.45),
+    0 8px 24px -4px rgba(225, 6, 0, 0.45),
     inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.65),
     inset 0 -2px 4px 0 rgba(76, 29, 149, 0.35);
 }
 .gate-btn:hover {
-  background: linear-gradient(120deg, #14b8a6 0%, #22d3ee 22%, #8b5cf6 55%, #ec4899 100%);
+  background: linear-gradient(120deg, #ef4444 0%, #22d3ee 22%, #8b5cf6 55%, #ec4899 100%);
   box-shadow:
-    0 14px 34px -4px rgba(219, 39, 119, 0.5),
+    0 14px 34px -4px rgba(255, 42, 31, 0.5),
     inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.8),
     inset 0 -2px 4px 0 rgba(76, 29, 149, 0.35);
 }
 .metallic-text {
-  background: linear-gradient(100deg, #0d9488 0%, #06b6d4 25%, #7c3aed 55%, #db2777 85%);
+  background: linear-gradient(100deg, #991b1b 0%, #f87171 25%, #e10600 55%, #ff2a1f 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .liquid-glass-card:hover, .liquid-glass-pill:hover {
   border-color: rgba(139, 92, 246, 0.45);
-  box-shadow: 0 18px 40px -18px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 18px 40px -18px rgba(225, 6, 0, 0.35);
 }
 
 /* ===== Dark metallic theme =====
@@ -400,9 +400,9 @@ body::after {
    matching the 3D metallic pointer. */
 body {
   background:
-    radial-gradient(1100px 700px at 85% -10%, rgba(124, 58, 237, 0.38), rgba(124, 58, 237, 0) 60%),
-    radial-gradient(900px 650px at -10% 15%, rgba(219, 39, 119, 0.26), rgba(219, 39, 119, 0) 60%),
-    radial-gradient(1000px 750px at 110% 55%, rgba(13, 148, 136, 0.30), rgba(13, 148, 136, 0) 62%),
+    radial-gradient(1100px 700px at 85% -10%, rgba(225, 6, 0, 0.38), rgba(225, 6, 0, 0) 60%),
+    radial-gradient(900px 650px at -10% 15%, rgba(255, 42, 31, 0.26), rgba(255, 42, 31, 0) 60%),
+    radial-gradient(1000px 750px at 110% 55%, rgba(153, 27, 27, 0.30), rgba(153, 27, 27, 0) 62%),
     radial-gradient(900px 700px at 20% 110%, rgba(76, 29, 149, 0.45), rgba(76, 29, 149, 0) 60%),
     linear-gradient(180deg, #120a24 0%, #0d0819 45%, #0a0616 100%);
   background-attachment: fixed;
@@ -413,16 +413,16 @@ body::before {
 }
 body::after { opacity: 0.04; }
 .golden-orb-orange {
-  background: radial-gradient(circle, rgba(219, 39, 119, 0.34) 0%, rgba(124, 58, 237, 0.16) 42%, rgba(13, 8, 25, 0) 72%);
+  background: radial-gradient(circle, rgba(255, 42, 31, 0.34) 0%, rgba(225, 6, 0, 0.16) 42%, rgba(13, 8, 25, 0) 72%);
 }
 .golden-orb-amber {
   background: radial-gradient(circle, rgba(139, 92, 246, 0.36) 0%, rgba(59, 130, 246, 0.14) 45%, rgba(13, 8, 25, 0) 72%);
 }
 .golden-orb-mist {
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.30) 0%, rgba(13, 148, 136, 0.10) 50%, rgba(13, 8, 25, 0) 70%);
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.30) 0%, rgba(153, 27, 27, 0.10) 50%, rgba(13, 8, 25, 0) 70%);
 }
 .aurora-rose {
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(219, 39, 119, 0.12) 45%, rgba(13, 8, 25, 0) 72%);
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(255, 42, 31, 0.12) 45%, rgba(13, 8, 25, 0) 72%);
 }
 .aurora-violet {
   background: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(76, 29, 149, 0.14) 48%, rgba(13, 8, 25, 0) 72%);
@@ -437,6 +437,65 @@ body::after { opacity: 0.04; }
   border-color: rgba(167, 139, 250, 0.5);
 }
 ::-webkit-scrollbar-track { background: #0d0819; }
+
+/* ===== Bold red/black video style =====
+   Near-black background, giant condensed display type, red accents. */
+body {
+  background:
+    radial-gradient(1000px 650px at 85% -10%, rgba(225, 6, 0, 0.20), rgba(225, 6, 0, 0) 60%),
+    radial-gradient(900px 650px at -10% 30%, rgba(153, 27, 27, 0.22), rgba(153, 27, 27, 0) 60%),
+    radial-gradient(1000px 750px at 110% 70%, rgba(225, 6, 0, 0.12), rgba(225, 6, 0, 0) 62%),
+    linear-gradient(180deg, #0c0c0e 0%, #08080a 45%, #050506 100%);
+  background-attachment: fixed;
+  color: #f5f5f4;
+}
+.golden-orb-orange, .aurora-rose {
+  background: radial-gradient(circle, rgba(225, 6, 0, 0.30) 0%, rgba(153, 27, 27, 0.14) 45%, rgba(0,0,0,0) 72%);
+}
+.golden-orb-amber, .aurora-violet {
+  background: radial-gradient(circle, rgba(255, 42, 31, 0.22) 0%, rgba(127, 29, 29, 0.12) 48%, rgba(0,0,0,0) 72%);
+}
+.golden-orb-mist {
+  background: radial-gradient(circle, rgba(248, 113, 113, 0.16) 0%, rgba(153, 27, 27, 0.07) 50%, rgba(0,0,0,0) 70%);
+}
+.giant-word {
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-size: clamp(90px, 17.5vw, 300px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: #e10600;
+  opacity: 0.92;
+  white-space: nowrap;
+  text-shadow: 0 0 80px rgba(225, 6, 0, 0.35);
+}
+h1, h2 {
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.metallic-text {
+  background: linear-gradient(100deg, #ffffff 0%, #ffb3ab 35%, #ff2a1f 70%, #e10600 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gate-btn {
+  background: linear-gradient(120deg, #ff2a1f 0%, #e10600 55%, #991b1b 100%);
+  box-shadow: 0 8px 24px -4px rgba(225, 6, 0, 0.5), inset 0 1.5px 2px 0 rgba(255,255,255,0.5);
+}
+.gate-btn:hover {
+  background: linear-gradient(120deg, #ff4d42 0%, #f31205 55%, #b91c1c 100%);
+  box-shadow: 0 14px 34px -4px rgba(255, 42, 31, 0.55), inset 0 2px 2.5px 0 rgba(255,255,255,0.65);
+}
+.liquid-glass-card, .liquid-glass-pill {
+  background: linear-gradient(140deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 60%, rgba(225,6,0,0.06) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.liquid-glass-card:hover, .liquid-glass-pill:hover {
+  border-color: rgba(255, 42, 31, 0.55);
+  box-shadow: 0 18px 40px -18px rgba(225, 6, 0, 0.45);
+}
+::-webkit-scrollbar-track { background: #08080a; }
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
@@ -641,12 +700,12 @@ body::after { opacity: 0.04; }
               
               {/* Monogram Brand */}
               <a href="#hero" className="group flex items-center space-x-3 text-gate-text focus:outline-none">
-                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/30 to-fuchsia-500/20 border border-white shadow-[0_2px_8px_rgba(124,58,237,0.15)] group-hover:border-gate-orange transition-all">
+                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/30 to-fuchsia-500/20 border border-white shadow-[0_2px_8px_rgba(225,6,0,0.15)] group-hover:border-gate-orange transition-all">
                   <span className="font-mono text-sm font-bold tracking-wider text-gate-orange group-hover:scale-105 transition-transform">
                     CS
                   </span>
                   <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full animate-ping opacity-75"></span>
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full shadow-[0_0_8px_#7c3aed]"></span>
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full shadow-[0_0_8px_#e10600]"></span>
                 </div>
                 <div className="hidden sm:block text-left">
                   <span className="block text-sm font-bold tracking-tight text-gate-text group-hover:text-gate-orange transition-colors">
@@ -674,7 +733,7 @@ body::after { opacity: 0.04; }
                     >
                       {link.name}
                       {isActive && (
-                        <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3.5 h-0.5 bg-gate-orange rounded-full shadow-[0_0_6px_#7c3aed]" />
+                        <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3.5 h-0.5 bg-gate-orange rounded-full shadow-[0_0_6px_#e10600]" />
                       )}
                     </a>
                   );
@@ -1357,7 +1416,7 @@ body::after { opacity: 0.04; }
           const phase = ((time * 0.00045) + k * 0.5) % 1;
           ctx.beginPath();
           ctx.arc(tipX, tipY, 6 + phase * 30, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(124,58,237,${(1 - phase) * 0.35 * guideAlpha})`;
+          ctx.strokeStyle = `rgba(225,6,0,${(1 - phase) * 0.35 * guideAlpha})`;
           ctx.lineWidth = 2;
           ctx.stroke();
         }
@@ -1428,12 +1487,15 @@ body::after { opacity: 0.04; }
           <div
             className="absolute inset-0 pointer-events-none z-0"
             style={{
-              background: 'radial-gradient(ellipse 75% 65% at 50% 42%, rgba(251, 249, 245, 0.88) 0%, rgba(251, 249, 245, 0.62) 58%, rgba(251, 249, 245, 0.25) 100%)'
+              background: 'radial-gradient(ellipse 75% 65% at 50% 42%, rgba(225, 6, 0, 0.14) 0%, rgba(225, 6, 0, 0.05) 58%, rgba(0, 0, 0, 0) 100%)'
             }}
           />
 
 
-          <div className="relative max-w-7xl mx-auto z-10 w-full flex-1 flex flex-col justify-center">
+          <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <span className="giant-word">PORTFOLIO</span>
+      </div>
+      <div className="relative max-w-7xl mx-auto z-10 w-full flex-1 flex flex-col justify-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto] gap-6 lg:gap-10 items-stretch flex-1">
               {/* Left: details, left-aligned */}
               <div className="lg:col-span-7 lg:row-start-1 text-left flex flex-col justify-center">
@@ -1442,7 +1504,7 @@ body::after { opacity: 0.04; }
                   <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-gate-subtext mb-5 shadow-sm">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gate-orange opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-gate-orange shadow-[0_0_8px_#7c3aed]"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-gate-orange shadow-[0_0_8px_#e10600]"></span>
                     </span>
                     <span className="text-gate-muted">Focus:</span>
                     <span key={roleIndex} className="font-semibold text-gate-orange animate-fadeIn">
@@ -2491,18 +2553,18 @@ body::after { opacity: 0.04; }
             <svg className="preloader-ring absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none">
               <circle cx="50" cy="50" r="46" stroke="#f4f1fa" strokeWidth="3" strokeDasharray="5 7" strokeLinecap="round" />
             </svg>
-            <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
-            <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#7c3aed]" />
-            <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
+            <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#e10600]" />
+            <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#e10600]" />
+            <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#e10600]" />
             <span className="font-mono text-2xl font-bold tracking-tight text-[#f4f1fa]">
-              &lt;<span className="text-[#7c3aed]">/</span>&gt;
+              &lt;<span className="text-[#e10600]">/</span>&gt;
             </span>
           </div>
           <p className="mt-8 font-mono text-xs font-medium tracking-[0.35em] text-[#a79fc0]">
             INITIALIZING SYSTEM
           </p>
           <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#2e2450]">
-            <div className="preloader-bar h-full rounded-full bg-[#7c3aed]" style={{ width: `${progress}%` }} />
+            <div className="preloader-bar h-full rounded-full bg-[#e10600]" style={{ width: `${progress}%` }} />
           </div>
         </div>
       );
@@ -2573,6 +2635,12 @@ body::after { opacity: 0.04; }
             <About />
             <Skills />
             <Projects />
+            <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative">
+              <div className="max-w-7xl mx-auto">
+                <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#e10600] mb-4">Not just visual. A way of telling.</p>
+                <h2 className="text-6xl sm:text-8xl leading-[0.95] text-[#f5f5f4]">From idea.<br /><span className="text-[#e10600]">To real.</span></h2>
+              </div>
+            </section>
             <Contact />
           </main>
           <Footer />

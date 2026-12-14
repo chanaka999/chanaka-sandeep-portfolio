@@ -44,11 +44,11 @@ export default function Preloader({ onFinish }) {
             strokeLinecap="round"
           />
         </svg>
-        <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
-        <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#7c3aed]" />
-        <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
+        <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#e10600]" />
+        <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#e10600]" />
+        <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#e10600]" />
         <span className="font-mono text-2xl font-bold tracking-tight text-[#f4f1fa]">
-          &lt;<span className="text-[#7c3aed]">/</span>&gt;
+          &lt;<span className="text-[#e10600]">/</span>&gt;
         </span>
       </div>
 
@@ -58,7 +58,7 @@ export default function Preloader({ onFinish }) {
 
       <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#2e2450]">
         <div
-          className="preloader-bar h-full rounded-full bg-[#7c3aed]"
+          className="preloader-bar h-full rounded-full bg-[#e10600]"
           style={{ width: `${progress}%` }}
         />
       </div>
