@@ -867,6 +867,9 @@
       'position:fixed;inset:0;width:100vw;height:100vh;z-index:30;pointer-events:none;display:none;';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
+    // 3D metallic cursor the dust becomes.
+    const cursorImg = new Image();
+    cursorImg.src = src.replace('chanaka-photo.png', 'cursor-3d.png');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Person-only dust: bitmap says which grid cells are the person,
@@ -1146,6 +1149,19 @@
 
       if (guideAlpha > 0.01) {
         const bob = Math.sin(time * 0.002) * 4 * clamp01(travelP * 6);
+        if (cursorImg.complete && cursorImg.naturalWidth > 0) {
+          ctx.save();
+          ctx.globalAlpha = guideAlpha;
+          ctx.translate(centerX, centerY + bob);
+          ctx.rotate(guideAngle);
+          const ch = rocketH * 0.82;
+          const cw = ch * (cursorImg.naturalWidth / cursorImg.naturalHeight);
+          ctx.shadowColor = 'rgba(70,50,90,0.35)';
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 10;
+          ctx.drawImage(cursorImg, -cw / 2, -ch / 2, cw, ch);
+          ctx.restore();
+        } else {
         ctx.save();
         ctx.globalAlpha = guideAlpha;
         ctx.translate(centerX, centerY + bob);
@@ -1179,6 +1195,7 @@
         ctx.lineJoin = 'round';
         ctx.stroke();
         ctx.restore();
+        }
 
         // click ripple at the cursor tip while it guides down the page
         const tipX = centerX + ((CURSOR[0][0] - 0.5) * rocketW) * Math.cos(guideAngle)
