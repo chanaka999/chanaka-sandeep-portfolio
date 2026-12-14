@@ -68,13 +68,13 @@ export default function RocketPhoto({ src, alt }) {
     // Random point in a mouse-pointer shape: dust gathers into the cursor
     // silhouette, with some dust along the outline so it reads clearly.
     const CURSOR = [
-      [0.2, 0.08], // tip
-      [0.8, 0.5], // right wing
-      [0.5, 0.54], // notch
-      [0.63, 0.86], // tail bottom right
-      [0.52, 0.93], // tail bottom
-      [0.4, 0.6], // tail inner
-      [0.2, 0.76], // left bottom
+      [0.32, 0.06], // tip
+      [0.72, 0.46], // right wing
+      [0.52, 0.52], // notch
+      [0.62, 0.88], // tail bottom right
+      [0.5, 0.95], // tail bottom
+      [0.42, 0.58], // tail inner
+      [0.3, 0.74], // left bottom
     ];
     const planePoint = () => {
       if (Math.random() < 0.3) {
@@ -121,13 +121,23 @@ export default function RocketPhoto({ src, alt }) {
         colorIdx++;
         const u = (col + 0.5) / COLS;
         const v = (row + 0.5) / ROWS;
+        const target = planePoint();
+        const mixc = (a, b, k) => a + (b - a) * k;
+        const skyAmt = clamp01(target[0] * 1.4);
+        const pinkAmt = clamp01((target[0] - 0.45) * 1.6 + (target[1] - 0.55) * 0.9);
+        const cursorSprite = spriteFor(
+          Math.round(mixc(mixc(0, 140, skyAmt), 235, pinkAmt)),
+          Math.round(mixc(mixc(175, 205, skyAmt), 70, pinkAmt)),
+          Math.round(mixc(mixc(195, 245, skyAmt), 175, pinkAmt))
+        );
         particles.push({
           u,
           v,
           sprite: spriteFor(colorBytes[i], colorBytes[i + 1], colorBytes[i + 2]),
+          cursorSprite,
           scatterX: (Math.random() - 0.5) * 95 + (u - 0.5) * 45,
           scatterY: -16 - Math.random() * 105 + (v - 0.5) * 35,
-          target: planePoint(),
+          target,
           ringAngle: Math.random() * Math.PI * 2,
           ringRadius: 0.94 + Math.random() * 0.13,
           phase: Math.random() * Math.PI * 2,
@@ -271,9 +281,9 @@ export default function RocketPhoto({ src, alt }) {
       for (const pt of particles) {
         const local = clamp01((formP - pt.delay) / (1 - pt.delay));
         const s = easeOut(clamp01((local - 0.05) / 0.4));
-        const f = easeInOut(clamp01((formP - 0.68 - pt.delay * 0.12) / 0.26));
+        const f = easeInOut(clamp01((formP - 0.66 - pt.delay * 0.08) / 0.24));
         const dust = s * (1 - f);
-        const flow = dust * (1 - f) + ringAmt * (1 - ringAmt) * 2.2;
+        const flow = dust * (1 - f) * (1 - f) + ringAmt * (1 - ringAmt) * 2.2;
 
         const homeX = offX + pt.u * dispW;
         const homeY = offY + pt.v * dispH;
@@ -298,13 +308,21 @@ export default function RocketPhoto({ src, alt }) {
 
         const x = lerp(scatX, targX, f);
         const y = lerp(scatY, targY, f);
-        const size = lerp(lerp(homeSpacing * 1.45, 5.2, s), 4.1, f) * (1 - guideAlpha * 0.6);
+        const size = lerp(lerp(homeSpacing * 1.45, 5.2, s), 3.4, f) * (1 - guideAlpha * 0.6);
         const flicker = 0.78 + 0.22 * Math.sin(time * 0.004 + pt.phase);
         const fadeIn = clamp01(local / 0.1);
         ctx.globalAlpha = endAlpha * fadeIn * dustFade * (1 - 0.1 * dust)
           * (1 - ringAmt * 0.3)
           * lerp(1, flicker, Math.max(dust, ringAmt * 0.7));
-        ctx.drawImage(pt.sprite, x - size / 2, y - size / 2, size, size);
+        const baseAlpha = ctx.globalAlpha;
+        if (f < 0.98) {
+          ctx.globalAlpha = baseAlpha * (1 - f);
+          ctx.drawImage(pt.sprite, x - size / 2, y - size / 2, size, size);
+        }
+        if (f > 0.02) {
+          ctx.globalAlpha = baseAlpha * f;
+          ctx.drawImage(pt.cursorSprite, x - size / 2, y - size / 2, size, size);
+        }
       }
 
       if (guideAlpha > 0.01) {
