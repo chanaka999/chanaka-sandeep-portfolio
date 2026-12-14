@@ -32,7 +32,7 @@ export default function CursorBuilder() {
     const nav = document.querySelector('header, nav');
     if (nav) {
       nav.classList.add('build-target');
-      items.push({ el: nav, idx: 0, frame: null, p: -1, hero: true, agent: null, type: false });
+      items.push({ el: nav, idx: -3, frame: null, p: -1, hero: true, agent: null, type: false });
     }
     document.querySelectorAll('section, footer').forEach((sec) => {
       targetsOf(sec).forEach((el, idx) => {
