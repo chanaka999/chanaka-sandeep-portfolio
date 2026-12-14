@@ -125,8 +125,8 @@ export default function RocketPhoto({ src, alt }) {
           u,
           v,
           sprite: spriteFor(colorBytes[i], colorBytes[i + 1], colorBytes[i + 2]),
-          scatterX: (Math.random() - 0.5) * 130 + (u - 0.5) * 60,
-          scatterY: -20 - Math.random() * 140 + (v - 0.5) * 45,
+          scatterX: (Math.random() - 0.5) * 95 + (u - 0.5) * 45,
+          scatterY: -16 - Math.random() * 105 + (v - 0.5) * 35,
           target: planePoint(),
           ringAngle: Math.random() * Math.PI * 2,
           ringRadius: 0.94 + Math.random() * 0.13,
@@ -265,21 +265,21 @@ export default function RocketPhoto({ src, alt }) {
       // the plane fades in as the dust fades out, and dissolves back into
       // dust for the ring stage and on scroll up.
       const guideAlpha =
-        easeInOut(clamp01((formP - 0.9) / 0.1)) * (1 - ringAmt) * endAlpha;
+        easeInOut(clamp01((formP - 0.94) / 0.06)) * (1 - ringAmt) * endAlpha;
       const dustFade = 1 - guideAlpha;
 
       for (const pt of particles) {
         const local = clamp01((formP - pt.delay) / (1 - pt.delay));
         const s = easeOut(clamp01((local - 0.05) / 0.4));
-        const f = easeInOut(clamp01((local - 0.55) / 0.4));
+        const f = easeInOut(clamp01((formP - 0.68 - pt.delay * 0.12) / 0.26));
         const dust = s * (1 - f);
-        const flow = dust + ringAmt * (1 - ringAmt) * 2.2;
+        const flow = dust * (1 - f) + ringAmt * (1 - ringAmt) * 2.2;
 
         const homeX = offX + pt.u * dispW;
         const homeY = offY + pt.v * dispH;
-        const flowX = Math.sin(homeY * 0.008 + time * 0.0011 + pt.phase) * 22 * flow
+        const flowX = Math.sin(homeY * 0.008 + time * 0.0011 + pt.phase) * 14 * flow
           + Math.sin(time * 0.0018 + pt.phase) * (5 * dust + 1.1 * f);
-        const flowY = Math.cos(homeX * 0.008 + time * 0.0009 + pt.phase) * 18 * flow
+        const flowY = Math.cos(homeX * 0.008 + time * 0.0009 + pt.phase) * 12 * flow
           + Math.cos(time * 0.0015 + pt.phase * 1.7) * (5 * dust + 1.1 * f);
         const scatX = homeX + pt.scatterX * s + flowX;
         const scatY = homeY + pt.scatterY * s + flowY;
@@ -298,7 +298,7 @@ export default function RocketPhoto({ src, alt }) {
 
         const x = lerp(scatX, targX, f);
         const y = lerp(scatY, targY, f);
-        const size = lerp(lerp(homeSpacing * 1.45, 5.6, s), 5.3, f);
+        const size = lerp(lerp(homeSpacing * 1.45, 5.2, s), 4.1, f) * (1 - guideAlpha * 0.6);
         const flicker = 0.78 + 0.22 * Math.sin(time * 0.004 + pt.phase);
         const fadeIn = clamp01(local / 0.1);
         ctx.globalAlpha = endAlpha * fadeIn * dustFade * (1 - 0.1 * dust)
