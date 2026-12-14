@@ -384,7 +384,7 @@ export default function RocketPhoto({ src, alt }) {
           const phase = ((time * 0.00045) + k * 0.5) % 1;
           ctx.beginPath();
           ctx.arc(tipX, tipY, 6 + phase * 30, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(217,56,30,${(1 - phase) * 0.35 * guideAlpha})`;
+          ctx.strokeStyle = `rgba(124,58,237,${(1 - phase) * 0.35 * guideAlpha})`;
           ctx.lineWidth = 2;
           ctx.stroke();
         }

@@ -13,12 +13,12 @@
     background-color: #fbf9f5;
     color: #1c1917;
     overflow-x: hidden;
-    selection-background-color: #d9381e;
+    selection-background-color: #7c3aed;
     selection-color: #ffffff;
   }
 
   ::selection {
-    background: #d9381e;
+    background: #7c3aed;
     color: #ffffff;
   }
 }
@@ -33,12 +33,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(217, 56, 30, 0.25);
+  background: rgba(124, 58, 237, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d9381e;
+  background: #7c3aed;
 }
 
 /* ========================================================
@@ -96,7 +96,7 @@
 .golden-orb-orange {
   width: 650px;
   height: 650px;
-  background: radial-gradient(circle, rgba(234, 88, 12, 0.22) 0%, rgba(217, 56, 30, 0.12) 40%, rgba(251, 249, 245, 0) 72%);
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.22) 0%, rgba(124, 58, 237, 0.12) 40%, rgba(251, 249, 245, 0) 72%);
   filter: blur(85px);
   animation: liquidMorphA 18s ease-in-out infinite;
   position: absolute;
@@ -107,7 +107,7 @@
 .golden-orb-amber {
   width: 550px;
   height: 550px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(251, 191, 36, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, rgba(251, 191, 36, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
   filter: blur(95px);
   animation: liquidMorphB 22s ease-in-out infinite;
   position: absolute;
@@ -118,7 +118,7 @@
 .golden-orb-mist {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(249, 115, 22, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
+  background: radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
   filter: blur(80px);
   animation: liquidMorphA 16s ease-in-out infinite reverse;
   position: absolute;
@@ -153,7 +153,7 @@
   -webkit-backdrop-filter: blur(28px) saturate(195%);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 
-    0 15px 35px -5px rgba(217, 56, 30, 0.12),
+    0 15px 35px -5px rgba(124, 58, 237, 0.12),
     0 8px 16px -4px rgba(28, 25, 23, 0.06),
     inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.98);
 }
@@ -184,9 +184,9 @@
     rgba(255, 255, 255, 0.85) 60%,
     rgba(254, 237, 222, 0.85) 100%
   );
-  border-color: rgba(217, 56, 30, 0.4);
+  border-color: rgba(124, 58, 237, 0.4);
   box-shadow: 
-    0 24px 50px -10px rgba(217, 56, 30, 0.16),
+    0 24px 50px -10px rgba(124, 58, 237, 0.16),
     0 10px 25px -5px rgba(28, 25, 23, 0.05),
     inset 0 2px 2px 0 rgba(255, 255, 255, 1);
   transform: translateY(-4px);
@@ -209,25 +209,25 @@
 
 .liquid-glass-pill:hover {
   background: #ffffff;
-  border-color: rgba(217, 56, 30, 0.4);
+  border-color: rgba(124, 58, 237, 0.4);
   box-shadow: 
-    0 4px 14px rgba(217, 56, 30, 0.12),
+    0 4px 14px rgba(124, 58, 237, 0.12),
     inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1);
 }
 
 .gate-btn {
-  background: linear-gradient(135deg, #f05a28 0%, #d9381e 55%, #b91c1c 100%);
+  background: linear-gradient(135deg, #db2777 0%, #7c3aed 55%, #4c1d95 100%);
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: 
-    0 8px 24px -4px rgba(217, 56, 30, 0.45),
+    0 8px 24px -4px rgba(124, 58, 237, 0.45),
     inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.6);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gate-btn:hover {
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 45%, #d9381e 100%);
+  background: linear-gradient(135deg, #06b6d4 0%, #0d9488 45%, #7c3aed 100%);
   box-shadow: 
-    0 14px 34px -4px rgba(217, 56, 30, 0.60),
+    0 14px 34px -4px rgba(124, 58, 237, 0.60),
     inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.8);
   transform: translateY(-2px);
 }
@@ -278,7 +278,7 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .golden-orb-orange {
-  background: radial-gradient(circle, rgba(244, 114, 182, 0.26) 0%, rgba(217, 56, 30, 0.13) 42%, rgba(251, 249, 245, 0) 72%);
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.26) 0%, rgba(124, 58, 237, 0.13) 42%, rgba(251, 249, 245, 0) 72%);
 }
 .golden-orb-amber {
   background: radial-gradient(circle, rgba(167, 139, 250, 0.28) 0%, rgba(99, 102, 241, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
@@ -307,4 +307,31 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora-rose, .aurora-violet { animation: none; }
+}
+
+/* ===== Metallic theme =====
+   Iridescent teal -> violet -> pink, matching the 3D metallic pointer. */
+.gate-btn {
+  background: linear-gradient(120deg, #0d9488 0%, #06b6d4 22%, #7c3aed 55%, #db2777 100%);
+  box-shadow:
+    0 8px 24px -4px rgba(124, 58, 237, 0.45),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px 0 rgba(76, 29, 149, 0.35);
+}
+.gate-btn:hover {
+  background: linear-gradient(120deg, #14b8a6 0%, #22d3ee 22%, #8b5cf6 55%, #ec4899 100%);
+  box-shadow:
+    0 14px 34px -4px rgba(219, 39, 119, 0.5),
+    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px 0 rgba(76, 29, 149, 0.35);
+}
+.metallic-text {
+  background: linear-gradient(100deg, #0d9488 0%, #06b6d4 25%, #7c3aed 55%, #db2777 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.liquid-glass-card:hover, .liquid-glass-pill:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 18px 40px -18px rgba(124, 58, 237, 0.35);
 }

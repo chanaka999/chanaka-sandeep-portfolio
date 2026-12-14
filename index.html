@@ -23,9 +23,9 @@
         extend: {
           colors: {
             gate: {
-              orange: '#d9381e',       // Iconic Golden Gate International Orange
-              sunset: '#ea580c',       // Warm Pacific Sunset
-              amber: '#f59e0b',        // Golden Hour Glow
+              orange: '#7c3aed',       // Iconic Golden Gate International Orange
+              sunset: '#0d9488',       // Warm Pacific Sunset
+              amber: '#14b8a6',        // Golden Hour Glow
               sand: '#fbf9f5',         // Soft Morning Mist / Ivory Base
               canvas: '#f5f1ea',       // Luminous Secondary Canvas
               border: '#e7e0d6',       // Warm Sand Border
@@ -57,15 +57,15 @@
       background: #fbf9f5;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(217, 56, 30, 0.25);
+      background: rgba(124, 58, 237, 0.25);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #d9381e;
+      background: #7c3aed;
     }
 
     ::selection {
-      background: #d9381e;
+      background: #7c3aed;
       color: #ffffff;
     }
 
@@ -118,7 +118,7 @@
     .golden-orb-orange {
       width: 650px;
       height: 650px;
-      background: radial-gradient(circle, rgba(234, 88, 12, 0.22) 0%, rgba(217, 56, 30, 0.12) 40%, rgba(251, 249, 245, 0) 72%);
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.22) 0%, rgba(124, 58, 237, 0.12) 40%, rgba(251, 249, 245, 0) 72%);
       filter: blur(85px);
       animation: liquidMorphA 18s ease-in-out infinite;
       position: absolute;
@@ -129,7 +129,7 @@
     .golden-orb-amber {
       width: 550px;
       height: 550px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(251, 191, 36, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, rgba(251, 191, 36, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
       filter: blur(95px);
       animation: liquidMorphB 22s ease-in-out infinite;
       position: absolute;
@@ -140,7 +140,7 @@
     .golden-orb-mist {
       width: 500px;
       height: 500px;
-      background: radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(249, 115, 22, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
+      background: radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(251, 249, 245, 0) 70%);
       filter: blur(80px);
       animation: liquidMorphA 16s ease-in-out infinite reverse;
       position: absolute;
@@ -176,7 +176,7 @@
       -webkit-backdrop-filter: blur(28px) saturate(195%);
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 
-        0 15px 35px -5px rgba(217, 56, 30, 0.12),
+        0 15px 35px -5px rgba(124, 58, 237, 0.12),
         0 8px 16px -4px rgba(28, 25, 23, 0.06),
         inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.98);
     }
@@ -233,9 +233,9 @@
         rgba(255, 255, 255, 0.85) 60%,
         rgba(254, 237, 222, 0.85) 100%
       );
-      border-color: rgba(217, 56, 30, 0.4);
+      border-color: rgba(124, 58, 237, 0.4);
       box-shadow: 
-        0 24px 50px -10px rgba(217, 56, 30, 0.16),
+        0 24px 50px -10px rgba(124, 58, 237, 0.16),
         0 10px 25px -5px rgba(28, 25, 23, 0.05),
         inset 0 2px 2px 0 rgba(255, 255, 255, 1);
       transform: translateY(-4px);
@@ -259,26 +259,26 @@
 
     .liquid-glass-pill:hover {
       background: #ffffff;
-      border-color: rgba(217, 56, 30, 0.4);
+      border-color: rgba(124, 58, 237, 0.4);
       box-shadow: 
-        0 4px 14px rgba(217, 56, 30, 0.12),
+        0 4px 14px rgba(124, 58, 237, 0.12),
         inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1);
     }
 
     /* Golden Gate Liquid Orange Action Button */
     .gate-btn {
-      background: linear-gradient(135deg, #f05a28 0%, #d9381e 55%, #b91c1c 100%);
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 55%, #4c1d95 100%);
       border: 1px solid rgba(255, 255, 255, 0.4);
       box-shadow: 
-        0 8px 24px -4px rgba(217, 56, 30, 0.45),
+        0 8px 24px -4px rgba(124, 58, 237, 0.45),
         inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.6);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .gate-btn:hover {
-      background: linear-gradient(135deg, #f97316 0%, #ea580c 45%, #d9381e 100%);
+      background: linear-gradient(135deg, #06b6d4 0%, #0d9488 45%, #7c3aed 100%);
       box-shadow: 
-        0 14px 34px -4px rgba(217, 56, 30, 0.60),
+        0 14px 34px -4px rgba(124, 58, 237, 0.60),
         inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.8);
       transform: translateY(-2px);
     }
@@ -337,7 +337,7 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .golden-orb-orange {
-  background: radial-gradient(circle, rgba(244, 114, 182, 0.26) 0%, rgba(217, 56, 30, 0.13) 42%, rgba(251, 249, 245, 0) 72%);
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.26) 0%, rgba(124, 58, 237, 0.13) 42%, rgba(251, 249, 245, 0) 72%);
 }
 .golden-orb-amber {
   background: radial-gradient(circle, rgba(167, 139, 250, 0.28) 0%, rgba(99, 102, 241, 0.12) 45%, rgba(251, 249, 245, 0) 72%);
@@ -366,6 +366,33 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora-rose, .aurora-violet { animation: none; }
+}
+
+/* ===== Metallic theme =====
+   Iridescent teal -> violet -> pink, matching the 3D metallic pointer. */
+.gate-btn {
+  background: linear-gradient(120deg, #0d9488 0%, #06b6d4 22%, #7c3aed 55%, #db2777 100%);
+  box-shadow:
+    0 8px 24px -4px rgba(124, 58, 237, 0.45),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px 0 rgba(76, 29, 149, 0.35);
+}
+.gate-btn:hover {
+  background: linear-gradient(120deg, #14b8a6 0%, #22d3ee 22%, #8b5cf6 55%, #ec4899 100%);
+  box-shadow:
+    0 14px 34px -4px rgba(219, 39, 119, 0.5),
+    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px 0 rgba(76, 29, 149, 0.35);
+}
+.metallic-text {
+  background: linear-gradient(100deg, #0d9488 0%, #06b6d4 25%, #7c3aed 55%, #db2777 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.liquid-glass-card:hover, .liquid-glass-pill:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 18px 40px -18px rgba(124, 58, 237, 0.35);
 }
   </style>
 </head>
@@ -571,12 +598,12 @@ body::after {
               
               {/* Monogram Brand */}
               <a href="#hero" className="group flex items-center space-x-3 text-gate-text focus:outline-none">
-                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-white to-orange-50 border border-white shadow-[0_2px_8px_rgba(217,56,30,0.15)] group-hover:border-gate-orange transition-all">
+                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-white to-orange-50 border border-white shadow-[0_2px_8px_rgba(124,58,237,0.15)] group-hover:border-gate-orange transition-all">
                   <span className="font-mono text-sm font-bold tracking-wider text-gate-orange group-hover:scale-105 transition-transform">
                     CS
                   </span>
                   <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full animate-ping opacity-75"></span>
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full shadow-[0_0_8px_#d9381e]"></span>
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gate-orange rounded-full shadow-[0_0_8px_#7c3aed]"></span>
                 </div>
                 <div className="hidden sm:block text-left">
                   <span className="block text-sm font-bold tracking-tight text-gate-text group-hover:text-gate-orange transition-colors">
@@ -604,7 +631,7 @@ body::after {
                     >
                       {link.name}
                       {isActive && (
-                        <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3.5 h-0.5 bg-gate-orange rounded-full shadow-[0_0_6px_#d9381e]" />
+                        <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3.5 h-0.5 bg-gate-orange rounded-full shadow-[0_0_6px_#7c3aed]" />
                       )}
                     </a>
                   );
@@ -1287,7 +1314,7 @@ body::after {
           const phase = ((time * 0.00045) + k * 0.5) % 1;
           ctx.beginPath();
           ctx.arc(tipX, tipY, 6 + phase * 30, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(217,56,30,${(1 - phase) * 0.35 * guideAlpha})`;
+          ctx.strokeStyle = `rgba(124,58,237,${(1 - phase) * 0.35 * guideAlpha})`;
           ctx.lineWidth = 2;
           ctx.stroke();
         }
@@ -1372,7 +1399,7 @@ body::after {
                   <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-gate-subtext mb-5 shadow-sm">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gate-orange opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-gate-orange shadow-[0_0_8px_#d9381e]"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-gate-orange shadow-[0_0_8px_#7c3aed]"></span>
                     </span>
                     <span className="text-gate-muted">Focus:</span>
                     <span key={roleIndex} className="font-semibold text-gate-orange animate-fadeIn">
@@ -1383,7 +1410,7 @@ body::after {
                   {/* Main Headline */}
                   <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-gate-text tracking-tight leading-[1.08] mb-4">
                     Hi, I'm{' '}
-                    <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-gate-text via-[#d9381e] to-[#ea580c]">
+                    <span className="relative inline-block metallic-text">
                       Chanaka Sandeep
                     </span>
                   </h1>
@@ -2421,18 +2448,18 @@ body::after {
             <svg className="preloader-ring absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none">
               <circle cx="50" cy="50" r="46" stroke="#1c1917" strokeWidth="3" strokeDasharray="5 7" strokeLinecap="round" />
             </svg>
-            <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#d9381e]" />
-            <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#d9381e]" />
-            <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#d9381e]" />
+            <span className="absolute left-[18%] top-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
+            <span className="absolute bottom-[14%] left-[10%] h-2 w-2 rounded-full bg-[#7c3aed]" />
+            <span className="absolute bottom-[18%] right-[12%] h-2 w-2 rounded-full bg-[#7c3aed]" />
             <span className="font-mono text-2xl font-bold tracking-tight text-[#1c1917]">
-              &lt;<span className="text-[#d9381e]">/</span>&gt;
+              &lt;<span className="text-[#7c3aed]">/</span>&gt;
             </span>
           </div>
           <p className="mt-8 font-mono text-xs font-medium tracking-[0.35em] text-[#78716c]">
             INITIALIZING SYSTEM
           </p>
           <div className="mt-4 h-[3px] w-40 overflow-hidden rounded-full bg-[#e7e0d6]">
-            <div className="preloader-bar h-full rounded-full bg-[#d9381e]" style={{ width: `${progress}%` }} />
+            <div className="preloader-bar h-full rounded-full bg-[#7c3aed]" style={{ width: `${progress}%` }} />
           </div>
         </div>
       );
