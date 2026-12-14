@@ -63,6 +63,9 @@ export default function Hero() {
         <span className="float-cursor small" style={{ top: '30%', right: '10%', animationDelay: '1.2s' }} />
         <span className="float-cursor small" style={{ top: '64%', left: '12%', animationDelay: '2s' }} />
         <span className="float-cursor" style={{ top: '72%', right: '16%', animationDelay: '0.6s' }} />
+        <span className="sparkle" style={{ top: '24%', left: '42%' }} />
+        <span className="sparkle" style={{ top: '58%', right: '6%' }} />
+        <span className="sparkle" style={{ top: '80%', left: '34%' }} />
       </div>
       <div className="relative max-w-7xl mx-auto z-10 w-full flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto] gap-6 lg:gap-10 items-stretch flex-1">
@@ -82,11 +85,9 @@ export default function Hero() {
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-[#f4f1fa] tracking-tight leading-[1.08] mb-4">
-                Hi, I'm{' '}
-                <span className="relative inline-block metallic-text">
-                  Chanaka Sandeep
-                </span>
+              <p className="script-hello">Hello, I'm</p>
+              <h1 className="hero-name">
+                Chanaka<br />Sandeep<span className="text-[#e10600]">.</span>
               </h1>
 
               {/* Sub-headline */}
@@ -160,8 +161,9 @@ export default function Hero() {
 
           {/* Right: portrait photo, full height of the hero and flush to its bottom edge.
               On scroll it breaks into pieces, forms a paper rocket and flies down. */}
-          <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8">
+          <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8 relative">
             <RocketPhoto src="/images/chanaka-photo.png" alt="Chanaka Sandeep" />
+            <div className="photo-fade" aria-hidden="true" />
           </div>
 
           {/* Liquid Glass Metric Cards */}

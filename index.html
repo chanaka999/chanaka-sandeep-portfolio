@@ -12,7 +12,7 @@
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -537,6 +537,71 @@ h2 { font-size: clamp(42px, 6vw, 80px); line-height: 0.98; }
 @media (prefers-reduced-motion: reduce) {
   .float-cursor, .preloader-letter { animation: none; transform: none; }
 }
+
+/* ===== Exact video layout pass =====
+   Flat black, giant red word behind portrait, script hello, huge white
+   name, flat bordered cards, sparkles. */
+body { background: #050505; background-attachment: fixed; }
+body::before, body::after { display: none; }
+.golden-orb-orange, .golden-orb-amber, .golden-orb-mist, .aurora-rose, .aurora-violet { display: none; }
+.giant-word {
+  font-size: clamp(110px, 19vw, 340px);
+  color: #e10600;
+  opacity: 1;
+  text-shadow: none;
+  transform: translateY(-12vh);
+}
+.script-hello {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(34px, 4vw, 54px);
+  color: #ffffff;
+  transform: rotate(-4deg);
+  margin-bottom: -6px;
+}
+.hero-name {
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-size: clamp(58px, 8.5vw, 128px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 18px;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.7);
+}
+.photo-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #050505 0%, rgba(5,5,5,0) 22%),
+    linear-gradient(0deg, #050505 0%, rgba(5,5,5,0) 26%),
+    linear-gradient(180deg, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0) 18%);
+}
+.liquid-glass-card, .liquid-glass-pill {
+  background: #0c0c0e;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.liquid-glass-card:hover, .liquid-glass-pill:hover {
+  background: #111113;
+  border-color: rgba(255,42,31,0.6);
+  box-shadow: none;
+}
+.sparkle {
+  position: absolute;
+  width: 18px; height: 18px;
+  background: #ffffff;
+  clip-path: polygon(45% 0, 55% 0, 55% 45%, 100% 45%, 100% 55%, 55% 55%, 55% 100%, 45% 100%, 45% 55%, 0 55%, 0 45%, 45% 45%);
+  opacity: 0.85;
+  animation: cursorFloat 6s ease-in-out infinite;
+}
+.footer-giant {
+  color: #ffffff;
+  -webkit-text-stroke: 0;
+  font-size: clamp(40px, 8vw, 110px);
+}
+section { scroll-margin-top: 80px; }
   </style>
 </head>
 <body class="bg-gate-sand text-gate-text antialiased font-sans selection:bg-gate-orange selection:text-white relative overflow-x-hidden min-h-screen">
@@ -1541,6 +1606,9 @@ h2 { font-size: clamp(42px, 6vw, 80px); line-height: 0.98; }
         <span className="float-cursor small" style={{ top: '30%', right: '10%', animationDelay: '1.2s' }} />
         <span className="float-cursor small" style={{ top: '64%', left: '12%', animationDelay: '2s' }} />
         <span className="float-cursor" style={{ top: '72%', right: '16%', animationDelay: '0.6s' }} />
+        <span className="sparkle" style={{ top: '24%', left: '42%' }} />
+        <span className="sparkle" style={{ top: '58%', right: '6%' }} />
+        <span className="sparkle" style={{ top: '80%', left: '34%' }} />
       </div>
       <div className="relative max-w-7xl mx-auto z-10 w-full flex-1 flex flex-col justify-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto] gap-6 lg:gap-10 items-stretch flex-1">
@@ -1560,12 +1628,10 @@ h2 { font-size: clamp(42px, 6vw, 80px); line-height: 0.98; }
                   </div>
 
                   {/* Main Headline */}
-                  <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-gate-text tracking-tight leading-[1.08] mb-4">
-                    Hi, I'm{' '}
-                    <span className="relative inline-block metallic-text">
-                      Chanaka Sandeep
-                    </span>
-                  </h1>
+                  <p className="script-hello">Hello, I'm</p>
+              <h1 className="hero-name">
+                Chanaka<br />Sandeep<span className="text-[#e10600]">.</span>
+              </h1>
 
                   {/* Sub-headline */}
                   <p className="text-lg sm:text-xl md:text-2xl font-medium text-gate-subtext mb-3 leading-relaxed">
@@ -1637,8 +1703,9 @@ h2 { font-size: clamp(42px, 6vw, 80px); line-height: 0.98; }
 
               {/* Right: portrait photo, full height of the hero and flush to its bottom edge.
                   On scroll it breaks into pieces, forms a paper rocket and flies down. */}
-              <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8">
+              <div className="lg:col-span-5 lg:row-span-2 lg:-mr-8 relative">
                 <RocketPhoto src="./public/images/chanaka-photo.png" alt="Chanaka Sandeep" />
+            <div className="photo-fade" aria-hidden="true" />
               </div>
 
               {/* Liquid Glass Metric Cards (Morning Mist Style) */}
@@ -2679,10 +2746,27 @@ h2 { font-size: clamp(42px, 6vw, 80px); line-height: 0.98; }
             <About />
             <Skills />
             <Projects />
-            <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative">
+            <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative border-t border-white/10">
+                  <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                      <h2 className="text-[#f5f5f4]">The work.<br /><span className="text-[#e10600]">The recognition.</span></h2>
+                      <p className="mt-6 flex items-start gap-3">
+                        <span className="float-cursor" style={{ position: 'relative', display: 'inline-block', marginTop: '18px' }} />
+                        <span className="hero-name" style={{ marginBottom: 0 }}>03</span>
+                        <span className="text-sm text-[#a79fc0] max-w-[180px] mt-4">Real projects built, tested and shipped.</span>
+                      </p>
+                    </div>
+                    <ul className="divide-y divide-white/10 text-left">
+                      <li className="py-4 flex justify-between gap-4"><span className="font-semibold text-white">Student Boarding Accommodation Platform</span><span className="font-mono text-xs text-[#e10600]">WEB APP</span></li>
+                      <li className="py-4 flex justify-between gap-4"><span className="font-semibold text-white">Business Billing &amp; Revenue Tracking App</span><span className="font-mono text-xs text-[#e10600]">BUSINESS</span></li>
+                      <li className="py-4 flex justify-between gap-4"><span className="font-semibold text-white">Chanaka Enterprises</span><span className="font-mono text-xs text-[#e10600]">VENTURE</span></li>
+                    </ul>
+                  </div>
+            </section>
+                        <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative">
               <div className="max-w-7xl mx-auto">
-                <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#e10600] mb-4">Not just visual. A way of telling.</p>
-                <h2 className="text-6xl sm:text-8xl leading-[0.95] text-[#f5f5f4]">From idea.<br /><span className="text-[#e10600]">To real.</span></h2>
+                <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#e10600] mb-4">Not just visual, but a way of storytelling.</p>
+                <h2 className="text-6xl sm:text-8xl leading-[0.95] text-[#f5f5f4]">From raw.<br /><span className="text-[#e10600]">To real.</span></h2>
               </div>
             </section>
             <Contact />

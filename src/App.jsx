@@ -75,10 +75,27 @@ export default function App() {
           <About />
           <Skills />
           <Projects />
-        <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative">
+        <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative border-t border-white/10">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-[#f5f5f4]">The work.<br /><span className="text-[#e10600]">The recognition.</span></h2>
+              <p className="mt-6 flex items-start gap-3">
+                <span className="float-cursor" style={{ position: 'relative', display: 'inline-block', marginTop: '18px' }} />
+                <span className="hero-name" style={{ marginBottom: 0 }}>03</span>
+                <span className="text-sm text-[#a79fc0] max-w-[180px] mt-4">Real projects built, tested and shipped.</span>
+              </p>
+            </div>
+            <ul className="divide-y divide-white/10 text-left">
+              <li className="py-4 flex justify-between gap-4"><span className="font-semibold text-white">Student Boarding Accommodation Platform</span><span className="font-mono text-xs text-[#e10600]">WEB APP</span></li>
+              <li className="py-4 flex justify-between gap-4"><span className="font-semibold text-white">Business Billing &amp; Revenue Tracking App</span><span className="font-mono text-xs text-[#e10600]">BUSINESS</span></li>
+              <li className="py-4 flex justify-between gap-4"><span className="font-semibold text-white">Chanaka Enterprises</span><span className="font-mono text-xs text-[#e10600]">VENTURE</span></li>
+            </ul>
+          </div>
+        </section>
+                <section className="section-reveal py-20 px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-7xl mx-auto">
-            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#e10600] mb-4">Not just visual. A way of telling.</p>
-            <h2 className="text-6xl sm:text-8xl leading-[0.95] text-[#f5f5f4]">From idea.<br /><span className="text-[#e10600]">To real.</span></h2>
+            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#e10600] mb-4">Not just visual, but a way of storytelling.</p>
+            <h2 className="text-6xl sm:text-8xl leading-[0.95] text-[#f5f5f4]">From raw.<br /><span className="text-[#e10600]">To real.</span></h2>
           </div>
         </section>
           <Contact />
