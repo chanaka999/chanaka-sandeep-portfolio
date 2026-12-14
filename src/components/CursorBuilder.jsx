@@ -24,7 +24,7 @@ export default function CursorBuilder() {
     const targetsOf = (sec) => {
       let targets = [...sec.querySelectorAll('[data-build]')];
       if (!targets.length) {
-        targets = [...sec.querySelectorAll('h2, h3, p, .liquid-glass-card, li, img, form, a.gate-btn')].slice(0, 18);
+        targets = [...sec.querySelectorAll('h2, h3, p, .liquid-glass-card, .liquid-glass-pill, .apple-glass, li, img, form, input, textarea, select, button, a.gate-btn')].slice(0, 26);
       }
       return targets;
     };
