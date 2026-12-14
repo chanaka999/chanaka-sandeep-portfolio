@@ -57,13 +57,15 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#fbf9f5] text-[#1c1917] selection:bg-[#d9381e] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen text-[#1c1917] selection:bg-[#d9381e] selection:text-white relative overflow-x-hidden">
       {loading && <Preloader onFinish={() => setLoading(false)} />}
 
       {/* Golden Gate Sunset Liquid Ambient Light Orbs */}
       <div className="golden-orb-orange" style={{ top: '-100px', left: '16%' }} />
       <div className="golden-orb-amber" style={{ top: '36%', right: '-6%' }} />
       <div className="golden-orb-mist" style={{ bottom: '10%', left: '-6%' }} />
+      <div className="aurora-rose" style={{ top: '58%', left: '-8%' }} />
+      <div className="aurora-violet" style={{ top: '78%', right: '-10%' }} />
 
       {/* Main UI Container */}
       <div className="relative z-10">
