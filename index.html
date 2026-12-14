@@ -2780,15 +2780,21 @@ section { scroll-margin-top: 80px; }
         const targetsOf = (sec) => {
           let targets = [...sec.querySelectorAll('[data-build]')];
           if (!targets.length) {
-            targets = [...sec.querySelectorAll('h2, .liquid-glass-card, li, img, form')].slice(0, 14);
+            targets = [...sec.querySelectorAll('h2, h3, p, .liquid-glass-card, li, img, form, a.gate-btn')].slice(0, 18);
           }
           return targets;
         };
         const items = [];
+        const nav = document.querySelector('header, nav');
+        if (nav) {
+          nav.classList.add('build-target');
+          items.push({ el: nav, idx: 0, frame: null, p: -1, hero: true, agent: null, type: false });
+        }
         document.querySelectorAll('section, footer').forEach((sec) => {
           targetsOf(sec).forEach((el, idx) => {
             el.classList.add('build-target');
-            items.push({ el, idx, frame: null, p: -1, hero: sec.id === 'hero', agent: null });
+            const type = el.tagName === 'H2' || el.classList.contains('hero-name') || el.classList.contains('script-hello');
+            items.push({ el, idx, frame: null, p: -1, hero: sec.id === 'hero', agent: null, type });
           });
         });
 
@@ -2797,7 +2803,6 @@ section { scroll-margin-top: 80px; }
           return () => { layer.remove(); bar.remove(); };
         }
 
-        // One persistent swarm of 12 cursors for the whole page.
         const agents = [];
         for (let i = 0; i < 12; i++) {
           const el = document.createElement('span');
@@ -2805,11 +2810,11 @@ section { scroll-margin-top: 80px; }
           layer.appendChild(el);
           agents.push({
             el, i,
-            x: window.innerWidth / 2, y: window.innerHeight / 2,
-            tx: window.innerWidth / 2, ty: window.innerHeight / 2,
-            item: null,
+            x: window.innerWidth / 2, y: window.innerHeight * 0.42,
+            tx: window.innerWidth / 2, ty: window.innerHeight * 0.42,
+            item: null, micro: null, microUntil: 0,
             phase: Math.random() * Math.PI * 2,
-            speed: 0.10 + Math.random() * 0.06,
+            speed: 0.12,
           });
         }
 
@@ -2825,6 +2830,11 @@ section { scroll-margin-top: 80px; }
           if (item.frame) item.frame.remove();
           item.frame = null;
           if (item.agent) { item.agent.item = null; item.agent = null; }
+        };
+        const assign = (item, r) => {
+          if (item.agent) return;
+          const free = agents.find((a) => !a.item);
+          if (free) { free.item = item; item.agent = free; free.micro = null; }
         };
 
         const render = (item, p) => {
@@ -2851,7 +2861,22 @@ section { scroll-margin-top: 80px; }
           item.p = p;
           const r = el.getBoundingClientRect();
           if (r.width < 4 || r.height < 4) return;
-          el.classList.add('built', 'selecting');
+          el.classList.add('built');
+          assign(item, r);
+          if (item.type) {
+            // Typed letter by letter: reveal steps across the word while
+            // the pointer rides the typing edge.
+            const steps = Math.max(6, Math.round(r.width / 26));
+            const shown = Math.ceil(p * steps) / steps;
+            el.style.clipPath = `inset(0 ${100 - shown * 100}% 0 0)`;
+            if (item.agent) {
+              item.agent.tx = r.left + r.width * shown;
+              item.agent.ty = r.top + r.height * 0.72;
+              item.agent.speed = 0.4;
+            }
+            return;
+          }
+          el.classList.add('selecting');
           const e = 1 - Math.pow(1 - p, 2);
           const w = Math.max(14, r.width * e);
           const h = Math.max(14, r.height * e);
@@ -2861,20 +2886,38 @@ section { scroll-margin-top: 80px; }
           item.frame.style.top = r.top + 'px';
           item.frame.style.width = w + 'px';
           item.frame.style.height = h + 'px';
-          // The assigned swarm cursor sits on the frame's dragging corner.
-          if (!item.agent) {
-            const free = agents.find((a) => !a.item);
-            if (free) {
-              free.item = item;
-              item.agent = free;
-              free.x = r.left - 30;
-              free.y = r.top - 30;
-            }
-          }
           if (item.agent) {
             item.agent.tx = r.left + w;
             item.agent.ty = r.top + h;
             item.agent.speed = 0.34;
+          }
+        };
+
+        // Idle pointers generate small things instead of floating.
+        const microTask = (a, now) => {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          if (!a.micro || now > a.microUntil) {
+            a.micro = {
+              x: vw * (0.08 + Math.random() * 0.84),
+              y: vh * (0.14 + Math.random() * 0.72),
+              kind: Math.random(),
+            };
+            a.microUntil = now + 1600 + Math.random() * 1400;
+            a.generated = false;
+          }
+          a.tx = a.micro.x;
+          a.ty = a.micro.y;
+          a.speed = 0.07;
+          const dist = Math.hypot(a.tx - a.x, a.ty - a.y);
+          if (dist < 26 && !a.generated) {
+            a.generated = true;
+            const s = document.createElement('span');
+            s.className = a.micro.kind < 0.55 ? 'micro-sparkle' : 'micro-line';
+            s.style.left = a.micro.x + 'px';
+            s.style.top = a.micro.y + 'px';
+            layer.appendChild(s);
+            setTimeout(() => s.remove(), 1500);
           }
         };
 
@@ -2885,7 +2928,6 @@ section { scroll-margin-top: 80px; }
           const sp = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
           bar.style.transform = `scaleX(${sp})`;
           const vh = window.innerHeight;
-          const vw = window.innerWidth;
 
           items.forEach((item) => {
             if (item.hero) {
@@ -2900,15 +2942,16 @@ section { scroll-margin-top: 80px; }
             render(item, Math.max(0, Math.min(1, p)));
           });
 
-          // Free cursors keep working: they swarm and drift around the
-          // viewport, gathering near the next section, like the video.
-          const t = now * 0.001;
           agents.forEach((a) => {
-            // No work, no pointer: idle cursors fade out and leave the
-            // screen. A cursor only exists while it is generating its
-            // part, and disappears as soon as that part is done.
-            a.el.style.opacity = a.item ? '1' : '0';
-            if (!a.item) return;
+            const alwaysOn = a.i < 4;
+            if (!a.item && alwaysOn && now >= heroStart) microTask(a, now);
+            if (!a.item && now < heroStart && alwaysOn) {
+              const ang = (a.i / 4) * Math.PI * 2 + now * 0.0009;
+              a.tx = window.innerWidth / 2 + Math.cos(ang) * 92;
+              a.ty = vh * 0.42 + Math.sin(ang) * 92;
+              a.speed = 0.16;
+            }
+            a.el.style.opacity = a.item || alwaysOn ? '1' : '0';
             a.x += (a.tx - a.x) * a.speed;
             a.y += (a.ty - a.y) * a.speed;
             a.el.style.transform = `translate(${a.x}px,${a.y}px)`;
