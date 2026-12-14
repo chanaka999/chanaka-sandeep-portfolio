@@ -111,6 +111,7 @@ export default function RocketPhoto({ src, alt }) {
       ];
     };
 
+    const clamp01 = (x) => Math.min(1, Math.max(0, x));
     const particles = [];
     let colorIdx = 0;
     for (let row = 0; row < ROWS; row++) {
@@ -158,7 +159,6 @@ export default function RocketPhoto({ src, alt }) {
     resize();
     window.addEventListener('resize', resize);
 
-    const clamp01 = (x) => Math.min(1, Math.max(0, x));
     const easeOut = (x) => 1 - Math.pow(1 - x, 3);
     const easeInOut = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
     const lerp = (a, b, t) => a + (b - a) * t;
