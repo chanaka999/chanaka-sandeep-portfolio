@@ -38,7 +38,12 @@ export default function Navbar({ activeSection }) {
           >
             <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/20 shadow-inner group-hover:border-crimson/60 transition-colors">
               <span className="font-mono text-sm font-bold tracking-wider text-white group-hover:text-crimson-400 transition-colors">
-                CS
+                <svg viewBox="0 0 48 48" className="w-9 h-9" aria-label="Terminal Dev logo" role="img">
+                                  <rect x="3" y="3" width="42" height="42" rx="7" fill="#1b2430" stroke="#3b4a5c" strokeWidth="3" />
+                                  <rect x="8" y="8" width="32" height="32" rx="4" fill="#0b1220" />
+                                  <path d="M15 16 L24 24 L15 32" fill="none" stroke="#22ff88" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter" />
+                                  <rect x="27" y="30" width="10" height="4" fill="#22ff88" />
+                                </svg>
               </span>
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-crimson rounded-full animate-ping opacity-75"></span>
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-crimson rounded-full shadow-sm"></span>

@@ -17,7 +17,12 @@ export default function Footer() {
         {/* Brand Monogram */}
         <div className="flex items-center space-x-3 text-left">
           <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-white/10 border border-white/20 text-crimson font-mono font-bold text-sm">
-            CS
+            <svg viewBox="0 0 48 48" className="w-9 h-9" aria-label="Terminal Dev logo" role="img">
+                              <rect x="3" y="3" width="42" height="42" rx="7" fill="#1b2430" stroke="#3b4a5c" strokeWidth="3" />
+                              <rect x="8" y="8" width="32" height="32" rx="4" fill="#0b1220" />
+                              <path d="M15 16 L24 24 L15 32" fill="none" stroke="#22ff88" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter" />
+                              <rect x="27" y="30" width="10" height="4" fill="#22ff88" />
+                            </svg>
           </div>
           <div>
             <p className="text-sm font-semibold text-white">
