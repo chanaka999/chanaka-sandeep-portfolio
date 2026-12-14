@@ -1091,6 +1091,13 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
 
+      // Once the dust has gathered, it becomes a solid real paper plane:
+      // the plane fades in as the dust fades out, and dissolves back into
+      // dust for the ring stage and on scroll up.
+      const planeAlpha =
+        easeInOut(clamp01((formP - 0.9) / 0.1)) * (1 - ringAmt) * endAlpha;
+      const dustFade = 1 - planeAlpha * 0.92;
+
       for (const pt of particles) {
         const local = clamp01((formP - pt.delay) / (1 - pt.delay));
         const s = easeOut(clamp01((local - 0.05) / 0.4));
@@ -1124,10 +1131,54 @@
         const size = lerp(lerp(homeSpacing * 1.45, 5.6, s), 5.3, f);
         const flicker = 0.78 + 0.22 * Math.sin(time * 0.004 + pt.phase);
         const fadeIn = clamp01(local / 0.1);
-        ctx.globalAlpha = endAlpha * fadeIn * (1 - 0.1 * dust)
+        ctx.globalAlpha = endAlpha * fadeIn * dustFade * (1 - 0.1 * dust)
           * (1 - ringAmt * 0.3)
           * lerp(1, flicker, Math.max(dust, ringAmt * 0.7));
         ctx.drawImage(pt.sprite, x - size / 2, y - size / 2, size, size);
+      }
+
+      if (planeAlpha > 0.01) {
+        const bob = Math.sin(time * 0.002) * 4 * clamp01(travelP * 6);
+        ctx.save();
+        ctx.globalAlpha = planeAlpha;
+        ctx.translate(centerX, centerY + bob);
+        ctx.rotate(heading);
+        ctx.scale(rocketW, rocketH);
+        ctx.translate(-0.5, -0.5);
+        const nose = [1, 0.38];
+        const topTail = [0.02, 0.08];
+        const fold = [0.38, 0.52];
+        const botTail = [0.06, 0.78];
+        const finTip = [0.3, 0.95];
+        const face = (pts, fill) => {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(70,58,44,0.4)';
+          ctx.lineWidth = 1.6 / rocketW;
+          ctx.stroke();
+        };
+        // soft shadow silhouette
+        ctx.save();
+        ctx.translate(0.025, 0.055);
+        face([nose, topTail, fold], 'rgba(90,70,50,0.16)');
+        face([nose, fold, botTail], 'rgba(90,70,50,0.16)');
+        face([fold, botTail, finTip], 'rgba(90,70,50,0.16)');
+        ctx.restore();
+        // paper faces: bright top wing, shaded body, darker fin
+        const wingGrad = ctx.createLinearGradient(0, 0, 1, 0.6);
+        wingGrad.addColorStop(0, '#ffffff');
+        wingGrad.addColorStop(1, '#efe9dd');
+        face([nose, topTail, fold], wingGrad);
+        const bodyGrad = ctx.createLinearGradient(0, 0.4, 0.6, 1);
+        bodyGrad.addColorStop(0, '#e7dfd0');
+        bodyGrad.addColorStop(1, '#d8cdb8');
+        face([nose, fold, botTail], bodyGrad);
+        face([fold, botTail, finTip], '#c9bda6');
+        ctx.restore();
       }
       ctx.globalAlpha = 1;
     };
