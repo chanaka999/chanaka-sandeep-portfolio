@@ -68,7 +68,7 @@ export default function Hero() {
           <div className="lg:col-span-7 lg:row-start-1 text-left flex flex-col justify-center">
             <div className="px-4 py-2 sm:py-4 sm:px-0">
               {/* Interactive Rotating Role Pill */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-[#cdc6dd] mb-5 shadow-sm">
+              <div data-build className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-[#cdc6dd] mb-5 shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e10600] opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e10600] shadow-[0_0_8px_#e10600]"></span>
@@ -127,8 +127,7 @@ export default function Hero() {
               </div>
 
               {/* Scroll hint — appears after the loading screen, hides once scrolling starts */}
-              <a
-                href="#about"
+              <a data-build href="#about"
                 aria-hidden={!scrollHintVisible}
                 className="mt-8 inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.25em] text-[#a79fc0] hover:text-[#e10600] transition-all duration-700"
                 style={{
