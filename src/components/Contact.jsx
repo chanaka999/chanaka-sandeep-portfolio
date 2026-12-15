@@ -98,7 +98,7 @@ export default function Contact() {
                 <div>
                   <span className="block text-xs font-mono uppercase text-stealth-400">Location</span>
                   <p className="text-sm font-medium text-white">
-                    Uva Wellassa University, Badulla / Sri Lanka
+                    Ingiriya, Sri Lanka
                   </p>
                 </div>
               </div>
