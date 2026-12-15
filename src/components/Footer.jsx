@@ -57,7 +57,9 @@ export default function Footer() {
           </a>
 
           <a
-            href={`mailto:${personalInfo.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalInfo.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Send Email"
             className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15/15 hover:border-crimson transition-all duration-200"
           >
