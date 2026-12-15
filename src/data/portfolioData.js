@@ -3,7 +3,7 @@ export const personalInfo = {
   role: "Industrial Information Technology Undergraduate",
   institution: "Uva Wellassa University",
   tagline: "Industrial Information Technology Undergraduate at Uva Wellassa University",
-  location: "Badulla / Colombo, Sri Lanka",
+  location: "Ingiriya, Sri Lanka",
   email: "chanakasandeep777@gmail.com",
   linkedin: "https://www.linkedin.com/in/chanaka-sandeep-aa154a266/",
   instagram: "https://www.instagram.com/_chanaka_gallage",
