@@ -83,6 +83,24 @@ export const skillsData = [
 
 export const projectsData = [
   {
+    id: "unialloc",
+    title: "UniAlloc",
+    subtitle: "Smart University Resource Allocation & Booking System",
+    category: "Web Application / Full Stack",
+    description: "A centralised system for Uva Wellassa University to manage and book university resources - lecture halls, labs, equipment and study spaces - built as a Group IIT-18 team project.",
+    problemSolved: "Replaces manual, scattered resource booking with real-time availability, search and filtering, and a clear booking request and approval flow.",
+    tags: ["Web Development", "Full Stack", "Team Project", "Uva Wellassa University"],
+    features: [
+      "Role-based access for students, staff and admins",
+      "Real-time availability with search and filtering",
+      "Booking requests with approval / rejection flow",
+      "Personal dashboards, admin controls and notifications"
+    ],
+    role: "Team Member - Group IIT-18",
+    status: "Completed / Academic Milestone",
+    accent: "crimson"
+  },
+  {
     id: "boarding-platform",
     title: "Student Boarding Accommodation Platform",
     subtitle: "University Marketplace & Housing Portal",
