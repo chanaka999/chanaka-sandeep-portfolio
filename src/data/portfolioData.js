@@ -5,7 +5,7 @@ export const personalInfo = {
   tagline: "Industrial Information Technology Undergraduate at Uva Wellassa University",
   location: "Badulla / Colombo, Sri Lanka",
   email: "chanakasandeep777@gmail.com",
-  linkedin: "https://linkedin.com/in/chanakasandeep",
+  linkedin: "https://www.linkedin.com/in/chanaka-sandeep-aa154a266/",
   github: "https://github.com/chanaka999",
   cvUrl: "#", // Replace with direct link or path to CV pdf
   about: {
