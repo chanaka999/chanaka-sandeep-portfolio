@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, ArrowUp, Phone, Instagram } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUp, Phone, Instagram, MessageCircle } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer() {
@@ -82,6 +82,16 @@ export default function Footer() {
             className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15/15 hover:border-crimson transition-all duration-200"
           >
             <Phone className="w-5 h-5" />
+          </a>
+
+          <a
+            href="https://wa.me/94711151218"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className="p-2.5 rounded-xl text-stealth-300 hover:text-white hover:bg-white/15/15 hover:border-crimson transition-all duration-200"
+          >
+            <MessageCircle className="w-5 h-5" />
           </a>
 
           <button
